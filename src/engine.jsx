@@ -10,13 +10,15 @@ import { toChoices, IconField, ImageField, LinkField } from './shared';
 const { registerBlockType } = wp.blocks;
 const { InspectorControls, BlockControls, InnerBlocks, useBlockProps, MediaUpload, MediaUploadCheck } = wp.blockEditor;
 const { PanelBody, TextControl, TextareaControl, SelectControl, ToggleControl, CheckboxControl, Button, SearchControl, Modal, ToolbarGroup, ToolbarButton } = wp.components;
-const { useState, useEffect, Fragment } = wp.element;
+const { useState, useEffect, useRef, Fragment, createPortal } = wp.element;
 const { useSelect } = wp.data;
 const apiFetch = wp.apiFetch;
 const ServerSideRender = wp.serverSideRender;
 
 const DEFS = window.starterBlocksDefs || {};
 const SKIP = [ 'tab', 'message' ];
+/* Gallerie che ammettono anche video (slider; sfondo dell'hero con slider). */
+const VIDEO_GALLERIES = [ 'slide', 'immagini' ];
 const WIDE = [ 'textarea', 'repeater', 'gallery', 'message', 'relationship' ];
 const LABEL_STYLE = { fontSize: 11, textTransform: 'uppercase', marginBottom: 4 };
 
@@ -171,7 +173,7 @@ function GalleryField( { field, value, onChange, label } ) {
 
 	return (
 		<div style={ { marginBottom: 16 } }>
-			<div style={ LABEL_STYLE }>{ label }</div>
+			<span className="starter-fields__label">{ label }</span>
 			<div style={ { display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 8 } }>
 				{ ids.map( ( id, i ) => (
 					<div key={ id + '-' + i } style={ { width: 84, textAlign: 'center' } }>
@@ -186,9 +188,9 @@ function GalleryField( { field, value, onChange, label } ) {
 			</div>
 			<MediaUploadCheck>
 				<MediaUpload
-					allowedTypes={ 'slide' === field.name ? [ 'image', 'video' ] : [ 'image' ] }
+					allowedTypes={ VIDEO_GALLERIES.includes( field.name ) ? [ 'image', 'video' ] : [ 'image' ] }
 					multiple="add"
-					gallery
+					gallery={ ! VIDEO_GALLERIES.includes( field.name ) } /* la modalità "galleria" di WordPress ammette solo immagini: per lo slider (foto e video) si usa la libreria normale */
 					value={ ids }
 					onSelect={ ( items ) => onChange( items.map( ( m ) => m.id ) ) }
 					render={ ( { open } ) => <Button variant="secondary" onClick={ open }>{ ids.length ? 'Modifica la selezione' : 'Scegli le foto' }</Button> }
@@ -205,7 +207,7 @@ function FileField( { value, onChange, label } ) {
 
 	return (
 		<div style={ { marginBottom: 16 } }>
-			<div style={ LABEL_STYLE }>{ label }</div>
+			<span className="starter-fields__label">{ label }</span>
 			<MediaUploadCheck>
 				<MediaUpload
 					value={ id }
@@ -232,7 +234,7 @@ function TaxonomyField( { field, value, onChange } ) {
 
 		return (
 			<div style={ { marginBottom: 16 } }>
-				<div style={ LABEL_STYLE }>{ field.label }</div>
+				<span className="starter-fields__label">{ field.label }</span>
 				{ terms.map( ( t ) => (
 					<CheckboxControl
 						key={ t.id }
@@ -290,7 +292,7 @@ function RelationshipField( { field, value, onChange } ) {
 
 	return (
 		<div style={ { marginBottom: 16 } }>
-			<div style={ LABEL_STYLE }>{ field.label }</div>
+			<span className="starter-fields__label">{ field.label }</span>
 			{ ids.map( ( id, i ) => (
 				<div key={ id } style={ { display: 'flex', alignItems: 'center', gap: 4, border: '1px solid #ddd', borderRadius: 4, padding: '2px 8px', marginBottom: 4 } }>
 					<span style={ { flex: 1 } } dangerouslySetInnerHTML={ { __html: titles[ id ] || `#${ id }` } } />
@@ -331,7 +333,7 @@ function Field( { field, value, onChange } ) {
 				const current = Array.isArray( value ) ? value : [];
 				return (
 					<div style={ { marginBottom: 16 } }>
-						<div style={ LABEL_STYLE }>{ label }</div>
+						<span className="starter-fields__label">{ label }</span>
 						{ options.map( ( o ) => (
 							<CheckboxControl key={ o.value } label={ o.label } checked={ current.includes( o.value ) } onChange={ ( on ) => onChange( on ? [ ...current, o.value ] : current.filter( ( x ) => x !== o.value ) ) } __nextHasNoMarginBottom />
 						) ) }
@@ -342,7 +344,7 @@ function Field( { field, value, onChange } ) {
 		case 'button_group':
 			return (
 				<div style={ { marginBottom: 16 } }>
-					<div style={ LABEL_STYLE }>{ label }</div>
+					<span className="starter-fields__label">{ label }</span>
 					<div style={ { display: 'flex', gap: 4, flexWrap: 'wrap' } }>
 						{ options.map( ( o ) => (
 							<Button key={ o.value } variant={ String( value ) === String( o.value ) ? 'primary' : 'secondary' } onClick={ () => onChange( o.value ) }>{ o.label }</Button>
@@ -351,7 +353,12 @@ function Field( { field, value, onChange } ) {
 				</div>
 			);
 		case 'true_false':
-			return <div style={ { marginBottom: 16 } }><ToggleControl label={ label } checked={ !! value } onChange={ onChange } __nextHasNoMarginBottom /></div>;
+			return (
+				<div className="starter-check">
+					<span className="starter-fields__label">{ label }</span>
+					<ToggleControl label={ <span className="screen-reader-text">{ label }</span> } checked={ !! value } onChange={ onChange } __nextHasNoMarginBottom />
+				</div>
+			);
 		case 'link':
 			return <LinkField label={ label } value={ value } onChange={ onChange } />;
 		case 'image':
@@ -369,23 +376,38 @@ function Field( { field, value, onChange } ) {
 		case 'repeater':
 			return <RepeaterField field={ field } rows={ value } onChange={ onChange } />;
 		case 'message':
-			return <p style={ { margin: '0 0 16px', color: '#555' } }>{ field.message || label }</p>;
+			return <p style={ { margin: '0 0 16px', color: '#555' } }>{ String( field.message || label || '' ).replace( /<[^>]*>/g, '' ) }</p>;
 		default:
 			return <TextControl label={ label } value={ value } onChange={ onChange } />;
 	}
 }
 
 /* Elenco di campi su due colonne (i lunghi occupano tutta la riga). */
+const CARD = [ 'link', 'image', 'file', 'gallery', 'relationship' ];
+
 export function FieldGrid( { fields, values, onChange, columns = 2, scope } ) {
 	return (
-		<div style={ { display: 'grid', gridTemplateColumns: `repeat(${ columns }, minmax(0, 1fr))`, gap: '8px 24px' } }>
-			{ fields.filter( ( f ) => f.name && ! SKIP.includes( f.type ) || 'message' === f.type ).map( ( f, i ) =>
-				isVisible( f, scope || fields, values ) ? (
-					<div key={ f.key || f.name || i } style={ { paddingBottom: 8, ...( WIDE.includes( f.type ) || 1 === columns ? { gridColumn: '1 / -1' } : {} ) } }>
-						<Field field={ f } value={ values[ f.name ] } onChange={ ( v ) => onChange( { ...values, [ f.name ]: v } ) } />
+		<div className="starter-fields" style={ { display: 'grid', gridTemplateColumns: `repeat(${ columns }, minmax(0, 1fr))`, gap: '16px 24px', alignItems: 'start' } }>
+			{ fields.filter( ( f ) => ( f.name && ! SKIP.includes( f.type ) ) || 'message' === f.type ).map( ( f, i ) => {
+				if ( ! isVisible( f, scope || fields, values ) ) {
+					return null;
+				}
+
+				// "message": un titolo di sezione con una linea sopra (divide i gruppi di campi).
+				if ( 'message' === f.type ) {
+					// Alcuni messaggi arrivano con HTML (<hr>, <strong>): si tolgono i tag e resta il testo.
+					return <div key={ f.key || i } className="starter-section">{ String( f.message || f.label || '' ).replace( /<[^>]*>/g, '' ).trim() }</div>;
+				}
+
+				const wide = WIDE.includes( f.type ) || CARD.includes( f.type ) || 1 === columns;
+				const body = <Field field={ f } value={ values[ f.name ] } onChange={ ( v ) => onChange( { ...values, [ f.name ]: v } ) } />;
+
+				return (
+					<div key={ f.key || f.name || i } style={ wide ? { gridColumn: '1 / -1' } : undefined }>
+						{ CARD.includes( f.type ) ? <div className="starter-card">{ body }</div> : body }
 					</div>
-				) : null
-			) }
+				);
+			} ) }
 		</div>
 	);
 }
@@ -409,7 +431,7 @@ function RepeaterField( { field, rows, onChange } ) {
 
 	return (
 		<div style={ { margin: '8px 0 16px' } }>
-			<div style={ { ...LABEL_STYLE, marginBottom: 8 } }>{ field.label }</div>
+			<span className="starter-fields__label">{ field.label }</span>
 			{ list.map( ( row, i ) => (
 				<div key={ i } style={ { border: '1px solid #ddd', borderRadius: 4, marginBottom: 8 } }>
 					<div style={ { display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', background: i === open ? '#f0f0f1' : 'transparent' } }>
@@ -460,8 +482,9 @@ export function splitTabs( fields ) {
 /* Si lavora su una copia: l'anteprima si aggiorna una volta sola, premendo "Salva"; "Annulla" scarta tutto. */
 export function EditModal( { title, fields, initial, onSave, onClose } ) {
 	const [ values, setValues ] = useState( initial );
-	const tabs = splitTabs( fields );
 	const [ tab, setTab ] = useState( 0 );
+	// Una scheda senza nessun campo visibile (per le condizioni del tipo scelto) non compare
+	const tabs = splitTabs( fields ).filter( ( t ) => t.fields.some( ( f ) => f.name && isVisible( f, fields, values ) ) );
 	const current = tabs[ Math.min( tab, tabs.length - 1 ) ];
 
 	return (
@@ -495,8 +518,30 @@ export function makeEdit( name, def ) {
 	return function Edit( { attributes, setAttributes } ) {
 		const data = attributes.data && ! Array.isArray( attributes.data ) ? attributes.data : {};
 		const values = readFields( fields, data );
-		const blockProps = useBlockProps();
+		const wrapRef = useRef( null );
+		const blockProps = useBlockProps( { ref: wrapRef } );
 		const [ modalOpen, setModalOpen ] = useState( false );
+		const [ slot, setSlot ] = useState( null );
+
+		// Blocchi con testo libero dentro: l'anteprima del PHP lascia uno spazio (data-inner-slot) e i blocchi interni si disegnano lì,
+		// così nell'editor foto e testo stanno affiancati come sul sito. Si riagganciano quando l'anteprima si ridisegna.
+		useEffect( () => {
+			if ( ! def.inner || ! wrapRef.current ) {
+				return undefined;
+			}
+
+			const find = () => setSlot( ( old ) => {
+				const el = wrapRef.current ? wrapRef.current.querySelector( '[data-inner-slot]' ) : null;
+
+				return el === old ? old : el;
+			} );
+			const observer = new window.MutationObserver( find );
+
+			observer.observe( wrapRef.current, { childList: true, subtree: true } );
+			find();
+
+			return () => observer.disconnect();
+		}, [] );
 		const save = ( next ) => setAttributes( { data: mergeData( fields, data, next ) } );
 
 		return (
@@ -531,12 +576,7 @@ export function makeEdit( name, def ) {
 				</InspectorControls>
 				<div { ...blockProps }>
 					<ServerSideRender block={ name } attributes={ attributes } httpMethod="POST" urlQueryArgs={ { post_id: ( wp.data.select( 'core/editor' ) && wp.data.select( 'core/editor' ).getCurrentPostId && wp.data.select( 'core/editor' ).getCurrentPostId() ) || 0 } } />
-					{ def.inner && (
-						<div style={ { border: '1px dashed #c3c4c7', padding: 16, margin: 16 } }>
-							<div style={ LABEL_STYLE }>Testo della sezione</div>
-							<InnerBlocks template={ def.inner.template } />
-						</div>
-					) }
+					{ def.inner && slot && createPortal( <InnerBlocks template={ def.inner.template } />, slot ) }
 				</div>
 			</Fragment>
 		);

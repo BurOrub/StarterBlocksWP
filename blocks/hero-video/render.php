@@ -59,10 +59,10 @@ $starter_wrapper = get_block_wrapper_attributes( array( 'class' => 'alignfull he
 		<?php if ( $starter_has_link || $starter_has_link2 ) : ?>
 			<div class="hero-slider__actions">
 				<?php if ( $starter_has_link ) : ?>
-					<a <?php echo starter_link_attrs( $starter_link, starter_button_class( starter_bf( 'link_stile' ), 'button button--light' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_flip_text( starter_link_title( $starter_link ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<a <?php echo starter_link_attrs( $starter_link, starter_button_class( starter_bf( 'link_stile' ), 'button button--light' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_flip_text( starter_link_title( $starter_link ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo starter_link_icon( $starter_link ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				<?php endif; ?>
 				<?php if ( $starter_has_link2 ) : ?>
-					<a <?php echo starter_link_attrs( $starter_link2, starter_button_class( starter_bf( 'link_2_stile' ), 'button button--outline' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_flip_text( starter_link_title( $starter_link2 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<a <?php echo starter_link_attrs( $starter_link2, starter_button_class( starter_bf( 'link_2_stile' ), 'button button--outline' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_flip_text( starter_link_title( $starter_link2 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo starter_link_icon( $starter_link2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>

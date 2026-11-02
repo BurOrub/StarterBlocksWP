@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Starter Blocks
  * Description: Blocchi custom di Gutenberg per il tema Starter.
- * Version: 0.2.5
+ * Version: 0.3.0
  * Requires PHP: 7.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,6 +20,7 @@ define( 'STARTER_POC_URL', plugin_dir_url( __FILE__ ) );
 
 require_once STARTER_POC_DIR . 'inc/engine.php';
 require_once STARTER_POC_DIR . 'inc/meta.php';
+require_once STARTER_POC_DIR . 'inc/button-icon.php';
 
 /**
  * Righe del repeater "voci" dai dati salvati dal blocco (voci = numero di righe, voci_0_voci_titolo = valore).

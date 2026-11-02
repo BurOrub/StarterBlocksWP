@@ -1,10 +1,33 @@
 (() => {
   // src/shared.jsx
   var { InspectorControls, MediaUpload, MediaUploadCheck, LinkControl } = wp.blockEditor;
-  var { Button, Popover, SearchControl } = wp.components;
+  var { Button, Popover, SearchControl, TextControl, CheckboxControl } = wp.components;
   var { useState, useEffect } = wp.element;
   var { useSelect } = wp.data;
   var apiFetch = wp.apiFetch;
+  var STYLE_ID = "starter-fields-style";
+  if (typeof document !== "undefined" && !document.getElementById(STYLE_ID)) {
+    const el = document.createElement("style");
+    el.id = STYLE_ID;
+    el.textContent = `
+.starter-fields__label,.starter-fields .components-base-control__label,.starter-fields .components-input-control__label{display:block!important;margin:0 0 6px!important;padding:0!important;font-size:11px!important;font-weight:500!important;line-height:1.4!important;text-transform:uppercase!important;letter-spacing:.02em;color:#1e1e1e}
+.starter-fields .components-input-control,.starter-fields .components-select-control{margin:0!important}
+.starter-fields .components-flex{gap:0!important}
+.starter-fields .components-base-control{margin:0}
+.starter-fields .components-base-control__field{margin:0}
+.starter-card{padding:12px 14px;background:#f6f7f7;border:1px solid #e2e4e7;border-radius:6px}
+.starter-card .components-text-control__input,.starter-card .components-select-control__input{background:#fff}
+.starter-check .components-base-control__field,.starter-check .components-toggle-control__label{margin:0!important}.starter-check .components-flex{gap:0}.starter-section{grid-column:1/-1;margin:6px 0 0;padding-top:14px;border-top:1px solid #dcdcde;font-size:12px;line-height:1.5;color:#50575e}
+.starter-link__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 6px}
+.starter-link__head .starter-fields__label{margin:0}
+.starter-link__hint{font-size:11px;color:#757575;white-space:nowrap}
+.starter-link__row{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.starter-link__url{flex:1;min-width:0;justify-content:flex-start!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.starter-link__tools{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin-top:10px}
+.starter-fields .starter-poc-icon .components-button.is-secondary{background:#fff}
+`;
+    document.head.appendChild(el);
+  }
   var toChoices = (obj) => Object.keys(obj || {}).flatMap((value) => {
     const label = obj[value];
     if (label && "object" === typeof label) {
@@ -47,7 +70,7 @@
       }
     );
   }
-  function IconField({ value, onChange, label = "Icona" }) {
+  function IconField({ value, onChange, label = "Icona", allowNone = false, emptyLabel = "Nessuna", compact = false }) {
     const [open, setOpen] = useState(false);
     const [search, setSearch] = useState("");
     const [, refresh] = useState(0);
@@ -57,7 +80,7 @@
     const names = iconLibrary ? Object.keys(iconLibrary.icons) : [];
     const q = search.trim().toLowerCase();
     const found = (q ? names.filter((n) => n.includes(q) || (iconLibrary.keywords[n] || "").toLowerCase().includes(q)) : names).slice(0, 48);
-    return /* @__PURE__ */ wp.element.createElement("div", { className: "starter-poc-icon" }, /* @__PURE__ */ wp.element.createElement("div", { style: { fontSize: 11, textTransform: "uppercase", marginBottom: 4 } }, label), /* @__PURE__ */ wp.element.createElement(Button, { variant: "secondary", onClick: () => setOpen(!open), style: { width: 44, height: 44, justifyContent: "center" } }, /* @__PURE__ */ wp.element.createElement(Icon, { name: value || "key" })), open && /* @__PURE__ */ wp.element.createElement(Popover, { onClose: () => setOpen(false), placement: "left-start", focusOnMount: "firstElement" }, /* @__PURE__ */ wp.element.createElement("div", { style: { padding: 12, width: 280 } }, /* @__PURE__ */ wp.element.createElement(SearchControl, { value: search, onChange: setSearch, label: "Cerca icona", __nextHasNoMarginBottom: true }), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 4, marginTop: 8, maxHeight: 240, overflow: "auto" } }, found.map((n) => /* @__PURE__ */ wp.element.createElement(
+    return /* @__PURE__ */ wp.element.createElement("div", { className: "starter-poc-icon" }, !compact && /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement(Button, { variant: "secondary", label: compact ? label : void 0, showTooltip: compact, onClick: () => setOpen(!open), style: compact ? { minWidth: 40, height: 40, justifyContent: "center", padding: "0 10px", whiteSpace: "nowrap" } : { width: 44, height: 44, justifyContent: "center", padding: 0 } }, allowNone ? value ? /* @__PURE__ */ wp.element.createElement(Icon, { name: value }) : /* @__PURE__ */ wp.element.createElement("span", { style: { fontSize: 11 } }, void 0 === value ? "Icona: predef." : "+ Icona") : /* @__PURE__ */ wp.element.createElement(Icon, { name: value || "key" })), open && /* @__PURE__ */ wp.element.createElement(Popover, { onClose: () => setOpen(false), placement: "left-start", focusOnMount: "firstElement" }, /* @__PURE__ */ wp.element.createElement("div", { style: { padding: 12, width: 280 } }, /* @__PURE__ */ wp.element.createElement(SearchControl, { value: search, onChange: setSearch, label: "Cerca icona", __nextHasNoMarginBottom: true }), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 4, marginTop: 8, maxHeight: 240, overflow: "auto" } }, found.map((n) => /* @__PURE__ */ wp.element.createElement(
       Button,
       {
         key: n,
@@ -77,7 +100,7 @@
     const id = parseInt(value, 10) || 0;
     const media = useSelect((select) => id ? select("core").getMedia(id) : null, [id]);
     const thumb = media && media.media_details && media.media_details.sizes && media.media_details.sizes.thumbnail ? media.media_details.sizes.thumbnail.source_url : media && media.source_url;
-    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("div", { style: { fontSize: 11, textTransform: "uppercase", marginBottom: 4 } }, label), /* @__PURE__ */ wp.element.createElement(MediaUploadCheck, null, /* @__PURE__ */ wp.element.createElement(
+    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement(MediaUploadCheck, null, /* @__PURE__ */ wp.element.createElement(
       MediaUpload,
       {
         allowedTypes: ["image"],
@@ -89,25 +112,54 @@
   }
   function LinkField({ value, onChange, label = "Pulsante" }) {
     const [open, setOpen] = useState(false);
-    const current = value && value.url ? { url: value.url, title: value.title, opensInNewTab: "_blank" === value.target } : null;
-    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("div", { style: { fontSize: 11, textTransform: "uppercase", marginBottom: 4 } }, label), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" } }, /* @__PURE__ */ wp.element.createElement(Button, { variant: "secondary", onClick: () => setOpen(!open) }, current ? current.title || current.url : "Aggiungi link"), current ? /* @__PURE__ */ wp.element.createElement(Button, { variant: "link", isDestructive: true, onClick: () => onChange("") }, "Togli") : null), open && /* @__PURE__ */ wp.element.createElement(Popover, { onClose: () => setOpen(false), placement: "left-start", focusOnMount: "firstElement" }, /* @__PURE__ */ wp.element.createElement(
+    const link = value && "object" === typeof value ? value : { title: "", url: "", target: "" };
+    const withIcon = !window.starterMeta;
+    const set = (patch) => {
+      const next = { title: "", url: "", target: "", ...link, ...patch };
+      if (withIcon && void 0 === next.icon) {
+        next.icon = "";
+      }
+      onChange(next.title || next.url ? next : "");
+    };
+    return /* @__PURE__ */ wp.element.createElement("div", null, /* @__PURE__ */ wp.element.createElement("div", { className: "starter-link__head" }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement("span", { className: "starter-link__hint" }, "Testo, link e icona")), /* @__PURE__ */ wp.element.createElement(TextControl, { label: "Testo del pulsante", hideLabelFromVision: true, placeholder: "Testo del pulsante", value: link.title || "", onChange: (v) => set({ title: v }), __nextHasNoMarginBottom: true }), /* @__PURE__ */ wp.element.createElement("div", { className: "starter-link__row" }, /* @__PURE__ */ wp.element.createElement(Button, { variant: "secondary", className: "starter-link__url", onClick: () => setOpen(!open), style: { height: 40 } }, link.url ? link.url : "Scegli il link\u2026"), withIcon && /* @__PURE__ */ wp.element.createElement(IconField, { compact: true, label: "Icona a destra del testo", allowNone: true, emptyLabel: "Nessuna icona", value: link.icon, onChange: (v) => set({ icon: v }) })), link.url ? /* @__PURE__ */ wp.element.createElement("div", { className: "starter-link__tools" }, /* @__PURE__ */ wp.element.createElement(CheckboxControl, { label: "Apri in una nuova scheda", checked: "_blank" === link.target, onChange: (on) => set({ target: on ? "_blank" : "" }), __nextHasNoMarginBottom: true }), /* @__PURE__ */ wp.element.createElement(Button, { variant: "link", isDestructive: true, onClick: () => set({ url: "", target: "" }) }, "Togli il link")) : null, open && /* @__PURE__ */ wp.element.createElement(Popover, { onClose: () => setOpen(false), placement: "left-start", focusOnMount: "firstElement" }, /* @__PURE__ */ wp.element.createElement(
       LinkControl,
       {
-        value: current,
-        settings: [{ id: "opensInNewTab", title: "Apri in una nuova scheda" }],
-        onChange: (v) => onChange(v && v.url ? { title: v.title || "", url: v.url, target: v.opensInNewTab ? "_blank" : "" } : ""),
+        value: link.url ? { url: link.url } : null,
+        settings: [],
+        onChange: (v) => {
+          if (v && v.url) {
+            set({ url: v.url });
+          }
+        },
         onRemove: () => {
-          onChange("");
+          set({ url: "", target: "" });
           setOpen(false);
         }
       }
     )));
   }
+  function iconDataUri(name) {
+    const markup = iconLibrary && iconLibrary.icons ? iconLibrary.icons[name] : "";
+    if (!markup) {
+      return "";
+    }
+    const custom = iconLibrary.svgs && iconLibrary.svgs[name];
+    const brand = 0 === String(name).indexOf("brand-");
+    const paint = brand ? 'fill="#000" stroke="none"' : 'fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${custom ? custom.vb : "0 0 24 24"}" ${custom ? "" : paint}>${markup}</svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  }
+  function useIconLibrary() {
+    const [, refresh] = useState(0);
+    useEffect(() => {
+      loadIcons().then(() => refresh((n) => n + 1));
+    }, []);
+  }
 
   // src/servizi.jsx
   var { registerBlockType } = wp.blocks;
   var { InspectorControls: InspectorControls2, BlockControls, useBlockProps, MediaUpload: MediaUpload2, MediaUploadCheck: MediaUploadCheck2, LinkControl: LinkControl2 } = wp.blockEditor;
-  var { PanelBody, TextControl, TextareaControl, SelectControl, Button: Button2, Popover: Popover2, SearchControl: SearchControl2, Modal, ToolbarGroup, ToolbarButton } = wp.components;
+  var { PanelBody, TextControl: TextControl2, TextareaControl, SelectControl, Button: Button2, Popover: Popover2, SearchControl: SearchControl2, Modal, ToolbarGroup, ToolbarButton } = wp.components;
   var { useState: useState2, useEffect: useEffect2, Fragment } = wp.element;
   var { useSelect: useSelect2 } = wp.data;
   var ServerSideRender = wp.serverSideRender;
@@ -164,10 +216,10 @@
   var bgChoices = () => toChoices(window.starterPoc && window.starterPoc.bgChoices);
   function ServiceFields({ row, set, wide }) {
     if (!wide) {
-      return /* @__PURE__ */ wp.element.createElement(Fragment, null, /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: "44px 1fr", gap: 12, alignItems: "end" } }, /* @__PURE__ */ wp.element.createElement(IconField, { value: row.icona, onChange: set("icona") }), /* @__PURE__ */ wp.element.createElement(TextControl, { label: "Ancora", value: row.id, onChange: set("id"), placeholder: "vendita", __nextHasNoMarginBottom: true })), /* @__PURE__ */ wp.element.createElement("div", { style: { height: 12 } }), /* @__PURE__ */ wp.element.createElement(TextControl, { label: "Occhiello", value: row.occhiello, onChange: set("occhiello") }), /* @__PURE__ */ wp.element.createElement(TextControl, { label: "Titolo", value: row.titolo, onChange: set("titolo") }), /* @__PURE__ */ wp.element.createElement(TextControl, { label: "Etichetta nel menu", value: row.etichetta, onChange: set("etichetta") }), /* @__PURE__ */ wp.element.createElement(TextareaControl, { label: "Testo", rows: 3, value: row.testo, onChange: set("testo") }), /* @__PURE__ */ wp.element.createElement(ImageField, { value: row.immagine, onChange: set("immagine") }), /* @__PURE__ */ wp.element.createElement(TextareaControl, { label: "Elenco con spunte", rows: 5, value: row.elenco, onChange: set("elenco") }), /* @__PURE__ */ wp.element.createElement(LinkField, { value: row.cta, onChange: set("cta") }), /* @__PURE__ */ wp.element.createElement(SelectControl, { label: "Stile pulsante", value: row.cta_stile, options: buttonChoices(), onChange: set("cta_stile") }));
+      return /* @__PURE__ */ wp.element.createElement(Fragment, null, /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: "44px 1fr", gap: 12, alignItems: "end" } }, /* @__PURE__ */ wp.element.createElement(IconField, { value: row.icona, onChange: set("icona") }), /* @__PURE__ */ wp.element.createElement(TextControl2, { label: "Ancora", value: row.id, onChange: set("id"), placeholder: "vendita", __nextHasNoMarginBottom: true })), /* @__PURE__ */ wp.element.createElement("div", { style: { height: 12 } }), /* @__PURE__ */ wp.element.createElement(TextControl2, { label: "Occhiello", value: row.occhiello, onChange: set("occhiello") }), /* @__PURE__ */ wp.element.createElement(TextControl2, { label: "Titolo", value: row.titolo, onChange: set("titolo") }), /* @__PURE__ */ wp.element.createElement(TextControl2, { label: "Etichetta nel menu", value: row.etichetta, onChange: set("etichetta") }), /* @__PURE__ */ wp.element.createElement(TextareaControl, { label: "Testo", rows: 3, value: row.testo, onChange: set("testo") }), /* @__PURE__ */ wp.element.createElement(ImageField, { value: row.immagine, onChange: set("immagine") }), /* @__PURE__ */ wp.element.createElement(TextareaControl, { label: "Elenco con spunte", rows: 5, value: row.elenco, onChange: set("elenco") }), /* @__PURE__ */ wp.element.createElement(LinkField, { value: row.cta, onChange: set("cta") }), /* @__PURE__ */ wp.element.createElement(SelectControl, { label: "Stile pulsante", value: row.cta_stile, options: buttonChoices(), onChange: set("cta_stile") }));
     }
     const full = { gridColumn: "1 / -1" };
-    return /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 24px" } }, /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: "44px 1fr", gap: 12, alignItems: "end", marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement(IconField, { value: row.icona, onChange: set("icona") }), /* @__PURE__ */ wp.element.createElement(TextControl, { label: "Ancora", value: row.id, onChange: set("id"), placeholder: "vendita", __nextHasNoMarginBottom: true })), /* @__PURE__ */ wp.element.createElement(TextControl, { label: "Occhiello", value: row.occhiello, onChange: set("occhiello") }), /* @__PURE__ */ wp.element.createElement(TextControl, { label: "Titolo", value: row.titolo, onChange: set("titolo") }), /* @__PURE__ */ wp.element.createElement(TextControl, { label: "Etichetta nel menu", value: row.etichetta, onChange: set("etichetta") }), /* @__PURE__ */ wp.element.createElement("div", { style: full }, /* @__PURE__ */ wp.element.createElement(TextareaControl, { label: "Testo", rows: 4, value: row.testo, onChange: set("testo") })), /* @__PURE__ */ wp.element.createElement("div", { style: full }, /* @__PURE__ */ wp.element.createElement(TextareaControl, { label: "Elenco con spunte (una voce per riga)", rows: 6, value: row.elenco, onChange: set("elenco") })), /* @__PURE__ */ wp.element.createElement(ImageField, { value: row.immagine, onChange: set("immagine") }), /* @__PURE__ */ wp.element.createElement("div", null, /* @__PURE__ */ wp.element.createElement(LinkField, { value: row.cta, onChange: set("cta") }), /* @__PURE__ */ wp.element.createElement(SelectControl, { label: "Stile pulsante", value: row.cta_stile, options: buttonChoices(), onChange: set("cta_stile") })));
+    return /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 24px" } }, /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: "44px 1fr", gap: 12, alignItems: "end", marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement(IconField, { value: row.icona, onChange: set("icona") }), /* @__PURE__ */ wp.element.createElement(TextControl2, { label: "Ancora", value: row.id, onChange: set("id"), placeholder: "vendita", __nextHasNoMarginBottom: true })), /* @__PURE__ */ wp.element.createElement(TextControl2, { label: "Occhiello", value: row.occhiello, onChange: set("occhiello") }), /* @__PURE__ */ wp.element.createElement(TextControl2, { label: "Titolo", value: row.titolo, onChange: set("titolo") }), /* @__PURE__ */ wp.element.createElement(TextControl2, { label: "Etichetta nel menu", value: row.etichetta, onChange: set("etichetta") }), /* @__PURE__ */ wp.element.createElement("div", { style: full }, /* @__PURE__ */ wp.element.createElement(TextareaControl, { label: "Testo", rows: 4, value: row.testo, onChange: set("testo") })), /* @__PURE__ */ wp.element.createElement("div", { style: full }, /* @__PURE__ */ wp.element.createElement(TextareaControl, { label: "Elenco con spunte (una voce per riga)", rows: 6, value: row.elenco, onChange: set("elenco") })), /* @__PURE__ */ wp.element.createElement(ImageField, { value: row.immagine, onChange: set("immagine") }), /* @__PURE__ */ wp.element.createElement("div", null, /* @__PURE__ */ wp.element.createElement(LinkField, { value: row.cta, onChange: set("cta") }), /* @__PURE__ */ wp.element.createElement(SelectControl, { label: "Stile pulsante", value: row.cta_stile, options: buttonChoices(), onChange: set("cta_stile") })));
   }
   function ServiceRow({ row, index, total, onChange, onMove, onRemove }) {
     const set = (field) => (value) => onChange({ ...row, [field]: value });
@@ -194,7 +246,7 @@
     }, style: { marginTop: 8, justifyContent: "center" } }, "+ Aggiungi servizio"), /* @__PURE__ */ wp.element.createElement(Button2, { variant: "adv" === sel ? "primary" : "tertiary", onClick: () => setSel("adv"), style: { marginTop: 16, justifyContent: "flex-start" } }, "Avanzate")), /* @__PURE__ */ wp.element.createElement("div", null, current && /* @__PURE__ */ wp.element.createElement(Fragment, null, /* @__PURE__ */ wp.element.createElement(ServiceFields, { row: current, set: setRow, wide: true }), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 8, marginTop: 8 } }, /* @__PURE__ */ wp.element.createElement(Button2, { variant: "secondary", size: "small", disabled: 0 === index, onClick: () => move(-1) }, "\u2191 Su"), /* @__PURE__ */ wp.element.createElement(Button2, { variant: "secondary", size: "small", disabled: index === draft.length - 1, onClick: () => move(1) }, "\u2193 Gi\xF9"), /* @__PURE__ */ wp.element.createElement(Button2, { variant: "tertiary", size: "small", isDestructive: true, onClick: () => {
       setDraft(draft.filter((_, i) => i !== index));
       setSel(Math.max(0, index - 1));
-    } }, "Elimina"))), "adv" === sel && /* @__PURE__ */ wp.element.createElement("div", { style: { maxWidth: 420 } }, /* @__PURE__ */ wp.element.createElement(SelectControl, { label: "Sfondo della sezione", value: adv.sfondo_sezione, options: bgChoices(), onChange: (v) => setAdv({ ...adv, sfondo_sezione: v }) }), /* @__PURE__ */ wp.element.createElement(TextControl, { label: "Classi CSS", value: adv.classi_custom, placeholder: "mt2 pb4 pb2-sma", onChange: (v) => setAdv({ ...adv, classi_custom: v }) })), !current && "adv" !== sel && /* @__PURE__ */ wp.element.createElement("p", null, "Nessun servizio: aggiungine uno a sinistra."))), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 24, paddingTop: 16, borderTop: "1px solid #e0e0e0" } }, /* @__PURE__ */ wp.element.createElement(Button2, { variant: "tertiary", onClick: onClose }, "Annulla"), /* @__PURE__ */ wp.element.createElement(Button2, { variant: "primary", onClick: () => onSave(draft, adv) }, "Salva")));
+    } }, "Elimina"))), "adv" === sel && /* @__PURE__ */ wp.element.createElement("div", { style: { maxWidth: 420 } }, /* @__PURE__ */ wp.element.createElement(SelectControl, { label: "Sfondo della sezione", value: adv.sfondo_sezione, options: bgChoices(), onChange: (v) => setAdv({ ...adv, sfondo_sezione: v }) }), /* @__PURE__ */ wp.element.createElement(TextControl2, { label: "Classi CSS", value: adv.classi_custom, placeholder: "mt2 pb4 pb2-sma", onChange: (v) => setAdv({ ...adv, classi_custom: v }) })), !current && "adv" !== sel && /* @__PURE__ */ wp.element.createElement("p", null, "Nessun servizio: aggiungine uno a sinistra."))), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 24, paddingTop: 16, borderTop: "1px solid #e0e0e0" } }, /* @__PURE__ */ wp.element.createElement(Button2, { variant: "tertiary", onClick: onClose }, "Annulla"), /* @__PURE__ */ wp.element.createElement(Button2, { variant: "primary", onClick: () => onSave(draft, adv) }, "Salva")));
   }
   function Edit({ attributes, setAttributes }) {
     const data = attributes.data && !Array.isArray(attributes.data) ? attributes.data : {};
@@ -229,7 +281,7 @@
         onMove: move,
         onRemove: (k) => save(rows.filter((_, n) => n !== k))
       }
-    )), /* @__PURE__ */ wp.element.createElement(PanelBody, { title: "Avanzate", initialOpen: false }, /* @__PURE__ */ wp.element.createElement(SelectControl, { label: "Sfondo della sezione", value: data.sfondo_sezione || "", options: bgChoices(), onChange: (v) => saveField("sfondo_sezione", v) }), /* @__PURE__ */ wp.element.createElement(TextControl, { label: "Classi CSS", value: data.classi_custom || "", placeholder: "mt2 pb4 pb2-sma", onChange: (v) => saveField("classi_custom", v) }))), /* @__PURE__ */ wp.element.createElement("div", { ...blockProps }, /* @__PURE__ */ wp.element.createElement(ServerSideRender, { block: BLOCK, attributes, httpMethod: "POST" })));
+    )), /* @__PURE__ */ wp.element.createElement(PanelBody, { title: "Avanzate", initialOpen: false }, /* @__PURE__ */ wp.element.createElement(SelectControl, { label: "Sfondo della sezione", value: data.sfondo_sezione || "", options: bgChoices(), onChange: (v) => saveField("sfondo_sezione", v) }), /* @__PURE__ */ wp.element.createElement(TextControl2, { label: "Classi CSS", value: data.classi_custom || "", placeholder: "mt2 pb4 pb2-sma", onChange: (v) => saveField("classi_custom", v) }))), /* @__PURE__ */ wp.element.createElement("div", { ...blockProps }, /* @__PURE__ */ wp.element.createElement(ServerSideRender, { block: BLOCK, attributes, httpMethod: "POST" })));
   }
   registerBlockType(BLOCK, {
     edit: Edit,
@@ -240,15 +292,15 @@
   // src/engine.jsx
   var { registerBlockType: registerBlockType2 } = wp.blocks;
   var { InspectorControls: InspectorControls3, BlockControls: BlockControls2, InnerBlocks, useBlockProps: useBlockProps2, MediaUpload: MediaUpload3, MediaUploadCheck: MediaUploadCheck3 } = wp.blockEditor;
-  var { PanelBody: PanelBody2, TextControl: TextControl2, TextareaControl: TextareaControl2, SelectControl: SelectControl2, ToggleControl, CheckboxControl, Button: Button3, SearchControl: SearchControl3, Modal: Modal2, ToolbarGroup: ToolbarGroup2, ToolbarButton: ToolbarButton2 } = wp.components;
-  var { useState: useState3, useEffect: useEffect3, Fragment: Fragment2 } = wp.element;
+  var { PanelBody: PanelBody2, TextControl: TextControl3, TextareaControl: TextareaControl2, SelectControl: SelectControl2, ToggleControl, CheckboxControl: CheckboxControl2, Button: Button3, SearchControl: SearchControl3, Modal: Modal2, ToolbarGroup: ToolbarGroup2, ToolbarButton: ToolbarButton2 } = wp.components;
+  var { useState: useState3, useEffect: useEffect3, useRef, Fragment: Fragment2, createPortal } = wp.element;
   var { useSelect: useSelect3 } = wp.data;
   var apiFetch2 = wp.apiFetch;
   var ServerSideRender2 = wp.serverSideRender;
   var DEFS = window.starterBlocksDefs || {};
   var SKIP = ["tab", "message"];
+  var VIDEO_GALLERIES = ["slide", "immagini"];
   var WIDE = ["textarea", "repeater", "gallery", "message", "relationship"];
-  var LABEL_STYLE = { fontSize: 11, textTransform: "uppercase", marginBottom: 4 };
   var isOn = (v) => true === v || 1 === v || "1" === v;
   function defaultOf(field) {
     if ("repeater" === field.type) {
@@ -365,12 +417,12 @@
       [next[i], next[i + dir]] = [next[i + dir], next[i]];
       onChange(next);
     };
-    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("div", { style: LABEL_STYLE }, label), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 8 } }, ids.map((id, i) => /* @__PURE__ */ wp.element.createElement("div", { key: id + "-" + i, style: { width: 84, textAlign: "center" } }, thumbOf(id) ? /* @__PURE__ */ wp.element.createElement("img", { src: thumbOf(id), alt: "", style: { width: 84, height: 64, objectFit: "cover", borderRadius: 4, display: "block" } }) : /* @__PURE__ */ wp.element.createElement("div", { style: { width: 84, height: 64, background: "#eee", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11 } }, media.find((x) => x.id === id) ? "video" : ""), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", justifyContent: "center" } }, /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Sposta prima" }, "\u2190"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", isDestructive: true, onClick: () => onChange(ids.filter((_, n) => n !== i)), label: "Togli" }, "\u2715"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: i === ids.length - 1, onClick: () => move(i, 1), label: "Sposta dopo" }, "\u2192"))))), /* @__PURE__ */ wp.element.createElement(MediaUploadCheck3, null, /* @__PURE__ */ wp.element.createElement(
+    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 8 } }, ids.map((id, i) => /* @__PURE__ */ wp.element.createElement("div", { key: id + "-" + i, style: { width: 84, textAlign: "center" } }, thumbOf(id) ? /* @__PURE__ */ wp.element.createElement("img", { src: thumbOf(id), alt: "", style: { width: 84, height: 64, objectFit: "cover", borderRadius: 4, display: "block" } }) : /* @__PURE__ */ wp.element.createElement("div", { style: { width: 84, height: 64, background: "#eee", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11 } }, media.find((x) => x.id === id) ? "video" : ""), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", justifyContent: "center" } }, /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Sposta prima" }, "\u2190"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", isDestructive: true, onClick: () => onChange(ids.filter((_, n) => n !== i)), label: "Togli" }, "\u2715"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: i === ids.length - 1, onClick: () => move(i, 1), label: "Sposta dopo" }, "\u2192"))))), /* @__PURE__ */ wp.element.createElement(MediaUploadCheck3, null, /* @__PURE__ */ wp.element.createElement(
       MediaUpload3,
       {
-        allowedTypes: "slide" === field.name ? ["image", "video"] : ["image"],
+        allowedTypes: VIDEO_GALLERIES.includes(field.name) ? ["image", "video"] : ["image"],
         multiple: "add",
-        gallery: true,
+        gallery: !VIDEO_GALLERIES.includes(field.name),
         value: ids,
         onSelect: (items) => onChange(items.map((m) => m.id)),
         render: ({ open }) => /* @__PURE__ */ wp.element.createElement(Button3, { variant: "secondary", onClick: open }, ids.length ? "Modifica la selezione" : "Scegli le foto")
@@ -381,7 +433,7 @@
     const id = parseInt(value, 10) || 0;
     const media = useSelect3((select) => id ? select("core").getMedia(id) : null, [id]);
     const name = media && (media.source_url || "").split("/").pop();
-    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("div", { style: LABEL_STYLE }, label), /* @__PURE__ */ wp.element.createElement(MediaUploadCheck3, null, /* @__PURE__ */ wp.element.createElement(
+    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement(MediaUploadCheck3, null, /* @__PURE__ */ wp.element.createElement(
       MediaUpload3,
       {
         value: id,
@@ -395,8 +447,8 @@
     const multi = "multi_select" === field.field_type || "checkbox" === field.field_type;
     if (multi) {
       const current = (Array.isArray(value) ? value : []).map(Number);
-      return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("div", { style: LABEL_STYLE }, field.label), terms.map((t) => /* @__PURE__ */ wp.element.createElement(
-        CheckboxControl,
+      return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, field.label), terms.map((t) => /* @__PURE__ */ wp.element.createElement(
+        CheckboxControl2,
         {
           key: t.id,
           label: t.name,
@@ -446,7 +498,7 @@
       [next[i], next[i + dir]] = [next[i + dir], next[i]];
       onChange(next);
     };
-    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("div", { style: LABEL_STYLE }, field.label), ids.map((id, i) => /* @__PURE__ */ wp.element.createElement("div", { key: id, style: { display: "flex", alignItems: "center", gap: 4, border: "1px solid #ddd", borderRadius: 4, padding: "2px 8px", marginBottom: 4 } }, /* @__PURE__ */ wp.element.createElement("span", { style: { flex: 1 }, dangerouslySetInnerHTML: { __html: titles[id] || `#${id}` } }), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Su" }, "\u2191"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: i === ids.length - 1, onClick: () => move(i, 1), label: "Gi\xF9" }, "\u2193"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", isDestructive: true, label: "Togli", onClick: () => onChange(ids.filter((x) => x !== id)) }, "\u2715"))), /* @__PURE__ */ wp.element.createElement(SearchControl3, { value: search, onChange: setSearch, label: "Cerca", __nextHasNoMarginBottom: true }), /* @__PURE__ */ wp.element.createElement("div", { style: { maxHeight: 160, overflow: "auto", marginTop: 4 } }, found.filter((p) => !ids.includes(p.id)).map((p) => /* @__PURE__ */ wp.element.createElement(Button3, { key: p.id, variant: "tertiary", style: { display: "block", width: "100%", textAlign: "left" }, onClick: () => onChange([...ids, p.id]) }, "+ ", /* @__PURE__ */ wp.element.createElement("span", { dangerouslySetInnerHTML: { __html: p.title && p.title.rendered ? p.title.rendered : `#${p.id}` } })))));
+    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, field.label), ids.map((id, i) => /* @__PURE__ */ wp.element.createElement("div", { key: id, style: { display: "flex", alignItems: "center", gap: 4, border: "1px solid #ddd", borderRadius: 4, padding: "2px 8px", marginBottom: 4 } }, /* @__PURE__ */ wp.element.createElement("span", { style: { flex: 1 }, dangerouslySetInnerHTML: { __html: titles[id] || `#${id}` } }), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Su" }, "\u2191"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: i === ids.length - 1, onClick: () => move(i, 1), label: "Gi\xF9" }, "\u2193"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", isDestructive: true, label: "Togli", onClick: () => onChange(ids.filter((x) => x !== id)) }, "\u2715"))), /* @__PURE__ */ wp.element.createElement(SearchControl3, { value: search, onChange: setSearch, label: "Cerca", __nextHasNoMarginBottom: true }), /* @__PURE__ */ wp.element.createElement("div", { style: { maxHeight: 160, overflow: "auto", marginTop: 4 } }, found.filter((p) => !ids.includes(p.id)).map((p) => /* @__PURE__ */ wp.element.createElement(Button3, { key: p.id, variant: "tertiary", style: { display: "block", width: "100%", textAlign: "left" }, onClick: () => onChange([...ids, p.id]) }, "+ ", /* @__PURE__ */ wp.element.createElement("span", { dangerouslySetInnerHTML: { __html: p.title && p.title.rendered ? p.title.rendered : `#${p.id}` } })))));
   }
   function Field({ field, value, onChange }) {
     const label = field.label;
@@ -455,21 +507,21 @@
       case "text":
       case "url":
       case "email":
-        return /* @__PURE__ */ wp.element.createElement(TextControl2, { label, type: "text" === field.type ? "text" : field.type, value, placeholder: field.placeholder, onChange });
+        return /* @__PURE__ */ wp.element.createElement(TextControl3, { label, type: "text" === field.type ? "text" : field.type, value, placeholder: field.placeholder, onChange });
       case "textarea":
         return /* @__PURE__ */ wp.element.createElement(TextareaControl2, { label, rows: parseInt(field.rows, 10) || 4, value, placeholder: field.placeholder, onChange });
       case "number":
-        return /* @__PURE__ */ wp.element.createElement(TextControl2, { label, type: "number", value, min: field.min, max: field.max, step: field.step, onChange });
+        return /* @__PURE__ */ wp.element.createElement(TextControl3, { label, type: "number", value, min: field.min, max: field.max, step: field.step, onChange });
       case "select":
         if (field.multiple) {
           const current = Array.isArray(value) ? value : [];
-          return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("div", { style: LABEL_STYLE }, label), options.map((o) => /* @__PURE__ */ wp.element.createElement(CheckboxControl, { key: o.value, label: o.label, checked: current.includes(o.value), onChange: (on) => onChange(on ? [...current, o.value] : current.filter((x) => x !== o.value)), __nextHasNoMarginBottom: true })));
+          return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), options.map((o) => /* @__PURE__ */ wp.element.createElement(CheckboxControl2, { key: o.value, label: o.label, checked: current.includes(o.value), onChange: (on) => onChange(on ? [...current, o.value] : current.filter((x) => x !== o.value)), __nextHasNoMarginBottom: true })));
         }
         return /* @__PURE__ */ wp.element.createElement(SelectControl2, { label, value: String(value), options, onChange });
       case "button_group":
-        return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("div", { style: LABEL_STYLE }, label), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 4, flexWrap: "wrap" } }, options.map((o) => /* @__PURE__ */ wp.element.createElement(Button3, { key: o.value, variant: String(value) === String(o.value) ? "primary" : "secondary", onClick: () => onChange(o.value) }, o.label))));
+        return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 4, flexWrap: "wrap" } }, options.map((o) => /* @__PURE__ */ wp.element.createElement(Button3, { key: o.value, variant: String(value) === String(o.value) ? "primary" : "secondary", onClick: () => onChange(o.value) }, o.label))));
       case "true_false":
-        return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement(ToggleControl, { label, checked: !!value, onChange, __nextHasNoMarginBottom: true }));
+        return /* @__PURE__ */ wp.element.createElement("div", { className: "starter-check" }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement(ToggleControl, { label: /* @__PURE__ */ wp.element.createElement("span", { className: "screen-reader-text" }, label), checked: !!value, onChange, __nextHasNoMarginBottom: true }));
       case "link":
         return /* @__PURE__ */ wp.element.createElement(LinkField, { label, value, onChange });
       case "image":
@@ -487,15 +539,24 @@
       case "repeater":
         return /* @__PURE__ */ wp.element.createElement(RepeaterField, { field, rows: value, onChange });
       case "message":
-        return /* @__PURE__ */ wp.element.createElement("p", { style: { margin: "0 0 16px", color: "#555" } }, field.message || label);
+        return /* @__PURE__ */ wp.element.createElement("p", { style: { margin: "0 0 16px", color: "#555" } }, String(field.message || label || "").replace(/<[^>]*>/g, ""));
       default:
-        return /* @__PURE__ */ wp.element.createElement(TextControl2, { label, value, onChange });
+        return /* @__PURE__ */ wp.element.createElement(TextControl3, { label, value, onChange });
     }
   }
+  var CARD = ["link", "image", "file", "gallery", "relationship"];
   function FieldGrid({ fields, values, onChange, columns = 2, scope }) {
-    return /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gap: "8px 24px" } }, fields.filter((f) => f.name && !SKIP.includes(f.type) || "message" === f.type).map(
-      (f, i) => isVisible(f, scope || fields, values) ? /* @__PURE__ */ wp.element.createElement("div", { key: f.key || f.name || i, style: { paddingBottom: 8, ...WIDE.includes(f.type) || 1 === columns ? { gridColumn: "1 / -1" } : {} } }, /* @__PURE__ */ wp.element.createElement(Field, { field: f, value: values[f.name], onChange: (v) => onChange({ ...values, [f.name]: v }) })) : null
-    ));
+    return /* @__PURE__ */ wp.element.createElement("div", { className: "starter-fields", style: { display: "grid", gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gap: "16px 24px", alignItems: "start" } }, fields.filter((f) => f.name && !SKIP.includes(f.type) || "message" === f.type).map((f, i) => {
+      if (!isVisible(f, scope || fields, values)) {
+        return null;
+      }
+      if ("message" === f.type) {
+        return /* @__PURE__ */ wp.element.createElement("div", { key: f.key || i, className: "starter-section" }, String(f.message || f.label || "").replace(/<[^>]*>/g, "").trim());
+      }
+      const wide = WIDE.includes(f.type) || CARD.includes(f.type) || 1 === columns;
+      const body = /* @__PURE__ */ wp.element.createElement(Field, { field: f, value: values[f.name], onChange: (v) => onChange({ ...values, [f.name]: v }) });
+      return /* @__PURE__ */ wp.element.createElement("div", { key: f.key || f.name || i, style: wide ? { gridColumn: "1 / -1" } : void 0 }, CARD.includes(f.type) ? /* @__PURE__ */ wp.element.createElement("div", { className: "starter-card" }, body) : body);
+    }));
   }
   function RepeaterField({ field, rows, onChange }) {
     const list = Array.isArray(rows) ? rows : [];
@@ -512,7 +573,7 @@
       onChange(next);
       setOpen(i + dir);
     };
-    return /* @__PURE__ */ wp.element.createElement("div", { style: { margin: "8px 0 16px" } }, /* @__PURE__ */ wp.element.createElement("div", { style: { ...LABEL_STYLE, marginBottom: 8 } }, field.label), list.map((row, i) => /* @__PURE__ */ wp.element.createElement("div", { key: i, style: { border: "1px solid #ddd", borderRadius: 4, marginBottom: 8 } }, /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", alignItems: "center", gap: 4, padding: "4px 8px", background: i === open ? "#f0f0f1" : "transparent" } }, /* @__PURE__ */ wp.element.createElement(Button3, { variant: "tertiary", onClick: () => setOpen(i === open ? -1 : i), style: { flex: 1, justifyContent: "flex-start", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, i === open ? "\u25BE " : "\u25B8 ", titleOf(row, i)), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Su" }, "\u2191"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: i === list.length - 1, onClick: () => move(i, 1), label: "Gi\xF9" }, "\u2193"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", isDestructive: true, label: "Elimina", onClick: () => {
+    return /* @__PURE__ */ wp.element.createElement("div", { style: { margin: "8px 0 16px" } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, field.label), list.map((row, i) => /* @__PURE__ */ wp.element.createElement("div", { key: i, style: { border: "1px solid #ddd", borderRadius: 4, marginBottom: 8 } }, /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", alignItems: "center", gap: 4, padding: "4px 8px", background: i === open ? "#f0f0f1" : "transparent" } }, /* @__PURE__ */ wp.element.createElement(Button3, { variant: "tertiary", onClick: () => setOpen(i === open ? -1 : i), style: { flex: 1, justifyContent: "flex-start", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, i === open ? "\u25BE " : "\u25B8 ", titleOf(row, i)), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Su" }, "\u2191"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: i === list.length - 1, onClick: () => move(i, 1), label: "Gi\xF9" }, "\u2193"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", isDestructive: true, label: "Elimina", onClick: () => {
       onChange(list.filter((_, n) => n !== i));
       setOpen(Math.max(0, i - 1));
     } }, "\u2715")), i === open && /* @__PURE__ */ wp.element.createElement("div", { style: { padding: "14px 14px 10px" } }, /* @__PURE__ */ wp.element.createElement(FieldGrid, { fields: sub, values: row, onChange: (r) => onChange(list.map((x, n) => n === i ? r : x)) })))), !(parseInt(field.max, 10) && list.length >= parseInt(field.max, 10)) && /* @__PURE__ */ wp.element.createElement(Button3, { variant: "secondary", onClick: () => {
@@ -539,8 +600,8 @@
   }
   function EditModal2({ title, fields, initial, onSave, onClose }) {
     const [values, setValues] = useState3(initial);
-    const tabs = splitTabs(fields);
     const [tab, setTab] = useState3(0);
+    const tabs = splitTabs(fields).filter((t) => t.fields.some((f) => f.name && isVisible(f, fields, values)));
     const current = tabs[Math.min(tab, tabs.length - 1)];
     return /* @__PURE__ */ wp.element.createElement(Modal2, { title, onRequestClose: onClose, size: "large", style: { width: 1e3, maxWidth: "96vw" }, shouldCloseOnClickOutside: false }, /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: tabs.length > 1 ? "160px 1fr" : "1fr", gap: 28, minHeight: 360 } }, tabs.length > 1 && /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 4, borderRight: "1px solid #e0e0e0", paddingRight: 16 } }, tabs.map((t, i) => /* @__PURE__ */ wp.element.createElement(Button3, { key: i, variant: current === t ? "primary" : "tertiary", onClick: () => setTab(i), style: { justifyContent: "flex-start" } }, t.label))), /* @__PURE__ */ wp.element.createElement("div", null, current && /* @__PURE__ */ wp.element.createElement(FieldGrid, { fields: current.fields, scope: fields, values, onChange: setValues }))), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 24, paddingTop: 16, borderTop: "1px solid #e0e0e0" } }, /* @__PURE__ */ wp.element.createElement(Button3, { variant: "tertiary", onClick: onClose }, "Annulla"), /* @__PURE__ */ wp.element.createElement(Button3, { variant: "primary", onClick: () => onSave(values) }, "Salva")));
   }
@@ -552,8 +613,23 @@
     return function Edit2({ attributes, setAttributes }) {
       const data = attributes.data && !Array.isArray(attributes.data) ? attributes.data : {};
       const values = readFields(fields, data);
-      const blockProps = useBlockProps2();
+      const wrapRef = useRef(null);
+      const blockProps = useBlockProps2({ ref: wrapRef });
       const [modalOpen, setModalOpen] = useState3(false);
+      const [slot, setSlot] = useState3(null);
+      useEffect3(() => {
+        if (!def.inner || !wrapRef.current) {
+          return void 0;
+        }
+        const find = () => setSlot((old) => {
+          const el = wrapRef.current ? wrapRef.current.querySelector("[data-inner-slot]") : null;
+          return el === old ? old : el;
+        });
+        const observer = new window.MutationObserver(find);
+        observer.observe(wrapRef.current, { childList: true, subtree: true });
+        find();
+        return () => observer.disconnect();
+      }, []);
       const save = (next) => setAttributes({ data: mergeData(fields, data, next) });
       return /* @__PURE__ */ wp.element.createElement(Fragment2, null, hasFields && /* @__PURE__ */ wp.element.createElement(BlockControls2, null, /* @__PURE__ */ wp.element.createElement(ToolbarGroup2, null, /* @__PURE__ */ wp.element.createElement(ToolbarButton2, { icon: "edit", label: "Modifica contenuti", onClick: () => setModalOpen(true) }))), modalOpen && /* @__PURE__ */ wp.element.createElement(
         EditModal2,
@@ -567,7 +643,7 @@
           },
           onClose: () => setModalOpen(false)
         }
-      ), /* @__PURE__ */ wp.element.createElement(InspectorControls3, null, hasFields && /* @__PURE__ */ wp.element.createElement(PanelBody2, { title: def.title, initialOpen: true }, /* @__PURE__ */ wp.element.createElement(Button3, { variant: "primary", onClick: () => setModalOpen(true) }, "Modifica contenuti")), advanced && /* @__PURE__ */ wp.element.createElement(PanelBody2, { title: "Avanzate", initialOpen: false }, /* @__PURE__ */ wp.element.createElement(FieldGrid, { fields: advanced.fields, scope: fields, values, columns: 1, onChange: save }))), /* @__PURE__ */ wp.element.createElement("div", { ...blockProps }, /* @__PURE__ */ wp.element.createElement(ServerSideRender2, { block: name, attributes, httpMethod: "POST", urlQueryArgs: { post_id: wp.data.select("core/editor") && wp.data.select("core/editor").getCurrentPostId && wp.data.select("core/editor").getCurrentPostId() || 0 } }), def.inner && /* @__PURE__ */ wp.element.createElement("div", { style: { border: "1px dashed #c3c4c7", padding: 16, margin: 16 } }, /* @__PURE__ */ wp.element.createElement("div", { style: LABEL_STYLE }, "Testo della sezione"), /* @__PURE__ */ wp.element.createElement(InnerBlocks, { template: def.inner.template }))));
+      ), /* @__PURE__ */ wp.element.createElement(InspectorControls3, null, hasFields && /* @__PURE__ */ wp.element.createElement(PanelBody2, { title: def.title, initialOpen: true }, /* @__PURE__ */ wp.element.createElement(Button3, { variant: "primary", onClick: () => setModalOpen(true) }, "Modifica contenuti")), advanced && /* @__PURE__ */ wp.element.createElement(PanelBody2, { title: "Avanzate", initialOpen: false }, /* @__PURE__ */ wp.element.createElement(FieldGrid, { fields: advanced.fields, scope: fields, values, columns: 1, onChange: save }))), /* @__PURE__ */ wp.element.createElement("div", { ...blockProps }, /* @__PURE__ */ wp.element.createElement(ServerSideRender2, { block: name, attributes, httpMethod: "POST", urlQueryArgs: { post_id: wp.data.select("core/editor") && wp.data.select("core/editor").getCurrentPostId && wp.data.select("core/editor").getCurrentPostId() || 0 } }), def.inner && slot && createPortal(/* @__PURE__ */ wp.element.createElement(InnerBlocks, { template: def.inner.template }), slot)));
     };
   }
 
@@ -582,4 +658,44 @@
       // Blocchi dinamici: li disegna il PHP (con i blocchi interni, se ci sono).
     });
   });
+
+  // src/button-icon.jsx
+  var { addFilter } = wp.hooks;
+  var { createHigherOrderComponent } = wp.compose;
+  var { InspectorControls: InspectorControls4 } = wp.blockEditor;
+  var { PanelBody: PanelBody3 } = wp.components;
+  var { Fragment: Fragment3 } = wp.element;
+  addFilter("blocks.registerBlockType", "starter/button-icon-attr", (settings, name) => {
+    if ("core/button" !== name) {
+      return settings;
+    }
+    return { ...settings, attributes: { ...settings.attributes, starterIcon: { type: "string", default: "" } } };
+  });
+  var withIconPanel = createHigherOrderComponent((BlockEdit) => (props) => {
+    if ("core/button" !== props.name) {
+      return /* @__PURE__ */ wp.element.createElement(BlockEdit, { ...props });
+    }
+    const { attributes, setAttributes } = props;
+    return /* @__PURE__ */ wp.element.createElement(Fragment3, null, /* @__PURE__ */ wp.element.createElement(BlockEdit, { ...props }), /* @__PURE__ */ wp.element.createElement(InspectorControls4, null, /* @__PURE__ */ wp.element.createElement(PanelBody3, { title: "Icona nel pulsante", initialOpen: !!attributes.starterIcon }, /* @__PURE__ */ wp.element.createElement(IconField, { label: "Icona a destra del testo", allowNone: true, emptyLabel: "Nessuna icona", value: attributes.starterIcon || "", onChange: (v) => setAttributes({ starterIcon: v }) }), /* @__PURE__ */ wp.element.createElement("p", { style: { fontSize: 12, margin: "8px 0 0", opacity: 0.7 } }, "L'icona compare sul sito, a destra del testo."))));
+  }, "withStarterButtonIcon");
+  addFilter("editor.BlockEdit", "starter/button-icon-panel", withIconPanel);
+  var withIconPreview = createHigherOrderComponent((BlockListBlock) => (props) => {
+    useIconLibrary();
+    if ("core/button" !== props.name || !props.attributes || !props.attributes.starterIcon) {
+      return /* @__PURE__ */ wp.element.createElement(BlockListBlock, { ...props });
+    }
+    const uri = iconDataUri(props.attributes.starterIcon);
+    if (!uri) {
+      return /* @__PURE__ */ wp.element.createElement(BlockListBlock, { ...props });
+    }
+    return /* @__PURE__ */ wp.element.createElement(
+      BlockListBlock,
+      {
+        ...props,
+        className: (props.className ? props.className + " " : "") + "has-starter-icon-edit",
+        wrapperProps: { ...props.wrapperProps || {}, style: { ...(props.wrapperProps || {}).style || {}, "--starter-icon": uri } }
+      }
+    );
+  }, "withStarterButtonIconPreview");
+  addFilter("editor.BlockListBlock", "starter/button-icon-preview", withIconPreview);
 })();

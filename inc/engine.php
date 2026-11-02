@@ -214,11 +214,17 @@ function starter_blocks_value( array $field, array $data, $prefix ) {
 				return '';
 			}
 
-			return array(
+			$link = array(
 				'title'  => (string) ( $raw['title'] ?? '' ),
 				'url'    => (string) $raw['url'],
 				'target' => (string) ( $raw['target'] ?? '' ),
 			);
+
+			if ( array_key_exists( 'icon', $raw ) ) {
+				$link['icon'] = (string) $raw['icon']; // Icona a destra del testo: '' = nessuna; senza la chiave (contenuti vecchi) vale quella del blocco.
+			}
+
+			return $link;
 
 		case 'true_false':
 			return null === $raw ? null : ( ! empty( $raw ) && '0' !== $raw );

@@ -72,7 +72,7 @@ $starter_wrapper = get_block_wrapper_attributes( array( 'class' => 'alignfull co
 						<?php if ( $starter_cta ) : ?>
 							<a <?php echo starter_link_attrs( $starter_cta, starter_button_class( isset( $starter_item['voci_cta_stile'] ) ? $starter_item['voci_cta_stile'] : '', 'button button--outline servizi__button', 'servizi__button' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 								<?php echo starter_flip_text( starter_link_title( $starter_cta ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								<?php echo starter_icon( 'arrow-right', 16, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo starter_link_icon( $starter_cta, 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</a>
 						<?php endif; ?>
 					</div>

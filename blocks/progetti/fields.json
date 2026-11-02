@@ -14,12 +14,380 @@
             "masonry": "Masonry",
             "blocchi": "A blocchi",
             "sfalsata": "Sfalsata",
-            "elenco": "Elenco"
+            "elenco": "Elenco",
+            "slider": "Slider",
+            "carosello": "Carosello",
+            "vetrina": "Anteprima con video"
         },
         "default_value": "classica",
         "return_format": "value",
         "multiple": 0,
         "width": 100
+    },
+    {
+        "key": "field_stpj_blocchi_schema",
+        "name": "blocchi_schema",
+        "label": "A blocchi: schema",
+        "type": "select",
+        "choices": {
+            "classico": "Classico: 2 orizzontali e 1 verticale",
+            "due_una": "2 affiancate e 1 grande",
+            "una_due": "1 grande e 2 affiancate"
+        },
+        "default_value": "classico",
+        "return_format": "value",
+        "multiple": 0,
+        "width": 50,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_slider_ver",
+        "name": "slider_versione",
+        "label": "Slider: versione",
+        "type": "button_group",
+        "choices": {
+            "sovrapposto": "Card sovrapposte",
+            "schermo": "Schermo intero",
+            "orizzontale": "Schermo intero orizzontale",
+            "pannello": "Slider con pannello"
+        },
+        "default_value": "sovrapposto",
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_slider_h",
+        "name": "slider_altezza",
+        "label": "Slider: altezza",
+        "type": "select",
+        "choices": {
+            "100": "Schermo intero",
+            "80": "80% dello schermo",
+            "60": "60% dello schermo"
+        },
+        "default_value": "100",
+        "return_format": "value",
+        "multiple": 0,
+        "width": 50,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_slider_ver",
+                    "operator": "!=",
+                    "value": "schermo"
+                },
+                {
+                    "field": "field_stpj_slider_ver",
+                    "operator": "!=",
+                    "value": "orizzontale"
+                },
+                {
+                    "field": "field_stpj_slider_ver",
+                    "operator": "!=",
+                    "value": "pannello"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_slider_pos",
+        "name": "slider_posizione",
+        "label": "Slider: posizione di riassunto e nome",
+        "type": "select",
+        "choices": {
+            "centro": "Al centro",
+            "basso_sinistra": "In basso a sinistra",
+            "basso_centro": "In basso al centro"
+        },
+        "default_value": "centro",
+        "return_format": "value",
+        "multiple": 0,
+        "width": 50,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_slider_ver",
+                    "operator": "!=",
+                    "value": "pannello"
+                },
+                {
+                    "field": "field_stpj_slider_ver",
+                    "operator": "!=",
+                    "value": "orizzontale"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_slider_pos_h",
+        "name": "slider_posizione_h",
+        "label": "Posizione di riassunto e nome",
+        "type": "select",
+        "choices": {
+            "basso_sinistra": "In basso a sinistra",
+            "basso_centro": "In basso al centro"
+        },
+        "default_value": "basso_sinistra",
+        "return_format": "value",
+        "multiple": 0,
+        "width": 50,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_slider_ver",
+                    "operator": "==",
+                    "value": "orizzontale"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_car_ver",
+        "name": "carosello_versione",
+        "label": "Carosello: versione",
+        "type": "button_group",
+        "choices": {
+            "classico": "Classico",
+            "animato": "Animato (parallasse e inerzia)",
+            "pagina": "Scorre con la pagina (orizzontale)"
+        },
+        "default_value": "classico",
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_hcar_ratio",
+        "name": "hcar_proporzione",
+        "label": "Proporzione delle immagini",
+        "type": "select",
+        "choices": {
+            "full": "Altezza schermo (full height)",
+            "16-9": "16:9",
+            "3-2": "3:2",
+            "4-3": "4:3",
+            "1-1": "1:1",
+            "4-5": "4:5 (verticale)",
+            "3-4": "Verticale 3:4",
+            "2-3": "Verticale 2:3",
+            "9-16": "Verticale 9:16"
+        },
+        "default_value": "4-3",
+        "return_format": "value",
+        "multiple": 0,
+        "width": 100,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_car_ver",
+                    "operator": "==",
+                    "value": "pagina"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_car_auto",
+        "name": "carosello_auto",
+        "label": "Carosello: scorrimento automatico",
+        "type": "true_false",
+        "default_value": 1,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_car_ver",
+                    "operator": "!=",
+                    "value": "pagina"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_car_durata",
+        "name": "carosello_durata",
+        "label": "Secondi per card",
+        "type": "number",
+        "default_value": 4,
+        "min": 2,
+        "max": 15,
+        "append": "s",
+        "width": 50,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_car_ver",
+                    "operator": "!=",
+                    "value": "pagina"
+                },
+                {
+                    "field": "field_stpj_car_auto",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_car_nav_c",
+        "name": "carosello_colore_nav",
+        "label": "Colore dei pallini",
+        "type": "select",
+        "choices": {
+            "": "Predefinito",
+            "slot_1": "Background",
+            "slot_2": "Testo",
+            "slot_3": "Primario",
+            "slot_4": "Secondario",
+            "slot_5": "Accento",
+            "slot_6": "Secondario Accenteo"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0,
+        "width": 50,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_car_ver",
+                    "operator": "!=",
+                    "value": "pagina"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_grid_full",
+        "name": "griglia_full",
+        "label": "A tutta la larghezza dello schermo",
+        "type": "true_false",
+        "default_value": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_car_ver",
+                    "operator": "!=",
+                    "value": "pagina"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_slider_ver",
+                    "operator": "!=",
+                    "value": "schermo"
+                },
+                {
+                    "field": "field_stpj_slider_ver",
+                    "operator": "!=",
+                    "value": "orizzontale"
+                },
+                {
+                    "field": "field_stpj_slider_ver",
+                    "operator": "!=",
+                    "value": "pannello"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_el_align",
@@ -28,7 +396,8 @@
         "type": "button_group",
         "choices": {
             "centro": "Nome al centro",
-            "sinistra": "Nome a sinistra"
+            "sinistra": "Nome a sinistra",
+            "inline": "Immagine nel nome"
         },
         "default_value": "centro",
         "conditional_logic": [
@@ -85,6 +454,18 @@
                     "field": "field_stpj_el_align",
                     "operator": "==",
                     "value": "sinistra"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "elenco"
+                },
+                {
+                    "field": "field_stpj_el_align",
+                    "operator": "==",
+                    "value": "inline"
                 }
             ]
         ]
@@ -240,9 +621,69 @@
         "width": 100
     },
     {
+        "key": "field_stpj_colonne_xl",
+        "name": "colonne_xl",
+        "label": "Oltre 1920px",
+        "type": "select",
+        "choices": {
+            "": "Come desktop",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0,
+        "width": 25,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_grid_full",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_grid_full",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                }
+            ]
+        ]
+    },
+    {
         "key": "field_stpj_colonne",
         "name": "colonne",
-        "label": "Colonne",
+        "label": "Desktop",
         "type": "select",
         "choices": {
             "2": "2",
@@ -253,7 +694,7 @@
         "default_value": "3",
         "return_format": "value",
         "multiple": 0,
-        "width": 33,
+        "width": 25,
         "conditional_logic": [
             [
                 {
@@ -267,6 +708,20 @@
                     "field": "field_stpj_visual",
                     "operator": "==",
                     "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
                 }
             ]
         ]
@@ -284,7 +739,7 @@
         "default_value": "2",
         "return_format": "value",
         "multiple": 0,
-        "width": 33,
+        "width": 25,
         "conditional_logic": [
             [
                 {
@@ -298,6 +753,20 @@
                     "field": "field_stpj_visual",
                     "operator": "==",
                     "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
                 }
             ]
         ]
@@ -314,7 +783,7 @@
         "default_value": "1",
         "return_format": "value",
         "multiple": 0,
-        "width": 34,
+        "width": 25,
         "conditional_logic": [
             [
                 {
@@ -329,6 +798,20 @@
                     "operator": "==",
                     "value": "masonry"
                 }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                }
             ]
         ]
     },
@@ -342,7 +825,10 @@
             "3-2": "3:2",
             "4-3": "4:3",
             "1-1": "1:1",
-            "4-5": "4:5 (verticale)"
+            "4-5": "4:5 (verticale)",
+            "3-4": "Verticale 3:4",
+            "2-3": "Verticale 2:3",
+            "9-16": "Verticale 9:16"
         },
         "default_value": "4-3",
         "return_format": "value",
@@ -354,6 +840,91 @@
                     "field": "field_stpj_visual",
                     "operator": "==",
                     "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_car_ver",
+                    "operator": "!=",
+                    "value": "pagina"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_blocchi_schema",
+                    "operator": "==",
+                    "value": "due_una"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_blocchi_schema",
+                    "operator": "==",
+                    "value": "una_due"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_prop_grande",
+        "name": "proporzione_grande",
+        "label": "Proporzione dell'immagine grande",
+        "type": "select",
+        "choices": {
+            "16-9": "16:9",
+            "2-1": "2:1",
+            "21-9": "21:9",
+            "3-2": "3:2"
+        },
+        "default_value": "16-9",
+        "return_format": "value",
+        "multiple": 0,
+        "width": 100,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_blocchi_schema",
+                    "operator": "==",
+                    "value": "due_una"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_blocchi_schema",
+                    "operator": "==",
+                    "value": "una_due"
                 }
             ]
         ]
@@ -377,7 +948,44 @@
             "mb9": "MB9 — 9 rem",
             "mb10": "MB10 — 10 rem",
             "mb20": "MB20 — 20 px"
-        }
+        },
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_quarto",
@@ -392,6 +1000,16 @@
                     "field": "field_stpj_visual",
                     "operator": "==",
                     "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_blocchi_schema",
+                    "operator": "!=",
+                    "value": "due_una"
+                },
+                {
+                    "field": "field_stpj_blocchi_schema",
+                    "operator": "!=",
+                    "value": "una_due"
                 }
             ]
         ]
@@ -405,7 +1023,51 @@
         "min": 0,
         "max": 120,
         "append": "px",
-        "width": 50
+        "width": 50,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_gap_y",
@@ -416,12 +1078,105 @@
         "min": 0,
         "max": 200,
         "append": "px",
-        "width": 50
+        "width": 50,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_hr_video",
         "type": "message",
-        "message": "<hr style=\"margin:4px 0\">"
+        "message": "<hr style=\"margin:4px 0\">",
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "elenco"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_slider_ver",
+                    "operator": "!=",
+                    "value": "pannello"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_video_hover",
@@ -429,7 +1184,63 @@
         "label": "Video al passaggio del mouse",
         "type": "true_false",
         "default_value": 1,
-        "width": 100
+        "width": 100,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "elenco"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_slider_ver",
+                    "operator": "!=",
+                    "value": "pannello"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_tab_titolo",
@@ -442,7 +1253,44 @@
         "label": "Animazione logo",
         "type": "true_false",
         "default_value": 0,
-        "width": 50
+        "width": 50,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_logo_tinta",
@@ -453,6 +1301,59 @@
         "width": 50,
         "conditional_logic": [
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
                 {
                     "field": "field_stpj_anim_logo",
                     "operator": "==",
@@ -473,12 +1374,100 @@
         "default_value": "riassunto",
         "return_format": "value",
         "multiple": 0,
-        "width": 100
+        "width": 100,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_msg_riassunto",
         "type": "message",
-        "message": "<strong style=\"font-size:14px\">RIASSUNTO</strong>"
+        "message": "<strong style=\"font-size:14px\">RIASSUNTO</strong>",
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_riass_mostra",
@@ -486,7 +1475,58 @@
         "label": "Mostra il riassunto",
         "type": "true_false",
         "default_value": 1,
-        "width": 50
+        "width": 50,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_riass_tag",
@@ -509,6 +1549,83 @@
         "width": 50,
         "conditional_logic": [
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
                 {
                     "field": "field_stpj_riass_mostra",
                     "operator": "==",
@@ -547,6 +1664,83 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
                     "field": "field_stpj_riass_mostra",
                     "operator": "==",
                     "value": "1"
@@ -577,6 +1771,59 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
                     "field": "field_stpj_riass_mostra",
                     "operator": "==",
                     "value": "1"
@@ -599,6 +1846,79 @@
         "width": 100,
         "conditional_logic": [
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
                 {
                     "field": "field_stpj_riass_mostra",
                     "operator": "==",
@@ -632,6 +1952,83 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
                     "field": "field_stpj_riass_mostra",
                     "operator": "==",
                     "value": "1"
@@ -659,6 +2056,59 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_riass_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
                     "field": "field_stpj_riass_mostra",
                     "operator": "==",
                     "value": "1"
@@ -669,7 +2119,58 @@
     {
         "key": "field_stpj_msg_cliente",
         "type": "message",
-        "message": "<strong style=\"font-size:14px\">NOME DEL CLIENTE</strong>"
+        "message": "<strong style=\"font-size:14px\">NOME DEL CLIENTE</strong>",
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_cli_mostra",
@@ -680,6 +2181,83 @@
         "width": 50,
         "conditional_logic": [
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
                 {
                     "field": "field_stpj_anim_logo",
                     "operator": "!=",
@@ -709,6 +2287,113 @@
         "width": 50,
         "conditional_logic": [
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
                 {
                     "field": "field_stpj_cli_mostra",
                     "operator": "==",
@@ -752,6 +2437,113 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
                     "field": "field_stpj_cli_mostra",
                     "operator": "==",
                     "value": "1"
@@ -787,6 +2579,79 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
                     "field": "field_stpj_cli_mostra",
                     "operator": "==",
                     "value": "1"
@@ -814,6 +2679,79 @@
         "width": 100,
         "conditional_logic": [
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
                 {
                     "field": "field_stpj_cli_mostra",
                     "operator": "==",
@@ -847,12 +2785,166 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_cli_mostra",
                     "operator": "==",
                     "value": "1"
                 }
             ],
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
                 {
                     "field": "field_stpj_anim_logo",
                     "operator": "==",
@@ -880,6 +2972,79 @@
         "width": 50,
         "conditional_logic": [
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_cli_mostra",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_anim_logo",
+                    "operator": "!=",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
                 {
                     "field": "field_stpj_cli_mostra",
                     "operator": "==",
@@ -912,7 +3077,75 @@
         "default_value": "testo",
         "return_format": "value",
         "multiple": 0,
-        "width": 100
+        "width": 100,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stpj_stile_cat_ov",
+        "name": "stile_categorie_ov",
+        "label": "Categorie sull'immagine",
+        "type": "select",
+        "choices": {
+            "tab": "Tab",
+            "testo": "Testo",
+            "nessuna": "Nessuna"
+        },
+        "default_value": "tab",
+        "return_format": "value",
+        "multiple": 0,
+        "width": 100,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_forma_cat",
@@ -930,9 +3163,86 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
                     "value": "tab_sopra"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "tab"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "tab"
                 }
             ]
         ]
@@ -953,6 +3263,11 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
                     "value": "tab_sotto"
@@ -960,9 +3275,164 @@
             ],
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
                     "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "singole"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "singole"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "singole"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "singole"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "singole"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "tab"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "singole"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "tab"
                 },
                 {
                     "field": "field_stpj_forma_cat",
@@ -997,6 +3467,11 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
                     "value": "testo"
@@ -1004,9 +3479,188 @@
             ],
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
                     "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "tab"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "tab"
                 },
                 {
                     "field": "field_stpj_forma_cat",
@@ -1036,6 +3690,11 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
                     "value": "testo"
@@ -1043,9 +3702,188 @@
             ],
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
                     "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sopra"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "tab"
+                },
+                {
+                    "field": "field_stpj_forma_cat",
+                    "operator": "==",
+                    "value": "unica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "==",
+                    "value": "tab"
                 },
                 {
                     "field": "field_stpj_forma_cat",
@@ -1071,12 +3909,118 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
                     "value": "testo"
                 }
             ],
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
                 {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
@@ -1111,12 +4055,118 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
                     "value": "testo"
                 }
             ],
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
                 {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
@@ -1151,12 +4201,118 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
                     "value": "testo"
                 }
             ],
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "tab_sotto"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "==",
+                    "value": "testo"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
                 {
                     "field": "field_stpj_stile_cat",
                     "operator": "==",
@@ -1175,7 +4331,84 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
                     "operator": "!=",
                     "value": "nessuna"
                 }
@@ -1202,7 +4435,84 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
                     "field": "field_stpj_stile_cat",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "carosello"
+                },
+                {
+                    "field": "field_stpj_stile_cat",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "slider"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
+                    "operator": "!=",
+                    "value": "nessuna"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
+                    "field": "field_stpj_stile_cat_ov",
                     "operator": "!=",
                     "value": "nessuna"
                 }
@@ -1220,7 +4530,51 @@
         "label": "Visualizza filtri",
         "type": "true_false",
         "default_value": 1,
-        "width": 50
+        "width": 50,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "elenco"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                }
+            ]
+        ]
     },
     {
         "key": "field_stpj_filtri_stile",
@@ -1240,6 +4594,71 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "elenco"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
                     "field": "field_stpj_schede",
                     "operator": "==",
                     "value": "1"
@@ -1256,6 +4675,96 @@
         "width": 100,
         "conditional_logic": [
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_filtri_stile",
+                    "operator": "==",
+                    "value": "frase"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_filtri_stile",
+                    "operator": "==",
+                    "value": "frase"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_filtri_stile",
+                    "operator": "==",
+                    "value": "frase"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_filtri_stile",
+                    "operator": "==",
+                    "value": "frase"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "elenco"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                },
+                {
+                    "field": "field_stpj_filtri_stile",
+                    "operator": "==",
+                    "value": "frase"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
                 {
                     "field": "field_stpj_schede",
                     "operator": "==",
@@ -1289,6 +4798,71 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "elenco"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
                     "field": "field_stpj_schede",
                     "operator": "==",
                     "value": "1"
@@ -1315,6 +4889,71 @@
         "width": 33,
         "conditional_logic": [
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "elenco"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
                 {
                     "field": "field_stpj_schede",
                     "operator": "==",
@@ -1343,6 +4982,71 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "elenco"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
                     "field": "field_stpj_schede",
                     "operator": "==",
                     "value": "1"
@@ -1366,6 +5070,71 @@
         "conditional_logic": [
             [
                 {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "elenco"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
+                {
                     "field": "field_stpj_schede",
                     "operator": "==",
                     "value": "1"
@@ -1382,6 +5151,71 @@
         "width": 50,
         "conditional_logic": [
             [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "classica"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "masonry"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "blocchi"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "sfalsata"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "elenco"
+                },
+                {
+                    "field": "field_stpj_schede",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ],
+            [
+                {
+                    "field": "field_stpj_visual",
+                    "operator": "==",
+                    "value": "vetrina"
+                },
                 {
                     "field": "field_stpj_schede",
                     "operator": "==",

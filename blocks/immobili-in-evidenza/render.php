@@ -42,7 +42,7 @@ $starter_wrapper = get_block_wrapper_attributes( array( 'class' => 'alignfull co
 			</div>
 			<a <?php echo $starter_link_at; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php echo starter_flip_text( $starter_link_tx ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<?php echo starter_icon( 'arrow-right', 16, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo starter_link_icon( $starter_link, 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</a>
 		</div>
 

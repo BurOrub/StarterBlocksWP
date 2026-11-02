@@ -51,7 +51,11 @@ if ( 'muted' === $starter_bg ) {
 				<?php $starter_eyebrow_tag = starter_heading_tag( 'occhiello', 'p' ); ?>
 				<<?php echo esc_html( $starter_eyebrow_tag ); ?> class="eyebrow"><?php echo starter_inline( $starter_eyebrow ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></<?php echo esc_html( $starter_eyebrow_tag ); ?>>
 			<?php endif; ?>
-			<div class="starter-inner"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- blocchi interni già disegnati da WordPress. ?></div>
+			<?php if ( ! empty( $is_preview ) ) : // Nell'editor il testo si scrive qui dentro: l'editor mette in questo spazio i blocchi interni (src/engine.jsx). ?>
+				<div class="starter-inner" data-inner-slot></div>
+			<?php else : ?>
+				<div class="starter-inner"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- blocchi interni già disegnati da WordPress. ?></div>
+			<?php endif; ?>
 		</div>
 	</div>
 	<?php if ( 'muted' === $starter_bg ) : ?>

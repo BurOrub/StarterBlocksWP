@@ -31,6 +31,12 @@ $starter_wrapper = get_block_wrapper_attributes( array( 'class' => 'alignfull he
 		<div class="hero-slider__slides" aria-hidden="true" data-hero-slider="<?php echo esc_attr( $starter_delay * 1000 ); ?>">
 			<?php foreach ( array_values( $starter_images ) as $starter_i => $starter_id ) : ?>
 				<?php
+				if ( wp_attachment_is( 'video', $starter_id ) ) {
+					// Video come sfondo: muto, in loop; parte da solo (e si ferma quando la slide cambia, vedi initHeroSlider in JS/scripts.js).
+					echo '<video class="hero-slider__video' . ( 0 === $starter_i ? ' is-active' : '' ) . '" muted loop playsinline disablepictureinpicture preload="' . ( 0 === $starter_i ? 'auto' : 'metadata' ) . '"' . ( 0 === $starter_i ? ' autoplay' : '' ) . ' tabindex="-1">' . starter_video_sources( (string) wp_get_attachment_url( $starter_id ) ) . '</video>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- starter_video_sources() scappa gli URL.
+					continue;
+				}
+
 				echo wp_get_attachment_image(
 					$starter_id,
 					'starter-hero',
@@ -68,10 +74,10 @@ $starter_wrapper = get_block_wrapper_attributes( array( 'class' => 'alignfull he
 		<?php if ( $starter_has_link || $starter_has_link2 ) : ?>
 			<div class="hero-slider__actions">
 				<?php if ( $starter_has_link ) : ?>
-					<a <?php echo starter_link_attrs( $starter_link, starter_button_class( starter_bf( 'link_stile' ), 'button button--light' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_flip_text( starter_link_title( $starter_link ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<a <?php echo starter_link_attrs( $starter_link, starter_button_class( starter_bf( 'link_stile' ), 'button button--light' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_flip_text( starter_link_title( $starter_link ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo starter_link_icon( $starter_link ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				<?php endif; ?>
 				<?php if ( $starter_has_link2 ) : ?>
-					<a <?php echo starter_link_attrs( $starter_link2, starter_button_class( starter_bf( 'link_2_stile' ), 'button button--outline' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_flip_text( starter_link_title( $starter_link2 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<a <?php echo starter_link_attrs( $starter_link2, starter_button_class( starter_bf( 'link_2_stile' ), 'button button--outline' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_flip_text( starter_link_title( $starter_link2 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo starter_link_icon( $starter_link2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>

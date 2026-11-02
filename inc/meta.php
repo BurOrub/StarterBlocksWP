@@ -200,11 +200,17 @@ function starter_meta_clean_value( array $field, $raw ) {
 				return '';
 			}
 
-			return array(
+			$link = array(
 				'title'  => sanitize_text_field( (string) ( $raw['title'] ?? '' ) ),
 				'url'    => esc_url_raw( (string) $raw['url'] ),
 				'target' => '_blank' === ( $raw['target'] ?? '' ) ? '_blank' : '',
 			);
+
+			if ( array_key_exists( 'icon', $raw ) ) {
+				$link['icon'] = preg_replace( '/[^a-z0-9\-]/', '', strtolower( (string) $raw['icon'] ) );
+			}
+
+			return $link;
 
 		case 'select':
 		case 'button_group':
