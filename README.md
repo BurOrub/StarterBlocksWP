@@ -10,6 +10,7 @@ Content blocks for the [Starter Theme](https://github.com/BurOrub/StarterThemeWP
 - **Install**: download the latest [release](../../releases/latest) (`starter-blocks.zip`), upload it in *Plugins → Add New → Upload*, activate.
 - **Build** (only to change the editor code): `sh build.sh` compiles `src/index.jsx` into `build/index.js` using the theme's `esbuild` (no `npm install` here).
 - Block data keeps the format of the previous blocks, so existing pages keep working.
+- **Updates**: the plugin checks the latest release of [StarterBlocksWP](https://github.com/BurOrub/StarterBlocksWP) on GitHub (every 6 hours) and WordPress shows the usual update notice. On a local development copy (a folder with `.git` on a `.local`, `.test` or `localhost` site) no notice is shown. To turn it off: `define( 'STARTER_BLOCKS_UPDATE_REPO', '' );` in `wp-config.php`.
 
 ---
 
@@ -23,3 +24,4 @@ Blocchi di contenuto per lo [Starter Theme](https://github.com/BurOrub/StarterTh
 - **Installazione**: scarica l'ultima [release](../../releases/latest) (`starter-blocks.zip`), caricala da *Plugin → Aggiungi nuovo → Carica*, attiva.
 - **Compilazione** (solo per cambiare il codice dell'editor): `sh build.sh` compila `src/index.jsx` in `build/index.js` con `esbuild` del tema (qui non serve `npm install`).
 - I dati dei blocchi mantengono il formato dei blocchi precedenti, quindi le pagine già fatte continuano a funzionare.
+- **Aggiornamenti**: il plugin controlla l'ultima release di [StarterBlocksWP](https://github.com/BurOrub/StarterBlocksWP) su GitHub (ogni 6 ore) e WordPress mostra la notifica normale. Sulla copia di sviluppo in locale (cartella con `.git` su un sito `.local`, `.test` o `localhost`) la notifica non compare. Per spegnerlo: `define( 'STARTER_BLOCKS_UPDATE_REPO', '' );` in `wp-config.php`.
