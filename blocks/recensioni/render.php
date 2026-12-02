@@ -36,7 +36,7 @@ $starter_wrapper  = get_block_wrapper_attributes( array( 'class' => 'alignfull c
 
 			<div class="reviews__controls">
 				<?php if ( $starter_link ) : ?>
-					<a <?php echo starter_link_attrs( $starter_link, 'reviews__all' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( starter_link_title( $starter_link ) ); ?></a>
+					<a <?php echo starter_link_attrs( $starter_link, 'reviews__all' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( starter_link_title( $starter_link, __( 'Vedi tutte le recensioni', 'slug-theme' ) ) ); ?></a>
 				<?php endif; ?>
 				<button type="button" class="round-button" data-scroll-for="<?php echo esc_attr( $starter_track_id ); ?>" data-scroll-dir="-1" aria-label="<?php esc_attr_e( 'Recensione precedente', 'slug-theme' ); ?>"><?php echo starter_icon( 'chevron-left', 20, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 				<button type="button" class="round-button" data-scroll-for="<?php echo esc_attr( $starter_track_id ); ?>" data-scroll-dir="1" aria-label="<?php esc_attr_e( 'Recensione successiva', 'slug-theme' ); ?>"><?php echo starter_icon( 'chevron-right', 20, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>

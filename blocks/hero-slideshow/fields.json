@@ -1,0 +1,77 @@
+[
+	{
+		"key": "field_sths_immagini",
+		"name": "immagini",
+		"label": "Foto",
+		"type": "gallery",
+		"return_format": "id",
+		"min": 1,
+		"max": 6
+	},
+	{
+		"key": "field_sths_titolo",
+		"name": "titolo",
+		"label": "Titolo (H1)",
+		"type": "textarea",
+		"rows": 2
+	},
+	{
+		"key": "field_sths_titolo_tag",
+		"name": "titolo_tag",
+		"label": "Tag HTML del titolo",
+		"type": "select",
+		"choices": {
+			"auto": "Automatico (consigliato)",
+			"h1": "H1",
+			"h2": "H2",
+			"h3": "H3",
+			"h4": "H4",
+			"h5": "H5",
+			"h6": "H6",
+			"span": "span",
+			"p": "p"
+		},
+		"default_value": "auto",
+		"return_format": "value",
+		"multiple": 0
+	},
+	{
+		"key": "field_sths_testo",
+		"name": "testo",
+		"label": "Testo sotto il titolo",
+		"type": "textarea",
+		"rows": 3
+	},
+	{
+		"key": "field_sths_durata",
+		"name": "durata",
+		"label": "Secondi per foto (0 = non cambia da sola)",
+		"type": "number",
+		"default_value": 5,
+		"min": 0,
+		"max": 15
+	},
+	{
+		"key": "field_sths_zoom",
+		"name": "zoom",
+		"label": "Zoom lento sulle foto",
+		"type": "true_false",
+		"default_value": 1
+	},
+	{
+		"key": "field_sths_nav",
+		"name": "navigazione",
+		"label": "Mostra frecce e barrette",
+		"type": "true_false",
+		"default_value": 1
+	},
+	{
+		"key": "field_sths_fuoco",
+		"name": "fuoco_y",
+		"label": "Punto focale verticale delle foto (%)",
+		"type": "number",
+		"default_value": 60,
+		"min": 0,
+		"max": 100
+	}
+]

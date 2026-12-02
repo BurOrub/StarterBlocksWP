@@ -1,0 +1,42 @@
+{
+	"apiVersion": 3,
+	"name": "starter-theme/hero-slideshow",
+	"title": "Hero con slideshow",
+	"description": "Foto a tutta altezza che cambiano in dissolvenza con uno zoom lento; titolo e testo fissi in basso a sinistra, frecce e barrette a destra.",
+	"category": "starter",
+	"icon": "format-gallery",
+	"keywords": [
+		"hero",
+		"slideshow",
+		"zoom",
+		"copertina"
+	],
+	"supports": {
+		"align": [
+			"full"
+		],
+		"anchor": true,
+		"customClassName": true,
+		"html": false
+	},
+	"textdomain": "slug-theme",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"name": {
+			"type": "string"
+		},
+		"mode": {
+			"type": "string"
+		},
+		"data": {
+			"type": "object",
+			"default": {}
+		},
+		"id": {
+			"type": "string"
+		}
+	}
+}
