@@ -4,7 +4,7 @@
 
 Content blocks for the [Starter Theme](https://github.com/BurOrub/StarterThemeWP), built as native WordPress blocks (React in the editor, PHP on the site). No other plugin needed.
 
-- **Blocks**: *Elenco servizi* (side menu that follows the scroll + one card per service). More to come.
+- **Blocks**: 27 blocks (heroes, sliders, sections, team, reviews, map, contacts, portfolio, real estate…). Full list with a short description and the field names: [BLOCCHI.md](BLOCCHI.md).
 - **Editing**: side panel in the editor, or the pencil in the block toolbar: a wide window; changes are applied to the block only when you press *Save*.
 - **Requires**: the Starter Theme (the blocks use its functions, styles and scripts).
 - **Install**: download the latest [release](../../releases/latest) (`starter-blocks.zip`), upload it in *Plugins → Add New → Upload*, activate.
@@ -18,7 +18,7 @@ Content blocks for the [Starter Theme](https://github.com/BurOrub/StarterThemeWP
 
 Blocchi di contenuto per lo [Starter Theme](https://github.com/BurOrub/StarterThemeWP), come blocchi nativi di WordPress (React nell'editor, PHP sul sito). Non serve nessun altro plugin.
 
-- **Blocchi**: *Elenco servizi* (menu laterale che segue lo scroll + una scheda per servizio). Altri in arrivo.
+- **Blocchi**: 27 blocchi (hero, slider, sezioni, team, recensioni, mappa, contatti, portfolio, immobili…). Elenco completo con una breve descrizione e i nomi dei campi: [BLOCCHI.md](BLOCCHI.md).
 - **Modifica**: pannello laterale nell'editor, oppure la matita nella barra del blocco: una finestra larga; le modifiche si applicano al blocco solo premendo *Salva*.
 - **Richiede**: lo Starter Theme (i blocchi usano le sue funzioni, i suoi stili e i suoi script).
 - **Installazione**: scarica l'ultima [release](../../releases/latest) (`starter-blocks.zip`), caricala da *Plugin → Aggiungi nuovo → Carica*, attiva.
