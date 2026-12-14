@@ -14,6 +14,14 @@ if ( ! is_array( $starter_items ) || ! $starter_items ) {
 	return;
 }
 
+// Starter Live: il marcatore dice quale campo mostra l'elemento. Icona (e titolo, se manca l'etichetta) compaiono due volte e cambiano insieme.
+$starter_mark = static function ( $row, $field ) {
+	return starter_live_attrs( array( 'src' => 'fieldnum', 'key' => 'voci_' . (int) $row . '_voci_' . $field ) );
+};
+$starter_svg  = static function ( $row, $item, $size ) use ( $starter_mark ) {
+	return preg_replace( '/<svg\b/', '<svg' . $starter_mark( $row, 'icona' ), starter_icon( $item['voci_icona'] ? $item['voci_icona'] : 'key', $size, 1.9 ), 1 );
+};
+
 $starter_wrapper = get_block_wrapper_attributes( array( 'class' => 'alignfull content-block servizi' ) );
 ?>
 
@@ -21,15 +29,15 @@ $starter_wrapper = get_block_wrapper_attributes( array( 'class' => 'alignfull co
 	<div class="block-wrap servizi__grid">
 
 		<nav class="servizi__nav" aria-label="<?php esc_attr_e( 'Servizi', 'slug-theme' ); ?>">
-			<?php foreach ( $starter_items as $starter_item ) : ?>
+			<?php foreach ( $starter_items as $starter_row => $starter_item ) : ?>
 				<?php
 				$starter_id    = sanitize_title( (string) $starter_item['voci_id'] );
-				$starter_label = '' !== trim( (string) $starter_item['voci_etichetta'] ) ? $starter_item['voci_etichetta'] : $starter_item['voci_titolo'];
+				$starter_field = '' !== trim( (string) $starter_item['voci_etichetta'] ) ? 'etichetta' : 'titolo';
 				?>
 				<?php if ( $starter_id ) : ?>
 					<a href="#<?php echo esc_attr( $starter_id ); ?>" data-servizio="<?php echo esc_attr( $starter_id ); ?>">
-						<span class="icon-circle"><?php echo starter_icon( $starter_item['voci_icona'] ? $starter_item['voci_icona'] : 'key', 18, 1.9 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-						<span class="servizi__label-wrap"><span class="servizi__label"><?php echo esc_html( $starter_label ); ?></span></span>
+						<span class="icon-circle"><?php echo $starter_svg( $starter_row, $starter_item, 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						<span class="servizi__label-wrap"><span class="servizi__label"<?php echo $starter_mark( $starter_row, $starter_field ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo preg_replace( '~</?a\b[^>]*>~i', '', starter_inline( $starter_item[ 'voci_' . $starter_field ] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></span>
 					</a>
 				<?php endif; ?>
 			<?php endforeach; ?>
@@ -51,14 +59,14 @@ $starter_wrapper = get_block_wrapper_attributes( array( 'class' => 'alignfull co
 
 					<div class="servizi__body">
 						<div class="servizi__head">
-							<span class="icon-circle"><?php echo starter_icon( $starter_item['voci_icona'] ? $starter_item['voci_icona'] : 'key', 22, 1.9 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+							<span class="icon-circle"><?php echo $starter_svg( $starter_row, $starter_item, 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							<?php if ( $starter_item['voci_occhiello'] ) : ?>
-								<span class="eyebrow"><?php echo esc_html( $starter_item['voci_occhiello'] ); ?></span>
+								<span class="eyebrow"<?php echo $starter_mark( $starter_row, 'occhiello' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_inline( $starter_item['voci_occhiello'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							<?php endif; ?>
 						</div>
-						<h2 class="title-h3 text-balance servizi__title"><?php echo esc_html( $starter_item['voci_titolo'] ); ?></h2>
+						<h2 class="title-h3 text-balance servizi__title"<?php echo $starter_mark( $starter_row, 'titolo' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_inline( $starter_item['voci_titolo'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
 						<?php if ( $starter_item['voci_testo'] ) : ?>
-							<p class="servizi__text"><?php echo esc_html( $starter_item['voci_testo'] ); ?></p>
+							<p class="servizi__text"<?php echo $starter_mark( $starter_row, 'testo' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo starter_inline( $starter_item['voci_testo'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 						<?php endif; ?>
 
 						<?php if ( $starter_lines ) : ?>

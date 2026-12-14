@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Starter Blocks
  * Description: Blocchi custom di Gutenberg per il tema Starter.
- * Version: 0.3.2
+ * Version: 0.3.3
  * Requires PHP: 7.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -49,6 +49,18 @@ function starter_poc_rows( $data ) {
 	}
 
 	return $rows;
+}
+
+/* Campi di "Elenco servizi" (chiave, nome, etichetta, tipo): servono a Starter Live e alle traduzioni. L'editor usa src/servizi.jsx. */
+function starter_poc_fields() {
+	static $fields = null;
+
+	if ( null === $fields ) {
+		$fields = (array) json_decode( (string) file_get_contents( STARTER_POC_DIR . 'templates/elenco-servizi-fields.json' ), true );
+		$fields = starter_blocks_live_choices( $fields );
+	}
+
+	return $fields;
 }
 
 /* Disegno del blocco sul sito e nell'anteprima dell'editor (stesso HTML del blocco). */

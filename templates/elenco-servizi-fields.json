@@ -1,0 +1,22 @@
+[
+	{
+		"key": "field_ses_voci",
+		"name": "voci",
+		"label": "Servizi",
+		"type": "repeater",
+		"sub_fields": [
+			{ "key": "field_ses_id", "name": "voci_id", "label": "Ancora", "type": "anchor" },
+			{ "key": "field_ses_icona", "name": "voci_icona", "label": "Icona", "type": "starter_icon", "default_value": "key", "allow_null": 0 },
+			{ "key": "field_ses_occhiello", "name": "voci_occhiello", "label": "Occhiello", "type": "text" },
+			{ "key": "field_ses_titolo", "name": "voci_titolo", "label": "Titolo", "type": "text" },
+			{ "key": "field_ses_etichetta", "name": "voci_etichetta", "label": "Etichetta nel menu", "type": "text" },
+			{ "key": "field_ses_testo", "name": "voci_testo", "label": "Testo", "type": "textarea" },
+			{ "key": "field_ses_immagine", "name": "voci_immagine", "label": "Immagine", "type": "image" },
+			{ "key": "field_ses_elenco", "name": "voci_elenco", "label": "Elenco con spunte", "type": "textarea" },
+			{ "key": "field_ses_cta", "name": "voci_cta", "label": "Pulsante", "type": "link" },
+			{ "key": "field_btn_fe28e255b4de", "name": "voci_cta_stile", "label": "Stile pulsante", "type": "select", "choices": {} }
+		]
+	},
+	{ "key": "field_group_starter_elenco_servizi_adv_bg", "name": "sfondo_sezione", "label": "Sfondo della sezione", "type": "select", "choices": {} },
+	{ "key": "field_group_starter_elenco_servizi_adv_classes", "name": "classi_custom", "label": "Classi CSS", "type": "css" }
+]

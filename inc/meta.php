@@ -61,6 +61,8 @@ function starter_field_def( $key ) {
 			$walk( $block['fields'] );
 		}
 
+		$walk( starter_poc_fields() );
+
 		foreach ( starter_meta_registry() as $group ) {
 			$walk( $group['fields'] );
 		}

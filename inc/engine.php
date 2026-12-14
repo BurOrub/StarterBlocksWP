@@ -129,7 +129,7 @@ function starter_blocks_attachment( $id ) {
 		}
 	}
 
-	return $out;
+	return apply_filters( 'starter_blocks_attachment', $out, $id );
 }
 
 /* Il valore di un allegato nel formato richiesto dal campo (id, array o url). */
