@@ -1,6 +1,6 @@
 # Blocchi / Blocks
 
-**27 blocchi** del plugin Starter Blocks (nome `starter-theme/<cartella>`). Per ognuno: cosa fa e i campi del pannello di modifica (nome del campo e tipo). I campi «tag HTML» (`*_tag`: occhiello e titolo possono essere H1–H6, span o p) non sono elencati. Elenco generato dai file `block.json` e `fields.json`; per le condizioni di visibilità di ogni campo vedi `fields.json`.
+**27 blocchi** del plugin Orub Blocks (nome `starter-theme/<cartella>`). Per ognuno: cosa fa e i campi del pannello di modifica (nome del campo e tipo). I campi «tag HTML» (`*_tag`: occhiello e titolo possono essere H1–H6, span o p) non sono elencati. Elenco generato dai file `block.json` e `fields.json`; per le condizioni di visibilità di ogni campo vedi `fields.json`.
 
 | Blocco | Nome | Cosa fa |
 |---|---|---|

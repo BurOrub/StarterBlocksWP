@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Starter Blocks
- * Description: Blocchi custom di Gutenberg per il tema Starter.
- * Version: 0.3.4
+ * Plugin Name: Orub Blocks
+ * Description: Blocchi custom di Gutenberg per Orub Starter Theme.
+ * Version: 0.3.5
  * Requires PHP: 7.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
