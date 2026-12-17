@@ -2,8 +2,12 @@
 /**
  * Plugin Name: Orub Blocks
  * Description: Blocchi custom di Gutenberg per Orub Starter Theme.
- * Version: 0.3.5
+ * Version: 0.3.6
+ * Requires at least: 6.4
+ * Plugin URI: https://github.com/BurOrub/StarterBlocksWP
  * Requires PHP: 7.4
+ * Author: Denis Burani
+ * Author URI: https://buranidenis.com
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: starter-blocks
