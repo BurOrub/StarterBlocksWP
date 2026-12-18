@@ -1,11 +1,12 @@
 # Blocchi / Blocks
 
-**27 blocchi** del plugin Orub Blocks (nome `starter-theme/<cartella>`). Per ognuno: cosa fa e i campi del pannello di modifica (nome del campo e tipo). I campi «tag HTML» (`*_tag`: occhiello e titolo possono essere H1–H6, span o p) non sono elencati. Elenco generato dai file `block.json` e `fields.json`; per le condizioni di visibilità di ogni campo vedi `fields.json`.
+**28 blocchi** del plugin Starter Blocks (nome `starter-theme/<cartella>`). Per ognuno: cosa fa e i campi del pannello di modifica (nome del campo e tipo). I campi «tag HTML» (`*_tag`: occhiello e titolo possono essere H1–H6, span o p) non sono elencati. Elenco generato dai file `block.json` e `fields.json`; per le condizioni di visibilità di ogni campo vedi `fields.json`.
 
 | Blocco | Nome | Cosa fa |
 |---|---|---|
 | Contatti | `contatti` | Elenco dei recapiti (dai dati del footer) e modulo di contatto. |
 | Immobili — Elenco | `elenco-immobili` | Tutti gli immobili con filtri (GET, senza AJAX), 9 per pagina con paginazione. |
+| Elenco con sfondo | `elenco-sfondo` | Nomi grandi uno sotto l'altro: al passaggio del mouse (o scorrendo, su telefono) lo sfondo diventa la copertina o il video del contenuto. Portfolio, immobili, articoli e ogni altro tipo di contenuto. |
 | Hero con foto e video | `hero-media` | Apertura della pagina: occhiello (H1 piccolo), titolo (H2 grande), testo, due pulsanti, foto dei clienti e a destra una foto e un video verticale con due etichette. |
 | Hero con slider | `hero-slider` | Foto a tutta larghezza che cambiano in dissolvenza, titolo, testo e pulsante. |
 | Hero con slideshow | `hero-slideshow` | Foto a tutta altezza che cambiano in dissolvenza con uno zoom lento; titolo e testo fissi in basso a sinistra, frecce e barrette a destra. |
@@ -57,6 +58,40 @@ Tutti gli immobili con filtri (GET, senza AJAX), 9 per pagina con paginazione.
 | Titolo grande | `titolo` | testo |
 | Testo introduttivo | `testo` | testo lungo |
 | Sfondo della sezione | `sfondo_sezione` | scelta— Nessuno, Chiaro (grigio leggero), Background, Testo, Primario, Secondario, Accento, Secondario Accenteo |
+| Classi CSS personalizzate | `classi_custom` | testo |
+
+## Elenco con sfondo (`starter-theme/elenco-sfondo`)
+
+Nomi grandi uno sotto l'altro: al passaggio del mouse (o scorrendo, su telefono) lo sfondo diventa la copertina o il video del contenuto. Portfolio, immobili, articoli e ogni altro tipo di contenuto.
+
+| Campo | Nome | Tipo |
+|---|---|---|
+| Cosa mostrare | `tipo` | tipo di contenuto |
+| Quali | `quali` | pulsanti— Tutti, Per categoria, Scelti a mano |
+| Categorie | `categorie` | categorie |
+| Voci scelte | `voci` | contenuti scelti |
+| Quante voci | `numero` | numero |
+| Ordine | `ordine` | scelta— Prima i più recenti, Alfabetico, Campo “Ordine” del contenuto |
+| Immagine per chi non ha la copertina | `immagine_riserva` | foto |
+| Pulsante in fondo | `link` | link |
+| Stile del pulsante | `link_stile` | scelta— Predefinito del blocco, Pieno 1, Contorno 1, Pieno 2, Contorno 2, Chiaro (sopra le foto) |
+| Dimensione del nome | `titolo_dimensione` | scelta— {'display': 'Titolo grande (hero) — 56–104 px', 'title-1': 'Titolo 1 (H1) — 44–80 px', 'title-2': 'Titolo 2 (H2) — 36–56 px', 'title-3': 'Titolo 3 (H3) — 28–40 px', 'title-4': 'Titolo 4 (H4) — 24–32 px', 'title-5': 'Titolo 5 (H5) — 18–20 px', 'eyebrow': 'Titolo 6 / etichetta (H6) — 13 px'}, {'xx-large': 'XXL (frase in evidenza) — 32–52 px', 'x-large': 'XL (testo in evidenza) — 22–28 px', 'large': 'Grande (testo introduttivo) — 19–22 px', 'medium': 'Media (testo) — 17–18 px', 'small': 'Piccola — 15 px'} |
+| Colore | `titolo_colore` | scelta— Predefinito |
+| Colore della voce attiva | `titolo_colore_hover` | scelta— Predefinito |
+| Nome in maiuscolo | `maiuscolo` | sì/no |
+| Sotto il nome | `etichetta` | scelta— Niente, Categoria |
+| Sotto il nome | `etichetta_immobile` | scelta— Niente, Contratto, Zona, Prezzo |
+| Quando si vede | `etichetta_mostra` | scelta— Sempre, con la descrizione di fianco, Solo al passaggio |
+| Descrizione (riassunto) al passaggio | `sottotitolo_mostra` | sì/no |
+| Dimensione della riga sotto | `sottotitolo_dimensione` | scelta— {'display': 'Titolo grande (hero) — 56–104 px', 'title-1': 'Titolo 1 (H1) — 44–80 px', 'title-2': 'Titolo 2 (H2) — 36–56 px', 'title-3': 'Titolo 3 (H3) — 28–40 px', 'title-4': 'Titolo 4 (H4) — 24–32 px', 'title-5': 'Titolo 5 (H5) — 18–20 px', 'eyebrow': 'Titolo 6 / etichetta (H6) — 13 px'}, {'xx-large': 'XXL (frase in evidenza) — 32–52 px', 'x-large': 'XL (testo in evidenza) — 22–28 px', 'large': 'Grande (testo introduttivo) — 19–22 px', 'medium': 'Media (testo) — 17–18 px', 'small': 'Piccola — 15 px'} |
+| Sfondo iniziale | `sfondo_iniziale` | pulsanti— Colore, Immagine |
+| Colore iniziale | `sfondo_iniziale_colore` | scelta— Predefinito |
+| Immagine iniziale | `sfondo_iniziale_immagine` | foto |
+| Cambio dello sfondo | `animazione` | scelta— Dissolvenza, Tendina, Segui il mouse |
+| Velo nero | `velo` | scelta— Leggero, Medio, Forte |
+| Altezza minima | `altezza` | scelta— Schermo intero, 80% dello schermo, Quanto il contenuto |
+| Allineamento | `allineamento` | pulsanti— A sinistra, Al centro |
+| Lineetta accanto alla voce attiva | `lineetta` | sì/no |
 | Classi CSS personalizzate | `classi_custom` | testo |
 
 ## Hero con foto e video (`starter-theme/hero-media`)

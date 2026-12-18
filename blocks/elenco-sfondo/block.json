@@ -1,0 +1,44 @@
+{
+	"apiVersion": 3,
+	"name": "starter-theme/elenco-sfondo",
+	"title": "Elenco con sfondo",
+	"description": "Nomi grandi uno sotto l'altro: al passaggio del mouse (o scorrendo, su telefono) lo sfondo diventa la copertina o il video del contenuto. Portfolio, immobili, articoli e ogni altro tipo di contenuto.",
+	"category": "starter",
+	"icon": "cover-image",
+	"keywords": [
+		"portfolio",
+		"immobili",
+		"articoli",
+		"elenco",
+		"sfondo",
+		"hover"
+	],
+	"supports": {
+		"align": [
+			"full"
+		],
+		"anchor": true,
+		"customClassName": true,
+		"html": false
+	},
+	"textdomain": "slug-theme",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"name": {
+			"type": "string"
+		},
+		"mode": {
+			"type": "string"
+		},
+		"data": {
+			"type": "object",
+			"default": {}
+		},
+		"id": {
+			"type": "string"
+		}
+	}
+}

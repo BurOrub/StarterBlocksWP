@@ -15,7 +15,8 @@ return array(
 		'description'  => '<p><strong>Orub Blocks</strong> contiene i blocchi dei contenuti di Orub Starter Theme: blocchi nativi di WordPress, che si inseriscono nell\'editor come quelli normali. Non servono altri plugin, nemmeno ACF.</p>
 <h3>Cosa contiene</h3>
 <ul>
-<li><strong>27 blocchi pronti</strong>, nel gruppo <em>Orub</em> dell\'editor: hero (con foto, video, slider o slideshow), intestazione della pagina, sezioni affiancate, testo affiancato, due riquadri, striscia valori, slider, team, recensioni, Instagram, ultimi articoli, prodotti in evidenza, contatti con modulo, mappa.</li>
+<li><strong>28 blocchi pronti</strong>, nel gruppo <em>Orub</em> dell\'editor: hero (con foto, video, slider o slideshow), intestazione della pagina, sezioni affiancate, testo affiancato, due riquadri, striscia valori, slider, team, recensioni, Instagram, ultimi articoli, prodotti in evidenza, contatti con modulo, mappa.</li>
+<li><strong>Elenco con sfondo:</strong> i nomi di progetti, immobili, articoli o altri contenuti in grande; al passaggio del mouse lo sfondo diventa la copertina o il video della voce.</li>
 <li><strong>Blocchi del Portfolio:</strong> elenco dei progetti (griglia, elenco, slider e caroselli) e i blocchi della scheda del progetto (testata, testo, media, crediti).</li>
 <li><strong>Blocchi degli Immobili:</strong> hero della home con ricerca, immobili in evidenza, elenco con filtri.</li>
 <li><strong>Campi di Portfolio e Immobili</strong> (cliente, anno, prezzo, superficie, galleria…), al posto di quelli di ACF.</li>
@@ -39,7 +40,8 @@ return array(
 <p>Sì, nel tema figlio: nella cartella <code>esempi</code> di Orub Child Theme c\'è un blocco di esempio da copiare.</p>
 <h4>Funziona con altri temi?</h4>
 <p>No, è fatto per Orub Starter Theme.</p>',
-		'changelog'    => '<h4>0.3.6</h4><ul><li>Finestra dei dettagli completa, in italiano e in inglese: descrizione, installazione, domande frequenti e novità.</li></ul>
+		'changelog'    => '<h4>0.3.7</h4><ul><li>Nuovo blocco Elenco con sfondo, per Portfolio, Immobili, Articoli e gli altri tipi di contenuto. Richiede Orub Starter Theme 1.0.22.</li></ul>
+<h4>0.3.6</h4><ul><li>Finestra dei dettagli completa, in italiano e in inglese: descrizione, installazione, domande frequenti e novità.</li></ul>
 <h4>0.3.5</h4><ul><li>Nuovo nome Orub Blocks, con icona e banner.</li></ul>
 <h4>0.3.4</h4><ul><li>"Verifica di nuovo" trova subito la versione nuova.</li></ul>
 <h4>0.3.3</h4><ul><li>Elenco servizi modificabile da Orub Live e traducibile.</li></ul>
@@ -52,7 +54,8 @@ return array(
 		'description'  => '<p><strong>Orub Blocks</strong> holds the content blocks of Orub Starter Theme: native WordPress blocks, added in the editor like the standard ones. No other plugin is needed, not even ACF.</p>
 <h3>What it includes</h3>
 <ul>
-<li><strong>27 ready-made blocks</strong>, in the editor\'s <em>Orub</em> group: heroes (with photo, video, slider or slideshow), page header, side-by-side sections, side-by-side text, two boxes, values strip, slider, team, reviews, Instagram, latest posts, featured products, contacts with form, map.</li>
+<li><strong>28 ready-made blocks</strong>, in the editor\'s <em>Orub</em> group: heroes (with photo, video, slider or slideshow), page header, side-by-side sections, side-by-side text, two boxes, values strip, slider, team, reviews, Instagram, latest posts, featured products, contacts with form, map.</li>
+<li><strong>List with background:</strong> the names of projects, properties, posts or other content in large type; on hover the background becomes the item\'s cover or video.</li>
 <li><strong>Portfolio blocks:</strong> project list (grid, list, sliders and carousels) and the blocks of the project page (header, text, media, credits).</li>
 <li><strong>Real estate blocks:</strong> home hero with search, featured properties, list with filters.</li>
 <li><strong>Portfolio and Real estate fields</strong> (client, year, price, surface, gallery…), instead of the ACF ones.</li>
@@ -76,7 +79,8 @@ return array(
 <p>Yes, in the child theme: the <code>esempi</code> folder of Orub Child Theme has a sample block to copy.</p>
 <h4>Does it work with other themes?</h4>
 <p>No, it is made for Orub Starter Theme.</p>',
-		'changelog'    => '<h4>0.3.6</h4><ul><li>Complete details window, in Italian and English: description, installation, FAQ and changes.</li></ul>
+		'changelog'    => '<h4>0.3.7</h4><ul><li>New List with background block, for Portfolio, Real estate, Posts and the other content types. Requires Orub Starter Theme 1.0.22.</li></ul>
+<h4>0.3.6</h4><ul><li>Complete details window, in Italian and English: description, installation, FAQ and changes.</li></ul>
 <h4>0.3.5</h4><ul><li>New name Orub Blocks, with icon and banner.</li></ul>
 <h4>0.3.4</h4><ul><li>"Check again" finds the new version right away.</li></ul>
 <h4>0.3.3</h4><ul><li>Services list editable with Orub Live and translatable.</li></ul>

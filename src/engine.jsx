@@ -19,7 +19,9 @@ const DEFS = window.starterBlocksDefs || {};
 const SKIP = [ 'tab', 'message' ];
 /* Gallerie che ammettono anche video (slider; sfondo dell'hero con slider). */
 const VIDEO_GALLERIES = [ 'slide', 'immagini' ];
-const WIDE = [ 'textarea', 'repeater', 'gallery', 'message', 'relationship' ];
+const WIDE = [ 'textarea', 'repeater', 'gallery', 'message', 'relationship', 'content_terms', 'content_posts' ];
+/* Campi con un elenco di id come valore. */
+const LISTS = [ 'gallery', 'relationship', 'content_terms', 'content_posts' ];
 const LABEL_STYLE = { fontSize: 11, textTransform: 'uppercase', marginBottom: 4 };
 
 /* ------------------------------------------------------------------ dati: da "data" a valori e ritorno */
@@ -33,7 +35,7 @@ function defaultOf( field ) {
 	if ( 'true_false' === field.type ) {
 		return isOn( field.default_value );
 	}
-	if ( 'gallery' === field.type || 'relationship' === field.type || ( 'select' === field.type && field.multiple ) ) {
+	if ( LISTS.includes( field.type ) || ( 'select' === field.type && field.multiple ) ) {
 		return [];
 	}
 	return undefined === field.default_value || null === field.default_value ? '' : field.default_value;
@@ -61,7 +63,7 @@ export function readFields( fields, data, prefix = '' ) {
 			values[ f.name ] = defaultOf( f );
 		} else if ( 'true_false' === f.type ) {
 			values[ f.name ] = isOn( raw );
-		} else if ( 'gallery' === f.type || 'relationship' === f.type ) {
+		} else if ( LISTS.includes( f.type ) ) {
 			values[ f.name ] = Array.isArray( raw ) ? raw : [];
 		} else if ( 'image' === f.type && Array.isArray( raw ) ) {
 			values[ f.name ] = raw[ 0 ] || ''; // Contenuti vecchi, salvati quando il campo era una galleria.
@@ -259,7 +261,7 @@ function TaxonomyField( { field, value, onChange } ) {
 }
 
 /* Elenco di contenuti scelti a mano (es. prodotti): si cerca per titolo e si aggiunge; l'ordine si cambia con le frecce. */
-function RelationshipField( { field, value, onChange } ) {
+function RelationshipField( { field, value, onChange, load } ) {
 	const ids = ( Array.isArray( value ) ? value : [] ).map( ( v ) => parseInt( v, 10 ) ).filter( Boolean );
 	const type = ( Array.isArray( field.post_type ) ? field.post_type[ 0 ] : field.post_type ) || 'post';
 	const [ search, setSearch ] = useState( '' );
@@ -273,13 +275,13 @@ function RelationshipField( { field, value, onChange } ) {
 
 	useEffect( () => {
 		if ( ids.length ) {
-			apiFetch( { path: `/wp/v2/${ type }?include=${ ids.join( ',' ) }&per_page=100&_fields=id,title&context=edit` } ).then( rememberAll ).catch( () => {} );
+			( load ? load( { include: ids.join( ',' ) } ) : apiFetch( { path: `/wp/v2/${ type }?include=${ ids.join( ',' ) }&per_page=100&_fields=id,title&context=edit` } ) ).then( rememberAll ).catch( () => {} );
 		}
 	}, [ ids.join( ',' ) ] );
 
 	useEffect( () => {
 		const t = setTimeout( () => {
-			apiFetch( { path: `/wp/v2/${ type }?search=${ encodeURIComponent( search ) }&per_page=12&exclude=${ currentId }&_fields=id,title&context=edit` } ).then( ( list ) => { rememberAll( list ); setFound( list ); } ).catch( () => setFound( [] ) );
+			( load ? load( { search } ) : apiFetch( { path: `/wp/v2/${ type }?search=${ encodeURIComponent( search ) }&per_page=12&exclude=${ currentId }&_fields=id,title&context=edit` } ) ).then( ( list ) => { rememberAll( list ); setFound( list ); } ).catch( () => setFound( [] ) );
 		}, 250 );
 		return () => clearTimeout( t );
 	}, [ search ] );
@@ -313,9 +315,53 @@ function RelationshipField( { field, value, onChange } ) {
 	);
 }
 
+/* ------------------------------------------------------------------ contenuti di qualunque tipo (inc/content-picker.php) */
+
+const contentApi = ( query ) => apiFetch( { path: '/starter-blocks/v1/content?' + new URLSearchParams( query ).toString() } );
+
+/* Tipo di contenuto (Portfolio, Immobili, articoli, CPT futuri). */
+function ContentTypeField( { field, value, onChange } ) {
+	const [ types, setTypes ] = useState( [] );
+
+	useEffect( () => {
+		contentApi( { what: 'types' } ).then( setTypes ).catch( () => {} );
+	}, [] );
+
+	return <SelectControl label={ field.label } value={ String( value || '' ) } options={ [ { value: '', label: '— Scegli —' }, ...types.map( ( t ) => ( { value: t.id, label: t.label } ) ) ] } onChange={ onChange } />;
+}
+
+/* Categorie del tipo scelto. */
+function ContentTermsField( { field, value, type, onChange } ) {
+	const [ terms, setTerms ] = useState( [] );
+	const current = ( Array.isArray( value ) ? value : [] ).map( Number );
+
+	useEffect( () => {
+		setTerms( [] );
+		if ( type ) {
+			contentApi( { what: 'terms', type } ).then( setTerms ).catch( () => {} );
+		}
+	}, [ type ] );
+
+	return (
+		<div style={ { marginBottom: 16 } }>
+			<span className="starter-fields__label">{ field.label }</span>
+			{ terms.map( ( t ) => (
+				<CheckboxControl key={ t.id } label={ t.label } checked={ current.includes( t.id ) } onChange={ ( on ) => onChange( on ? [ ...current, t.id ] : current.filter( ( x ) => x !== t.id ) ) } __nextHasNoMarginBottom />
+			) ) }
+		</div>
+	);
+}
+
+/* Contenuti del tipo scelto, presi a mano: stesso aspetto di RelationshipField. */
+function ContentPostsField( { field, value, type, onChange } ) {
+	const load = ( query ) => ( type ? contentApi( { what: 'posts', type, ...query } ).then( ( list ) => list.map( ( p ) => ( { id: p.id, title: { rendered: p.label } } ) ) ) : Promise.resolve( [] ) );
+
+	return <RelationshipField key={ type } field={ field } value={ value } onChange={ onChange } load={ load } />;
+}
+
 /* ------------------------------------------------------------------ un campo */
 
-function Field( { field, value, onChange } ) {
+function Field( { field, value, type, onChange } ) {
 	const label = field.label;
 	const options = toChoices( Array.isArray( field.choices ) ? Object.fromEntries( field.choices.map( ( c ) => [ c, c ] ) ) : field.choices );
 
@@ -371,6 +417,12 @@ function Field( { field, value, onChange } ) {
 			return <IconField label={ label } value={ value } onChange={ onChange } />;
 		case 'relationship':
 			return <RelationshipField field={ field } value={ value } onChange={ onChange } />;
+		case 'content_type':
+			return <ContentTypeField field={ field } value={ value } onChange={ onChange } />;
+		case 'content_terms':
+			return <ContentTermsField field={ field } value={ value } type={ type } onChange={ onChange } />;
+		case 'content_posts':
+			return <ContentPostsField field={ field } value={ value } type={ type } onChange={ onChange } />;
 		case 'taxonomy':
 			return <TaxonomyField field={ field } value={ value } onChange={ onChange } />;
 		case 'repeater':
@@ -383,9 +435,22 @@ function Field( { field, value, onChange } ) {
 }
 
 /* Elenco di campi su due colonne (i lunghi occupano tutta la riga). */
-const CARD = [ 'link', 'image', 'file', 'gallery', 'relationship' ];
+const CARD = [ 'link', 'image', 'file', 'gallery', 'relationship', 'content_posts' ];
 
 export function FieldGrid( { fields, values, onChange, columns = 2, scope } ) {
+	const all = scope || fields;
+	const typeField = all.find( ( f ) => 'content_type' === f.type );
+	// Cambiando il tipo di contenuto, categorie e voci scelte (dell'altro tipo) non valgono più
+	const change = ( f, v ) => {
+		const next = { ...values, [ f.name ]: v };
+
+		if ( 'content_type' === f.type ) {
+			all.filter( ( x ) => [ 'content_terms', 'content_posts' ].includes( x.type ) ).forEach( ( x ) => { next[ x.name ] = []; } );
+		}
+
+		onChange( next );
+	};
+
 	return (
 		<div className="starter-fields" style={ { display: 'grid', gridTemplateColumns: `repeat(${ columns }, minmax(0, 1fr))`, gap: '16px 24px', alignItems: 'start' } }>
 			{ fields.filter( ( f ) => ( f.name && ! SKIP.includes( f.type ) ) || 'message' === f.type ).map( ( f, i ) => {
@@ -400,7 +465,7 @@ export function FieldGrid( { fields, values, onChange, columns = 2, scope } ) {
 				}
 
 				const wide = WIDE.includes( f.type ) || CARD.includes( f.type ) || 1 === columns;
-				const body = <Field field={ f } value={ values[ f.name ] } onChange={ ( v ) => onChange( { ...values, [ f.name ]: v } ) } />;
+				const body = <Field field={ f } value={ values[ f.name ] } type={ typeField ? values[ typeField.name ] : '' } onChange={ ( v ) => change( f, v ) } />;
 
 				return (
 					<div key={ f.key || f.name || i } style={ wide ? { gridColumn: '1 / -1' } : undefined }>

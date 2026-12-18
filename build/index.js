@@ -300,7 +300,8 @@
   var DEFS = window.starterBlocksDefs || {};
   var SKIP = ["tab", "message"];
   var VIDEO_GALLERIES = ["slide", "immagini"];
-  var WIDE = ["textarea", "repeater", "gallery", "message", "relationship"];
+  var WIDE = ["textarea", "repeater", "gallery", "message", "relationship", "content_terms", "content_posts"];
+  var LISTS = ["gallery", "relationship", "content_terms", "content_posts"];
   var isOn = (v) => true === v || 1 === v || "1" === v;
   function defaultOf(field) {
     if ("repeater" === field.type) {
@@ -309,7 +310,7 @@
     if ("true_false" === field.type) {
       return isOn(field.default_value);
     }
-    if ("gallery" === field.type || "relationship" === field.type || "select" === field.type && field.multiple) {
+    if (LISTS.includes(field.type) || "select" === field.type && field.multiple) {
       return [];
     }
     return void 0 === field.default_value || null === field.default_value ? "" : field.default_value;
@@ -331,7 +332,7 @@
         values[f.name] = defaultOf(f);
       } else if ("true_false" === f.type) {
         values[f.name] = isOn(raw);
-      } else if ("gallery" === f.type || "relationship" === f.type) {
+      } else if (LISTS.includes(f.type)) {
         values[f.name] = Array.isArray(raw) ? raw : [];
       } else if ("image" === f.type && Array.isArray(raw)) {
         values[f.name] = raw[0] || "";
@@ -468,7 +469,7 @@
       }
     );
   }
-  function RelationshipField({ field, value, onChange }) {
+  function RelationshipField({ field, value, onChange, load }) {
     const ids = (Array.isArray(value) ? value : []).map((v) => parseInt(v, 10)).filter(Boolean);
     const type = (Array.isArray(field.post_type) ? field.post_type[0] : field.post_type) || "post";
     const [search, setSearch] = useState3("");
@@ -480,13 +481,13 @@
     const rememberAll = (list) => setTitles((t) => ({ ...t, ...Object.fromEntries(list.map((p) => [p.id, p.title && p.title.rendered ? p.title.rendered : `#${p.id}`])) }));
     useEffect3(() => {
       if (ids.length) {
-        apiFetch2({ path: `/wp/v2/${type}?include=${ids.join(",")}&per_page=100&_fields=id,title&context=edit` }).then(rememberAll).catch(() => {
+        (load ? load({ include: ids.join(",") }) : apiFetch2({ path: `/wp/v2/${type}?include=${ids.join(",")}&per_page=100&_fields=id,title&context=edit` })).then(rememberAll).catch(() => {
         });
       }
     }, [ids.join(",")]);
     useEffect3(() => {
       const t = setTimeout(() => {
-        apiFetch2({ path: `/wp/v2/${type}?search=${encodeURIComponent(search)}&per_page=12&exclude=${currentId}&_fields=id,title&context=edit` }).then((list) => {
+        (load ? load({ search }) : apiFetch2({ path: `/wp/v2/${type}?search=${encodeURIComponent(search)}&per_page=12&exclude=${currentId}&_fields=id,title&context=edit` })).then((list) => {
           rememberAll(list);
           setFound(list);
         }).catch(() => setFound([]));
@@ -500,7 +501,32 @@
     };
     return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, field.label), ids.map((id, i) => /* @__PURE__ */ wp.element.createElement("div", { key: id, style: { display: "flex", alignItems: "center", gap: 4, border: "1px solid #ddd", borderRadius: 4, padding: "2px 8px", marginBottom: 4 } }, /* @__PURE__ */ wp.element.createElement("span", { style: { flex: 1 }, dangerouslySetInnerHTML: { __html: titles[id] || `#${id}` } }), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Su" }, "\u2191"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: i === ids.length - 1, onClick: () => move(i, 1), label: "Gi\xF9" }, "\u2193"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", isDestructive: true, label: "Togli", onClick: () => onChange(ids.filter((x) => x !== id)) }, "\u2715"))), /* @__PURE__ */ wp.element.createElement(SearchControl3, { value: search, onChange: setSearch, label: "Cerca", __nextHasNoMarginBottom: true }), /* @__PURE__ */ wp.element.createElement("div", { style: { maxHeight: 160, overflow: "auto", marginTop: 4 } }, found.filter((p) => !ids.includes(p.id)).map((p) => /* @__PURE__ */ wp.element.createElement(Button3, { key: p.id, variant: "tertiary", style: { display: "block", width: "100%", textAlign: "left" }, onClick: () => onChange([...ids, p.id]) }, "+ ", /* @__PURE__ */ wp.element.createElement("span", { dangerouslySetInnerHTML: { __html: p.title && p.title.rendered ? p.title.rendered : `#${p.id}` } })))));
   }
-  function Field({ field, value, onChange }) {
+  var contentApi = (query) => apiFetch2({ path: "/starter-blocks/v1/content?" + new URLSearchParams(query).toString() });
+  function ContentTypeField({ field, value, onChange }) {
+    const [types, setTypes] = useState3([]);
+    useEffect3(() => {
+      contentApi({ what: "types" }).then(setTypes).catch(() => {
+      });
+    }, []);
+    return /* @__PURE__ */ wp.element.createElement(SelectControl2, { label: field.label, value: String(value || ""), options: [{ value: "", label: "\u2014 Scegli \u2014" }, ...types.map((t) => ({ value: t.id, label: t.label }))], onChange });
+  }
+  function ContentTermsField({ field, value, type, onChange }) {
+    const [terms, setTerms] = useState3([]);
+    const current = (Array.isArray(value) ? value : []).map(Number);
+    useEffect3(() => {
+      setTerms([]);
+      if (type) {
+        contentApi({ what: "terms", type }).then(setTerms).catch(() => {
+        });
+      }
+    }, [type]);
+    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, field.label), terms.map((t) => /* @__PURE__ */ wp.element.createElement(CheckboxControl2, { key: t.id, label: t.label, checked: current.includes(t.id), onChange: (on) => onChange(on ? [...current, t.id] : current.filter((x) => x !== t.id)), __nextHasNoMarginBottom: true })));
+  }
+  function ContentPostsField({ field, value, type, onChange }) {
+    const load = (query) => type ? contentApi({ what: "posts", type, ...query }).then((list) => list.map((p) => ({ id: p.id, title: { rendered: p.label } }))) : Promise.resolve([]);
+    return /* @__PURE__ */ wp.element.createElement(RelationshipField, { key: type, field, value, onChange, load });
+  }
+  function Field({ field, value, type, onChange }) {
     const label = field.label;
     const options = toChoices(Array.isArray(field.choices) ? Object.fromEntries(field.choices.map((c) => [c, c])) : field.choices);
     switch (field.type) {
@@ -534,6 +560,12 @@
         return /* @__PURE__ */ wp.element.createElement(IconField, { label, value, onChange });
       case "relationship":
         return /* @__PURE__ */ wp.element.createElement(RelationshipField, { field, value, onChange });
+      case "content_type":
+        return /* @__PURE__ */ wp.element.createElement(ContentTypeField, { field, value, onChange });
+      case "content_terms":
+        return /* @__PURE__ */ wp.element.createElement(ContentTermsField, { field, value, type, onChange });
+      case "content_posts":
+        return /* @__PURE__ */ wp.element.createElement(ContentPostsField, { field, value, type, onChange });
       case "taxonomy":
         return /* @__PURE__ */ wp.element.createElement(TaxonomyField, { field, value, onChange });
       case "repeater":
@@ -544,8 +576,19 @@
         return /* @__PURE__ */ wp.element.createElement(TextControl3, { label, value, onChange });
     }
   }
-  var CARD = ["link", "image", "file", "gallery", "relationship"];
+  var CARD = ["link", "image", "file", "gallery", "relationship", "content_posts"];
   function FieldGrid({ fields, values, onChange, columns = 2, scope }) {
+    const all = scope || fields;
+    const typeField = all.find((f) => "content_type" === f.type);
+    const change = (f, v) => {
+      const next = { ...values, [f.name]: v };
+      if ("content_type" === f.type) {
+        all.filter((x) => ["content_terms", "content_posts"].includes(x.type)).forEach((x) => {
+          next[x.name] = [];
+        });
+      }
+      onChange(next);
+    };
     return /* @__PURE__ */ wp.element.createElement("div", { className: "starter-fields", style: { display: "grid", gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gap: "16px 24px", alignItems: "start" } }, fields.filter((f) => f.name && !SKIP.includes(f.type) || "message" === f.type).map((f, i) => {
       if (!isVisible(f, scope || fields, values)) {
         return null;
@@ -554,7 +597,7 @@
         return /* @__PURE__ */ wp.element.createElement("div", { key: f.key || i, className: "starter-section" }, String(f.message || f.label || "").replace(/<[^>]*>/g, "").trim());
       }
       const wide = WIDE.includes(f.type) || CARD.includes(f.type) || 1 === columns;
-      const body = /* @__PURE__ */ wp.element.createElement(Field, { field: f, value: values[f.name], onChange: (v) => onChange({ ...values, [f.name]: v }) });
+      const body = /* @__PURE__ */ wp.element.createElement(Field, { field: f, value: values[f.name], type: typeField ? values[typeField.name] : "", onChange: (v) => change(f, v) });
       return /* @__PURE__ */ wp.element.createElement("div", { key: f.key || f.name || i, style: wide ? { gridColumn: "1 / -1" } : void 0 }, CARD.includes(f.type) ? /* @__PURE__ */ wp.element.createElement("div", { className: "starter-card" }, body) : body);
     }));
   }

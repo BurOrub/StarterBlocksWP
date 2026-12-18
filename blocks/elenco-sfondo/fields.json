@@ -1,0 +1,511 @@
+[
+    {
+        "key": "field_stes_tab_contenuto",
+        "label": "Contenuto",
+        "type": "tab"
+    },
+    {
+        "key": "field_stes_tipo",
+        "name": "tipo",
+        "label": "Cosa mostrare",
+        "type": "content_type",
+        "default_value": ""
+    },
+    {
+        "key": "field_stes_quali",
+        "name": "quali",
+        "label": "Quali",
+        "type": "button_group",
+        "choices": {
+            "ultimi": "Tutti",
+            "categoria": "Per categoria",
+            "mano": "Scelti a mano"
+        },
+        "default_value": "ultimi",
+        "return_format": "value"
+    },
+    {
+        "key": "field_stes_categorie",
+        "name": "categorie",
+        "label": "Categorie",
+        "type": "content_terms",
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_quali",
+                    "operator": "==",
+                    "value": "categoria"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_voci",
+        "name": "voci",
+        "label": "Voci scelte",
+        "type": "content_posts",
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_quali",
+                    "operator": "==",
+                    "value": "mano"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_numero",
+        "name": "numero",
+        "label": "Quante voci",
+        "type": "number",
+        "default_value": 8,
+        "min": 1,
+        "max": 20,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_quali",
+                    "operator": "!=",
+                    "value": "mano"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_ordine",
+        "name": "ordine",
+        "label": "Ordine",
+        "type": "select",
+        "choices": {
+            "recenti": "Prima i più recenti",
+            "titolo": "Alfabetico",
+            "manuale": "Campo “Ordine” del contenuto"
+        },
+        "default_value": "recenti",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_quali",
+                    "operator": "!=",
+                    "value": "mano"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_riserva",
+        "name": "immagine_riserva",
+        "label": "Immagine per chi non ha la copertina",
+        "type": "image",
+        "return_format": "id"
+    },
+    {
+        "key": "field_stes_link",
+        "name": "link",
+        "label": "Pulsante in fondo",
+        "type": "link",
+        "return_format": "array"
+    },
+    {
+        "key": "field_btn_stes_link",
+        "name": "link_stile",
+        "label": "Stile del pulsante",
+        "type": "select",
+        "choices": {
+            "": "Predefinito del blocco",
+            "pieno-1": "Pieno 1",
+            "contorno-1": "Contorno 1",
+            "pieno-2": "Pieno 2",
+            "contorno-2": "Contorno 2",
+            "chiaro": "Chiaro (sopra le foto)"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_link",
+                    "operator": "!=empty",
+                    "value": ""
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_tab_testi",
+        "label": "Testi",
+        "type": "tab"
+    },
+    {
+        "key": "field_stes_titolo_tag",
+        "name": "titolo_tag",
+        "label": "Tag HTML del nome",
+        "type": "select",
+        "choices": {
+            "auto": "Automatico (consigliato)",
+            "h1": "H1",
+            "h2": "H2",
+            "h3": "H3",
+            "h4": "H4",
+            "h5": "H5",
+            "h6": "H6",
+            "span": "span",
+            "p": "p"
+        },
+        "default_value": "auto",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_stes_titolo_dim",
+        "name": "titolo_dimensione",
+        "label": "Dimensione del nome",
+        "type": "select",
+        "choices": {
+            "Titoli del tema": {
+                "display": "Titolo grande (hero) — 56–104 px",
+                "title-1": "Titolo 1 (H1) — 44–80 px",
+                "title-2": "Titolo 2 (H2) — 36–56 px",
+                "title-3": "Titolo 3 (H3) — 28–40 px",
+                "title-4": "Titolo 4 (H4) — 24–32 px",
+                "title-5": "Titolo 5 (H5) — 18–20 px",
+                "eyebrow": "Titolo 6 / etichetta (H6) — 13 px"
+            },
+            "Misure di Gutenberg": {
+                "xx-large": "XXL (frase in evidenza) — 32–52 px",
+                "x-large": "XL (testo in evidenza) — 22–28 px",
+                "large": "Grande (testo introduttivo) — 19–22 px",
+                "medium": "Media (testo) — 17–18 px",
+                "small": "Piccola — 15 px"
+            }
+        },
+        "default_value": "title-1",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_col_stes_titolo",
+        "name": "titolo_colore",
+        "label": "Colore",
+        "type": "select",
+        "choices": {
+            "": "Predefinito"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_col_stes_attivo",
+        "name": "titolo_colore_hover",
+        "label": "Colore della voce attiva",
+        "type": "select",
+        "choices": {
+            "": "Predefinito"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_stes_maiuscolo",
+        "name": "maiuscolo",
+        "label": "Nome in maiuscolo",
+        "type": "true_false",
+        "default_value": 0
+    },
+    {
+        "key": "field_stes_msg_sub",
+        "label": "",
+        "message": "Riga sotto il nome",
+        "type": "message"
+    },
+    {
+        "key": "field_stes_etichetta",
+        "name": "etichetta",
+        "label": "Sotto il nome",
+        "type": "select",
+        "choices": {
+            "": "Niente",
+            "categoria": "Categoria"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_tipo",
+                    "operator": "!=",
+                    "value": "immobile"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_etichetta_imm",
+        "name": "etichetta_immobile",
+        "label": "Sotto il nome",
+        "type": "select",
+        "choices": {
+            "": "Niente",
+            "contratto": "Contratto",
+            "zona": "Zona",
+            "prezzo": "Prezzo"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_tipo",
+                    "operator": "==",
+                    "value": "immobile"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_etichetta_mostra",
+        "name": "etichetta_mostra",
+        "label": "Quando si vede",
+        "type": "select",
+        "choices": {
+            "sempre": "Sempre, con la descrizione di fianco",
+            "hover": "Solo al passaggio"
+        },
+        "default_value": "sempre",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_tipo",
+                    "operator": "!=",
+                    "value": "immobile"
+                },
+                {
+                    "field": "field_stes_etichetta",
+                    "operator": "!=empty",
+                    "value": ""
+                }
+            ],
+            [
+                {
+                    "field": "field_stes_tipo",
+                    "operator": "==",
+                    "value": "immobile"
+                },
+                {
+                    "field": "field_stes_etichetta_imm",
+                    "operator": "!=empty",
+                    "value": ""
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_sottotitolo_mostra",
+        "name": "sottotitolo_mostra",
+        "label": "Descrizione (riassunto) al passaggio",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_stes_sub_tag",
+        "name": "sottotitolo_tag",
+        "label": "Tag HTML della descrizione",
+        "type": "select",
+        "choices": {
+            "auto": "Automatico (consigliato)",
+            "h1": "H1",
+            "h2": "H2",
+            "h3": "H3",
+            "h4": "H4",
+            "h5": "H5",
+            "h6": "H6",
+            "span": "span",
+            "p": "p"
+        },
+        "default_value": "auto",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_sottotitolo_mostra",
+                    "operator": "==",
+                    "value": "1"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_sub_dim",
+        "name": "sottotitolo_dimensione",
+        "label": "Dimensione della riga sotto",
+        "type": "select",
+        "choices": {
+            "Titoli del tema": {
+                "display": "Titolo grande (hero) — 56–104 px",
+                "title-1": "Titolo 1 (H1) — 44–80 px",
+                "title-2": "Titolo 2 (H2) — 36–56 px",
+                "title-3": "Titolo 3 (H3) — 28–40 px",
+                "title-4": "Titolo 4 (H4) — 24–32 px",
+                "title-5": "Titolo 5 (H5) — 18–20 px",
+                "eyebrow": "Titolo 6 / etichetta (H6) — 13 px"
+            },
+            "Misure di Gutenberg": {
+                "xx-large": "XXL (frase in evidenza) — 32–52 px",
+                "x-large": "XL (testo in evidenza) — 22–28 px",
+                "large": "Grande (testo introduttivo) — 19–22 px",
+                "medium": "Media (testo) — 17–18 px",
+                "small": "Piccola — 15 px"
+            }
+        },
+        "default_value": "large",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_stes_tab_aspetto",
+        "label": "Aspetto",
+        "type": "tab"
+    },
+    {
+        "key": "field_stes_iniziale",
+        "name": "sfondo_iniziale",
+        "label": "Sfondo iniziale",
+        "type": "button_group",
+        "choices": {
+            "colore": "Colore",
+            "immagine": "Immagine"
+        },
+        "default_value": "colore",
+        "return_format": "value"
+    },
+    {
+        "key": "field_col_stes_iniziale",
+        "name": "sfondo_iniziale_colore",
+        "label": "Colore iniziale",
+        "type": "select",
+        "choices": {
+            "": "Predefinito"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_iniziale",
+                    "operator": "==",
+                    "value": "colore"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_iniziale_img",
+        "name": "sfondo_iniziale_immagine",
+        "label": "Immagine iniziale",
+        "type": "image",
+        "return_format": "id",
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_iniziale",
+                    "operator": "==",
+                    "value": "immagine"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_animazione",
+        "name": "animazione",
+        "label": "Cambio dello sfondo",
+        "type": "select",
+        "choices": {
+            "dissolvenza": "Dissolvenza",
+            "tendina": "Tendina",
+            "segui": "Segui il mouse"
+        },
+        "default_value": "dissolvenza",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_stes_velo",
+        "name": "velo",
+        "label": "Velo nero",
+        "type": "select",
+        "choices": {
+            "55": "Leggero",
+            "65": "Medio",
+            "75": "Forte"
+        },
+        "default_value": "65",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_stes_altezza",
+        "name": "altezza",
+        "label": "Altezza minima",
+        "type": "select",
+        "choices": {
+            "100": "Schermo intero",
+            "80": "80% dello schermo",
+            "auto": "Quanto il contenuto"
+        },
+        "default_value": "100",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_stes_allineamento",
+        "name": "allineamento",
+        "label": "Allineamento",
+        "type": "button_group",
+        "choices": {
+            "sinistra": "A sinistra",
+            "centro": "Al centro"
+        },
+        "default_value": "sinistra",
+        "return_format": "value"
+    },
+    {
+        "key": "field_stes_lineetta",
+        "name": "lineetta",
+        "label": "Lineetta accanto alla voce attiva",
+        "type": "true_false",
+        "default_value": 1,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_stes_allineamento",
+                    "operator": "==",
+                    "value": "sinistra"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_stes_tab_avanzate",
+        "label": "Avanzate",
+        "type": "tab"
+    },
+    {
+        "key": "field_stes_classi",
+        "name": "classi_custom",
+        "label": "Classi CSS personalizzate",
+        "type": "text",
+        "placeholder": "mt2 pb4 pb2-sma"
+    }
+]

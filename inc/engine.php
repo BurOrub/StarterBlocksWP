@@ -72,6 +72,8 @@ function starter_blocks_live_choices( array $fields ) {
 			$fields[ $i ]['choices'] = starter_section_bg_choices();
 		} elseif ( 0 === strpos( (string) ( $field['key'] ?? '' ), 'field_btn_' ) && function_exists( 'starter_button_style_choices' ) ) {
 			$fields[ $i ]['choices'] = starter_button_style_choices( isset( $field['choices']['chiaro'] ) );
+		} elseif ( 0 === strpos( (string) ( $field['key'] ?? '' ), 'field_col_' ) && function_exists( 'starter_named_color_choices' ) ) {
+			$fields[ $i ]['choices'] = array( '' => __( 'Predefinito', 'slug-theme' ) ) + starter_named_color_choices(); // Colori della palette, con il nome che hanno nelle opzioni.
 		}
 
 		if ( ! empty( $field['sub_fields'] ) ) {
@@ -192,6 +194,8 @@ function starter_blocks_value( array $field, array $data, $prefix ) {
 			return $items;
 
 		case 'relationship':
+		case 'content_terms':
+		case 'content_posts':
 			return array_values( array_filter( array_map( 'intval', (array) $raw ) ) );
 
 		case 'wysiwyg':

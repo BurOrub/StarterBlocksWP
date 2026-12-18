@@ -4,7 +4,8 @@
 
 Content blocks for the [Orub Starter Theme](https://github.com/BurOrub/StarterThemeWP), built as native WordPress blocks (React in the editor, PHP on the site). No other plugin needed.
 
-- **Blocks**: 27 blocks (heroes, sliders, sections, team, reviews, map, contacts, portfolio, real estate…). Full list with a short description and the field names: [BLOCCHI.md](BLOCCHI.md).
+- **Blocks**: 28 blocks (heroes, sliders, sections, team, reviews, map, contacts, portfolio, real estate…). Full list with a short description and the field names: [BLOCCHI.md](BLOCCHI.md).
+- **New in 0.3.7 – List with background** (*Elenco con sfondo*): large names one below the other; on hover (or while scrolling, on phones) the background becomes the item's cover or video. Works with Portfolio, Real estate, Posts and any other public content type (not products). Initial background of your choice (palette color or image), role/category/area always visible or only on hover, description beside it, HTML tag and size picked from the theme's own. Requires Orub Starter Theme 1.0.22 or later.
 - **Editing**: side panel in the editor, or the pencil in the block toolbar: a wide window; changes are applied to the block only when you press *Save*.
 - **Requires**: the Orub Starter Theme (the blocks use its functions, styles and scripts).
 - **Install**: download the latest [release](../../releases/latest) (`starter-blocks.zip`), upload it in *Plugins → Add New → Upload*, activate.
@@ -18,7 +19,8 @@ Content blocks for the [Orub Starter Theme](https://github.com/BurOrub/StarterTh
 
 Blocchi di contenuto per lo [Orub Starter Theme](https://github.com/BurOrub/StarterThemeWP), come blocchi nativi di WordPress (React nell'editor, PHP sul sito). Non serve nessun altro plugin.
 
-- **Blocchi**: 27 blocchi (hero, slider, sezioni, team, recensioni, mappa, contatti, portfolio, immobili…). Elenco completo con una breve descrizione e i nomi dei campi: [BLOCCHI.md](BLOCCHI.md).
+- **Blocchi**: 28 blocchi (hero, slider, sezioni, team, recensioni, mappa, contatti, portfolio, immobili…). Elenco completo con una breve descrizione e i nomi dei campi: [BLOCCHI.md](BLOCCHI.md).
+- **Novità della 0.3.7 – Elenco con sfondo**: nomi grandi uno sotto l'altro; al passaggio del mouse (o scorrendo, su telefono) lo sfondo diventa la copertina o il video della voce. Funziona con Portfolio, Immobili, Articoli e ogni altro tipo di contenuto pubblico (non i prodotti). Sfondo iniziale a scelta (colore della palette o immagine), ruolo, categoria o zona sempre visibile o solo al passaggio, descrizione di fianco, tag HTML e dimensione scelti tra quelli del tema. Richiede Orub Starter Theme 1.0.22 o successivo.
 - **Modifica**: pannello laterale nell'editor, oppure la matita nella barra del blocco: una finestra larga; le modifiche si applicano al blocco solo premendo *Salva*.
 - **Richiede**: lo Orub Starter Theme (i blocchi usano le sue funzioni, i suoi stili e i suoi script).
 - **Installazione**: scarica l'ultima [release](../../releases/latest) (`starter-blocks.zip`), caricala da *Plugin → Aggiungi nuovo → Carica*, attiva.

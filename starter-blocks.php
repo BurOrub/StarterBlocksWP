@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Orub Blocks
  * Description: Blocchi custom di Gutenberg per Orub Starter Theme.
- * Version: 0.3.6
+ * Version: 0.3.7
  * Requires at least: 6.4
  * Plugin URI: https://github.com/BurOrub/StarterBlocksWP
  * Requires PHP: 7.4
@@ -24,6 +24,8 @@ define( 'STARTER_POC_URL', plugin_dir_url( __FILE__ ) );
 
 require_once STARTER_POC_DIR . 'inc/engine.php';
 require_once STARTER_POC_DIR . 'inc/meta.php';
+require_once STARTER_POC_DIR . 'inc/content-picker.php';
+require_once STARTER_POC_DIR . 'inc/bg-list.php';
 require_once STARTER_POC_DIR . 'inc/button-icon.php';
 require_once STARTER_POC_DIR . 'inc/updater.php';
 
