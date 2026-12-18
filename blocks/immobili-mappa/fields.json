@@ -1,0 +1,399 @@
+[
+    {
+        "key": "field_imap_tab_contenuto",
+        "label": "Contenuto",
+        "type": "tab"
+    },
+    {
+        "key": "field_imap_occhiello",
+        "name": "occhiello",
+        "label": "Occhiello",
+        "type": "text"
+    },
+    {
+        "key": "field_imap_occhiello_tag",
+        "name": "occhiello_tag",
+        "label": "Tag HTML dell'occhiello",
+        "type": "select",
+        "choices": {
+            "auto": "Automatico (consigliato)",
+            "h1": "H1",
+            "h2": "H2",
+            "h3": "H3",
+            "h4": "H4",
+            "h5": "H5",
+            "h6": "H6",
+            "span": "span",
+            "p": "p"
+        },
+        "default_value": "auto",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_imap_titolo",
+        "name": "titolo",
+        "label": "Titolo",
+        "type": "text"
+    },
+    {
+        "key": "field_imap_titolo_tag",
+        "name": "titolo_tag",
+        "label": "Tag HTML del titolo",
+        "type": "select",
+        "choices": {
+            "auto": "Automatico (consigliato)",
+            "h1": "H1",
+            "h2": "H2",
+            "h3": "H3",
+            "h4": "H4",
+            "h5": "H5",
+            "h6": "H6",
+            "span": "span",
+            "p": "p"
+        },
+        "default_value": "auto",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_imap_titolo_dimensione",
+        "name": "titolo_dimensione",
+        "label": "Dimensione del titolo",
+        "type": "select",
+        "choices": {
+            "": "Predefinita del blocco",
+            "Titoli del tema": {
+                "display": "Titolo grande (hero) — 56–104 px",
+                "title-1": "Titolo 1 (H1) — 44–80 px",
+                "title-2": "Titolo 2 (H2) — 36–56 px",
+                "title-3": "Titolo 3 (H3) — 28–40 px",
+                "title-4": "Titolo 4 (H4) — 24–32 px",
+                "title-5": "Titolo 5 (H5) — 18–20 px",
+                "eyebrow": "Titolo 6 / etichetta (H6) — 13 px"
+            },
+            "Misure di Gutenberg": {
+                "xx-large": "XXL (frase in evidenza) — 32–52 px",
+                "x-large": "XL (testo in evidenza) — 22–28 px",
+                "large": "Grande (testo introduttivo) — 19–22 px",
+                "medium": "Media (testo) — 17–18 px",
+                "small": "Piccola — 15 px"
+            }
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_imap_testo",
+        "name": "testo",
+        "label": "Testo",
+        "type": "textarea",
+        "rows": 3
+    },
+    {
+        "key": "field_imap_link",
+        "name": "link",
+        "label": "Pulsante",
+        "type": "link",
+        "return_format": "array"
+    },
+    {
+        "key": "field_btn_imap_link",
+        "name": "link_stile",
+        "label": "Stile del pulsante",
+        "type": "select",
+        "choices": {
+            "": "Predefinito del blocco",
+            "pieno-1": "Pieno 1",
+            "contorno-1": "Contorno 1",
+            "pieno-2": "Pieno 2",
+            "contorno-2": "Contorno 2"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_imap_link",
+                    "operator": "!=empty",
+                    "value": ""
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_imap_tab_filtri",
+        "label": "Filtri",
+        "type": "tab"
+    },
+    {
+        "key": "field_imap_filtro",
+        "name": "filtro",
+        "label": "Pulsanti colorati",
+        "type": "select",
+        "choices": {
+            "contratto": "Contratto",
+            "tipologia": "Tipologia",
+            "stato_lavori": "Stato dei lavori",
+            "zona": "Zona",
+            "nessuno": "Nessuno"
+        },
+        "default_value": "contratto",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_imap_msg_tendine",
+        "label": "",
+        "message": "Tendine accanto",
+        "type": "message"
+    },
+    {
+        "key": "field_imap_tendina_zona",
+        "name": "tendina_zona",
+        "label": "Zona",
+        "type": "true_false",
+        "default_value": 1,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_imap_filtro",
+                    "operator": "!=",
+                    "value": "zona"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_imap_tendina_tipologia",
+        "name": "tendina_tipologia",
+        "label": "Tipologia",
+        "type": "true_false",
+        "default_value": 1,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_imap_filtro",
+                    "operator": "!=",
+                    "value": "tipologia"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_imap_tendina_stato_lavori",
+        "name": "tendina_stato_lavori",
+        "label": "Stato dei lavori",
+        "type": "true_false",
+        "default_value": 1,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_imap_filtro",
+                    "operator": "!=",
+                    "value": "stato_lavori"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_imap_tendina_contratto",
+        "name": "tendina_contratto",
+        "label": "Contratto",
+        "type": "true_false",
+        "default_value": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_imap_filtro",
+                    "operator": "!=",
+                    "value": "contratto"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_imap_tab_mappa",
+        "label": "Mappa",
+        "type": "tab"
+    },
+    {
+        "key": "field_imap_stile",
+        "name": "stile",
+        "label": "Stile",
+        "type": "select",
+        "choices": {
+            "chiara": "Chiara",
+            "colorata": "Colorata",
+            "scura": "Scura"
+        },
+        "default_value": "chiara",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_imap_altezza",
+        "name": "altezza",
+        "label": "Altezza",
+        "type": "select",
+        "choices": {
+            "bassa": "Bassa — 480 px",
+            "media": "Media — 640 px",
+            "alta": "Alta — quasi tutto lo schermo"
+        },
+        "default_value": "media",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_imap_larghezza",
+        "name": "larghezza",
+        "label": "Larghezza",
+        "type": "select",
+        "choices": {
+            "pagina": "Tutta la pagina",
+            "contenuto": "Come il contenuto"
+        },
+        "default_value": "pagina",
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_imap_raggruppa",
+        "name": "raggruppa",
+        "label": "Raggruppa gli immobili vicini",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_imap_msg_colori",
+        "label": "",
+        "message": "Colori delle categorie, nell'ordine dei pulsanti",
+        "type": "message",
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_imap_filtro",
+                    "operator": "!=",
+                    "value": "nessuno"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_col_imap_1",
+        "name": "colore_1",
+        "label": "Colore 1",
+        "type": "select",
+        "choices": {
+            "": "Predefinito"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_imap_filtro",
+                    "operator": "!=",
+                    "value": "nessuno"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_col_imap_2",
+        "name": "colore_2",
+        "label": "Colore 2",
+        "type": "select",
+        "choices": {
+            "": "Predefinito"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_imap_filtro",
+                    "operator": "!=",
+                    "value": "nessuno"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_col_imap_3",
+        "name": "colore_3",
+        "label": "Colore 3",
+        "type": "select",
+        "choices": {
+            "": "Predefinito"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_imap_filtro",
+                    "operator": "!=",
+                    "value": "nessuno"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_col_imap_4",
+        "name": "colore_4",
+        "label": "Colore 4",
+        "type": "select",
+        "choices": {
+            "": "Predefinito"
+        },
+        "default_value": "",
+        "return_format": "value",
+        "multiple": 0,
+        "conditional_logic": [
+            [
+                {
+                    "field": "field_imap_filtro",
+                    "operator": "!=",
+                    "value": "nessuno"
+                }
+            ]
+        ]
+    },
+    {
+        "key": "field_imap_tab_avanzate",
+        "label": "Avanzate",
+        "type": "tab"
+    },
+    {
+        "key": "field_imap_sfondo_sezione",
+        "name": "sfondo_sezione",
+        "label": "Sfondo della sezione",
+        "type": "select",
+        "choices": {
+            "": "Nessuno",
+            "chiaro": "Chiaro (grigio leggero)",
+            "slot_1": "Background",
+            "slot_2": "Testo",
+            "slot_3": "Primario",
+            "slot_4": "Secondario",
+            "slot_5": "Accento",
+            "slot_6": "Secondario Accenteo"
+        },
+        "return_format": "value",
+        "multiple": 0
+    },
+    {
+        "key": "field_imap_classi",
+        "name": "classi_custom",
+        "label": "Classi CSS personalizzate",
+        "type": "text",
+        "placeholder": "mt2 pb4 pb2-sma"
+    }
+]

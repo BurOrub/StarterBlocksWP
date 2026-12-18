@@ -742,6 +742,26 @@
             "type": "text"
         },
         {
+            "key": "field_imm_posizione_tipo",
+            "name": "posizione_tipo",
+            "label": "Sul sito si vede",
+            "type": "select",
+            "choices": {
+                "punto": "Indirizzo e punto esatto",
+                "zona": "Solo la zona (posizione approssimativa)"
+            },
+            "default_value": "punto",
+            "return_format": "value",
+            "multiple": 0
+        },
+        {
+            "key": "field_imm_posizione",
+            "name": "posizione",
+            "label": "Posizione sulla mappa",
+            "type": "geo",
+            "address": "indirizzo"
+        },
+        {
             "key": "field_imm_titolo_zona",
             "name": "titolo_zona",
             "label": "Titolo “La zona”",

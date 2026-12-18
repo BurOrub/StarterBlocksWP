@@ -6,6 +6,7 @@
  * _campo = chiave del campo), così le pagine già scritte si leggono senza conversioni.
  */
 import { toChoices, IconField, ImageField, LinkField } from './shared';
+import { GeoField } from './geo';
 
 const { registerBlockType } = wp.blocks;
 const { InspectorControls, BlockControls, InnerBlocks, useBlockProps, MediaUpload, MediaUploadCheck } = wp.blockEditor;
@@ -19,7 +20,7 @@ const DEFS = window.starterBlocksDefs || {};
 const SKIP = [ 'tab', 'message' ];
 /* Gallerie che ammettono anche video (slider; sfondo dell'hero con slider). */
 const VIDEO_GALLERIES = [ 'slide', 'immagini' ];
-const WIDE = [ 'textarea', 'repeater', 'gallery', 'message', 'relationship', 'content_terms', 'content_posts' ];
+const WIDE = [ 'textarea', 'repeater', 'gallery', 'message', 'relationship', 'content_terms', 'content_posts', 'geo' ];
 /* Campi con un elenco di id come valore. */
 const LISTS = [ 'gallery', 'relationship', 'content_terms', 'content_posts' ];
 const LABEL_STYLE = { fontSize: 11, textTransform: 'uppercase', marginBottom: 4 };
@@ -361,7 +362,7 @@ function ContentPostsField( { field, value, type, onChange } ) {
 
 /* ------------------------------------------------------------------ un campo */
 
-function Field( { field, value, type, onChange } ) {
+function Field( { field, value, values, type, onChange } ) {
 	const label = field.label;
 	const options = toChoices( Array.isArray( field.choices ) ? Object.fromEntries( field.choices.map( ( c ) => [ c, c ] ) ) : field.choices );
 
@@ -423,6 +424,8 @@ function Field( { field, value, type, onChange } ) {
 			return <ContentTermsField field={ field } value={ value } type={ type } onChange={ onChange } />;
 		case 'content_posts':
 			return <ContentPostsField field={ field } value={ value } type={ type } onChange={ onChange } />;
+		case 'geo':
+			return <GeoField label={ label } value={ value } address={ field.address ? values[ field.address ] : '' } onChange={ onChange } />;
 		case 'taxonomy':
 			return <TaxonomyField field={ field } value={ value } onChange={ onChange } />;
 		case 'repeater':
@@ -465,7 +468,7 @@ export function FieldGrid( { fields, values, onChange, columns = 2, scope } ) {
 				}
 
 				const wide = WIDE.includes( f.type ) || CARD.includes( f.type ) || 1 === columns;
-				const body = <Field field={ f } value={ values[ f.name ] } type={ typeField ? values[ typeField.name ] : '' } onChange={ ( v ) => change( f, v ) } />;
+				const body = <Field field={ f } value={ values[ f.name ] } values={ values } type={ typeField ? values[ typeField.name ] : '' } onChange={ ( v ) => change( f, v ) } />;
 
 				return (
 					<div key={ f.key || f.name || i } style={ wide ? { gridColumn: '1 / -1' } : undefined }>

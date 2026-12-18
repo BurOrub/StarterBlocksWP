@@ -139,18 +139,128 @@
     )));
   }
 
+  // src/geo.jsx
+  var { useState: useState2, useEffect: useEffect2, useRef } = wp.element;
+  var { TextControl: TextControl2, Button: Button2 } = wp.components;
+  var apiFetch2 = wp.apiFetch;
+  var library;
+  function loadLibrary(urls) {
+    if (window.maplibregl) {
+      return Promise.resolve();
+    }
+    if (!library) {
+      library = new Promise((done, fail) => {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = urls.css;
+        document.head.appendChild(link);
+        const script = document.createElement("script");
+        script.src = urls.js;
+        script.onload = done;
+        script.onerror = fail;
+        document.head.appendChild(script);
+      });
+    }
+    return library;
+  }
+  var parse = (value) => {
+    const m = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(value || "");
+    return m ? { lat: Number(m[1]), lng: Number(m[2]) } : null;
+  };
+  function GeoField({ label, value, address, onChange }) {
+    const config = window.starterMeta && window.starterMeta.map || null;
+    const box = useRef();
+    const map = useRef();
+    const marker = useRef();
+    const change = useRef(onChange);
+    const [busy, setBusy] = useState2(false);
+    const [found, setFound] = useState2([]);
+    const [notice, setNotice] = useState2("");
+    change.current = onChange;
+    const save = ({ lat, lng }) => change.current(`${lat.toFixed(6)},${lng.toFixed(6)}`);
+    useEffect2(() => {
+      let gone = false;
+      if (config) {
+        loadLibrary(config).then(() => {
+          if (gone || !box.current) {
+            return;
+          }
+          const start = parse(value);
+          map.current = new window.maplibregl.Map({
+            container: box.current,
+            style: config.style,
+            center: start || { lat: 42.5, lng: 12.5 },
+            zoom: start ? 15 : 4.6,
+            dragRotate: false,
+            cooperativeGestures: true,
+            locale: {
+              "CooperativeGesturesHandler.WindowsHelpText": "Usa Ctrl + rotellina per ingrandire la mappa",
+              "CooperativeGesturesHandler.MacHelpText": "Usa \u2318 + rotellina per ingrandire la mappa",
+              "CooperativeGesturesHandler.MobileHelpText": "Usa due dita per spostare la mappa"
+            }
+          });
+          map.current.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), "top-right");
+          marker.current = new window.maplibregl.Marker({ draggable: true, color: "#d63638" });
+          marker.current.on("dragend", () => save(marker.current.getLngLat()));
+          map.current.on("click", (e) => save(e.lngLat));
+          if (start) {
+            marker.current.setLngLat(start).addTo(map.current);
+          }
+        }).catch(() => setNotice("La mappa non si carica: scrivi le coordinate a mano."));
+      }
+      return () => {
+        gone = true;
+        if (map.current) {
+          map.current.remove();
+          map.current = null;
+        }
+      };
+    }, []);
+    useEffect2(() => {
+      const point = parse(value);
+      if (!map.current || !marker.current) {
+        return;
+      }
+      if (!point) {
+        marker.current.remove();
+        return;
+      }
+      marker.current.setLngLat(point).addTo(map.current);
+      if (!map.current.getBounds().contains(point) || map.current.getZoom() < 12) {
+        map.current.jumpTo({ center: point, zoom: 16 });
+      }
+    }, [value]);
+    const search = () => {
+      setBusy(true);
+      setNotice("");
+      setFound([]);
+      apiFetch2({ path: "/starter/v1/geocode?q=" + encodeURIComponent(address) }).then((list) => {
+        if (!list.length) {
+          setNotice("Indirizzo non trovato: clicca sulla mappa per mettere il segnaposto.");
+          return;
+        }
+        save(list[0]);
+        setFound(list.length > 1 ? list : []);
+      }).catch((e) => setNotice(e.message || "Ricerca non riuscita: clicca sulla mappa per mettere il segnaposto.")).finally(() => setBusy(false));
+    };
+    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", margin: "4px 0 8px" } }, config && /* @__PURE__ */ wp.element.createElement(Button2, { variant: "secondary", isBusy: busy, disabled: busy || String(address || "").trim().length < 4, onClick: search }, "Trova sulla mappa"), /* @__PURE__ */ wp.element.createElement("div", { style: { flex: "0 1 240px" } }, /* @__PURE__ */ wp.element.createElement(TextControl2, { "aria-label": "Latitudine, longitudine", placeholder: "45.478748,9.194927", value: value || "", onChange, __nextHasNoMarginBottom: true })), value && /* @__PURE__ */ wp.element.createElement(Button2, { variant: "tertiary", isDestructive: true, onClick: () => {
+      setFound([]);
+      onChange("");
+    } }, "Togli dalla mappa")), notice && /* @__PURE__ */ wp.element.createElement("p", { role: "status", style: { margin: "0 0 8px" } }, notice), found.length > 0 && /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 8 } }, found.map((f) => /* @__PURE__ */ wp.element.createElement(Button2, { key: f.label, size: "small", variant: value === `${f.lat.toFixed(6)},${f.lng.toFixed(6)}` ? "primary" : "tertiary", onClick: () => save(f) }, f.label))), config && /* @__PURE__ */ wp.element.createElement("div", { ref: box, style: { height: 320, borderRadius: 4, overflow: "hidden", background: "#eee" } }));
+  }
+
   // src/engine.jsx
   var { registerBlockType } = wp.blocks;
   var { InspectorControls: InspectorControls2, BlockControls, InnerBlocks, useBlockProps, MediaUpload: MediaUpload2, MediaUploadCheck: MediaUploadCheck2 } = wp.blockEditor;
-  var { PanelBody, TextControl: TextControl2, TextareaControl, SelectControl, ToggleControl, CheckboxControl: CheckboxControl2, Button: Button2, SearchControl: SearchControl2, Modal, ToolbarGroup, ToolbarButton } = wp.components;
-  var { useState: useState2, useEffect: useEffect2, useRef, Fragment, createPortal } = wp.element;
+  var { PanelBody, TextControl: TextControl3, TextareaControl, SelectControl, ToggleControl, CheckboxControl: CheckboxControl2, Button: Button3, SearchControl: SearchControl2, Modal, ToolbarGroup, ToolbarButton } = wp.components;
+  var { useState: useState3, useEffect: useEffect3, useRef: useRef2, Fragment, createPortal } = wp.element;
   var { useSelect: useSelect2 } = wp.data;
-  var apiFetch2 = wp.apiFetch;
+  var apiFetch3 = wp.apiFetch;
   var ServerSideRender = wp.serverSideRender;
   var DEFS = window.starterBlocksDefs || {};
   var SKIP = ["tab", "message"];
   var VIDEO_GALLERIES = ["slide", "immagini"];
-  var WIDE = ["textarea", "repeater", "gallery", "message", "relationship", "content_terms", "content_posts"];
+  var WIDE = ["textarea", "repeater", "gallery", "message", "relationship", "content_terms", "content_posts", "geo"];
   var LISTS = ["gallery", "relationship", "content_terms", "content_posts"];
   var isOn = (v) => true === v || 1 === v || "1" === v;
   function defaultOf(field) {
@@ -268,7 +378,7 @@
       [next[i], next[i + dir]] = [next[i + dir], next[i]];
       onChange(next);
     };
-    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 8 } }, ids.map((id, i) => /* @__PURE__ */ wp.element.createElement("div", { key: id + "-" + i, style: { width: 84, textAlign: "center" } }, thumbOf(id) ? /* @__PURE__ */ wp.element.createElement("img", { src: thumbOf(id), alt: "", style: { width: 84, height: 64, objectFit: "cover", borderRadius: 4, display: "block" } }) : /* @__PURE__ */ wp.element.createElement("div", { style: { width: 84, height: 64, background: "#eee", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11 } }, media.find((x) => x.id === id) ? "video" : ""), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", justifyContent: "center" } }, /* @__PURE__ */ wp.element.createElement(Button2, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Sposta prima" }, "\u2190"), /* @__PURE__ */ wp.element.createElement(Button2, { size: "small", isDestructive: true, onClick: () => onChange(ids.filter((_, n) => n !== i)), label: "Togli" }, "\u2715"), /* @__PURE__ */ wp.element.createElement(Button2, { size: "small", disabled: i === ids.length - 1, onClick: () => move(i, 1), label: "Sposta dopo" }, "\u2192"))))), /* @__PURE__ */ wp.element.createElement(MediaUploadCheck2, null, /* @__PURE__ */ wp.element.createElement(
+    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 8 } }, ids.map((id, i) => /* @__PURE__ */ wp.element.createElement("div", { key: id + "-" + i, style: { width: 84, textAlign: "center" } }, thumbOf(id) ? /* @__PURE__ */ wp.element.createElement("img", { src: thumbOf(id), alt: "", style: { width: 84, height: 64, objectFit: "cover", borderRadius: 4, display: "block" } }) : /* @__PURE__ */ wp.element.createElement("div", { style: { width: 84, height: 64, background: "#eee", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11 } }, media.find((x) => x.id === id) ? "video" : ""), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", justifyContent: "center" } }, /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Sposta prima" }, "\u2190"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", isDestructive: true, onClick: () => onChange(ids.filter((_, n) => n !== i)), label: "Togli" }, "\u2715"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: i === ids.length - 1, onClick: () => move(i, 1), label: "Sposta dopo" }, "\u2192"))))), /* @__PURE__ */ wp.element.createElement(MediaUploadCheck2, null, /* @__PURE__ */ wp.element.createElement(
       MediaUpload2,
       {
         allowedTypes: VIDEO_GALLERIES.includes(field.name) ? ["image", "video"] : ["image"],
@@ -276,7 +386,7 @@
         gallery: !VIDEO_GALLERIES.includes(field.name),
         value: ids,
         onSelect: (items) => onChange(items.map((m) => m.id)),
-        render: ({ open }) => /* @__PURE__ */ wp.element.createElement(Button2, { variant: "secondary", onClick: open }, ids.length ? "Modifica la selezione" : "Scegli le foto")
+        render: ({ open }) => /* @__PURE__ */ wp.element.createElement(Button3, { variant: "secondary", onClick: open }, ids.length ? "Modifica la selezione" : "Scegli le foto")
       }
     )));
   }
@@ -289,7 +399,7 @@
       {
         value: id,
         onSelect: (m) => onChange(m.id),
-        render: ({ open }) => /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" } }, id ? /* @__PURE__ */ wp.element.createElement("span", { style: { fontSize: 12, wordBreak: "break-all" } }, name || `#${id}`) : null, /* @__PURE__ */ wp.element.createElement(Button2, { variant: "secondary", onClick: open }, id ? "Cambia" : "Scegli il file"), id ? /* @__PURE__ */ wp.element.createElement(Button2, { variant: "link", isDestructive: true, onClick: () => onChange("") }, "Togli") : null)
+        render: ({ open }) => /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" } }, id ? /* @__PURE__ */ wp.element.createElement("span", { style: { fontSize: 12, wordBreak: "break-all" } }, name || `#${id}`) : null, /* @__PURE__ */ wp.element.createElement(Button3, { variant: "secondary", onClick: open }, id ? "Cambia" : "Scegli il file"), id ? /* @__PURE__ */ wp.element.createElement(Button3, { variant: "link", isDestructive: true, onClick: () => onChange("") }, "Togli") : null)
       }
     )));
   }
@@ -322,22 +432,22 @@
   function RelationshipField({ field, value, onChange, load }) {
     const ids = (Array.isArray(value) ? value : []).map((v) => parseInt(v, 10)).filter(Boolean);
     const type = (Array.isArray(field.post_type) ? field.post_type[0] : field.post_type) || "post";
-    const [search, setSearch] = useState2("");
-    const [found, setFound] = useState2([]);
-    const [titles, setTitles] = useState2({});
+    const [search, setSearch] = useState3("");
+    const [found, setFound] = useState3([]);
+    const [titles, setTitles] = useState3({});
     const postInput = document.getElementById("post_ID");
     const editor = wp.data.select("core/editor");
     const currentId = postInput && parseInt(postInput.value, 10) || editor && editor.getCurrentPostId && editor.getCurrentPostId() || 0;
     const rememberAll = (list) => setTitles((t) => ({ ...t, ...Object.fromEntries(list.map((p) => [p.id, p.title && p.title.rendered ? p.title.rendered : `#${p.id}`])) }));
-    useEffect2(() => {
+    useEffect3(() => {
       if (ids.length) {
-        (load ? load({ include: ids.join(",") }) : apiFetch2({ path: `/wp/v2/${type}?include=${ids.join(",")}&per_page=100&_fields=id,title&context=edit` })).then(rememberAll).catch(() => {
+        (load ? load({ include: ids.join(",") }) : apiFetch3({ path: `/wp/v2/${type}?include=${ids.join(",")}&per_page=100&_fields=id,title&context=edit` })).then(rememberAll).catch(() => {
         });
       }
     }, [ids.join(",")]);
-    useEffect2(() => {
+    useEffect3(() => {
       const t = setTimeout(() => {
-        (load ? load({ search }) : apiFetch2({ path: `/wp/v2/${type}?search=${encodeURIComponent(search)}&per_page=12&exclude=${currentId}&_fields=id,title&context=edit` })).then((list) => {
+        (load ? load({ search }) : apiFetch3({ path: `/wp/v2/${type}?search=${encodeURIComponent(search)}&per_page=12&exclude=${currentId}&_fields=id,title&context=edit` })).then((list) => {
           rememberAll(list);
           setFound(list);
         }).catch(() => setFound([]));
@@ -349,21 +459,21 @@
       [next[i], next[i + dir]] = [next[i + dir], next[i]];
       onChange(next);
     };
-    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, field.label), ids.map((id, i) => /* @__PURE__ */ wp.element.createElement("div", { key: id, style: { display: "flex", alignItems: "center", gap: 4, border: "1px solid #ddd", borderRadius: 4, padding: "2px 8px", marginBottom: 4 } }, /* @__PURE__ */ wp.element.createElement("span", { style: { flex: 1 }, dangerouslySetInnerHTML: { __html: titles[id] || `#${id}` } }), /* @__PURE__ */ wp.element.createElement(Button2, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Su" }, "\u2191"), /* @__PURE__ */ wp.element.createElement(Button2, { size: "small", disabled: i === ids.length - 1, onClick: () => move(i, 1), label: "Gi\xF9" }, "\u2193"), /* @__PURE__ */ wp.element.createElement(Button2, { size: "small", isDestructive: true, label: "Togli", onClick: () => onChange(ids.filter((x) => x !== id)) }, "\u2715"))), /* @__PURE__ */ wp.element.createElement(SearchControl2, { value: search, onChange: setSearch, label: "Cerca", __nextHasNoMarginBottom: true }), /* @__PURE__ */ wp.element.createElement("div", { style: { maxHeight: 160, overflow: "auto", marginTop: 4 } }, found.filter((p) => !ids.includes(p.id)).map((p) => /* @__PURE__ */ wp.element.createElement(Button2, { key: p.id, variant: "tertiary", style: { display: "block", width: "100%", textAlign: "left" }, onClick: () => onChange([...ids, p.id]) }, "+ ", /* @__PURE__ */ wp.element.createElement("span", { dangerouslySetInnerHTML: { __html: p.title && p.title.rendered ? p.title.rendered : `#${p.id}` } })))));
+    return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, field.label), ids.map((id, i) => /* @__PURE__ */ wp.element.createElement("div", { key: id, style: { display: "flex", alignItems: "center", gap: 4, border: "1px solid #ddd", borderRadius: 4, padding: "2px 8px", marginBottom: 4 } }, /* @__PURE__ */ wp.element.createElement("span", { style: { flex: 1 }, dangerouslySetInnerHTML: { __html: titles[id] || `#${id}` } }), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Su" }, "\u2191"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: i === ids.length - 1, onClick: () => move(i, 1), label: "Gi\xF9" }, "\u2193"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", isDestructive: true, label: "Togli", onClick: () => onChange(ids.filter((x) => x !== id)) }, "\u2715"))), /* @__PURE__ */ wp.element.createElement(SearchControl2, { value: search, onChange: setSearch, label: "Cerca", __nextHasNoMarginBottom: true }), /* @__PURE__ */ wp.element.createElement("div", { style: { maxHeight: 160, overflow: "auto", marginTop: 4 } }, found.filter((p) => !ids.includes(p.id)).map((p) => /* @__PURE__ */ wp.element.createElement(Button3, { key: p.id, variant: "tertiary", style: { display: "block", width: "100%", textAlign: "left" }, onClick: () => onChange([...ids, p.id]) }, "+ ", /* @__PURE__ */ wp.element.createElement("span", { dangerouslySetInnerHTML: { __html: p.title && p.title.rendered ? p.title.rendered : `#${p.id}` } })))));
   }
-  var contentApi = (query) => apiFetch2({ path: "/starter-blocks/v1/content?" + new URLSearchParams(query).toString() });
+  var contentApi = (query) => apiFetch3({ path: "/starter-blocks/v1/content?" + new URLSearchParams(query).toString() });
   function ContentTypeField({ field, value, onChange }) {
-    const [types, setTypes] = useState2([]);
-    useEffect2(() => {
+    const [types, setTypes] = useState3([]);
+    useEffect3(() => {
       contentApi({ what: "types" }).then(setTypes).catch(() => {
       });
     }, []);
     return /* @__PURE__ */ wp.element.createElement(SelectControl, { label: field.label, value: String(value || ""), options: [{ value: "", label: "\u2014 Scegli \u2014" }, ...types.map((t) => ({ value: t.id, label: t.label }))], onChange });
   }
   function ContentTermsField({ field, value, type, onChange }) {
-    const [terms, setTerms] = useState2([]);
+    const [terms, setTerms] = useState3([]);
     const current = (Array.isArray(value) ? value : []).map(Number);
-    useEffect2(() => {
+    useEffect3(() => {
       setTerms([]);
       if (type) {
         contentApi({ what: "terms", type }).then(setTerms).catch(() => {
@@ -376,18 +486,18 @@
     const load = (query) => type ? contentApi({ what: "posts", type, ...query }).then((list) => list.map((p) => ({ id: p.id, title: { rendered: p.label } }))) : Promise.resolve([]);
     return /* @__PURE__ */ wp.element.createElement(RelationshipField, { key: type, field, value, onChange, load });
   }
-  function Field({ field, value, type, onChange }) {
+  function Field({ field, value, values, type, onChange }) {
     const label = field.label;
     const options = toChoices(Array.isArray(field.choices) ? Object.fromEntries(field.choices.map((c) => [c, c])) : field.choices);
     switch (field.type) {
       case "text":
       case "url":
       case "email":
-        return /* @__PURE__ */ wp.element.createElement(TextControl2, { label, type: "text" === field.type ? "text" : field.type, value, placeholder: field.placeholder, onChange });
+        return /* @__PURE__ */ wp.element.createElement(TextControl3, { label, type: "text" === field.type ? "text" : field.type, value, placeholder: field.placeholder, onChange });
       case "textarea":
         return /* @__PURE__ */ wp.element.createElement(TextareaControl, { label, rows: parseInt(field.rows, 10) || 4, value, placeholder: field.placeholder, onChange });
       case "number":
-        return /* @__PURE__ */ wp.element.createElement(TextControl2, { label, type: "number", value, min: field.min, max: field.max, step: field.step, onChange });
+        return /* @__PURE__ */ wp.element.createElement(TextControl3, { label, type: "number", value, min: field.min, max: field.max, step: field.step, onChange });
       case "select":
         if (field.multiple) {
           const current = Array.isArray(value) ? value : [];
@@ -395,7 +505,7 @@
         }
         return /* @__PURE__ */ wp.element.createElement(SelectControl, { label, value: String(value), options, onChange });
       case "button_group":
-        return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 4, flexWrap: "wrap" } }, options.map((o) => /* @__PURE__ */ wp.element.createElement(Button2, { key: o.value, variant: String(value) === String(o.value) ? "primary" : "secondary", onClick: () => onChange(o.value) }, o.label))));
+        return /* @__PURE__ */ wp.element.createElement("div", { style: { marginBottom: 16 } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 4, flexWrap: "wrap" } }, options.map((o) => /* @__PURE__ */ wp.element.createElement(Button3, { key: o.value, variant: String(value) === String(o.value) ? "primary" : "secondary", onClick: () => onChange(o.value) }, o.label))));
       case "true_false":
         return /* @__PURE__ */ wp.element.createElement("div", { className: "starter-check" }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, label), /* @__PURE__ */ wp.element.createElement(ToggleControl, { label: /* @__PURE__ */ wp.element.createElement("span", { className: "screen-reader-text" }, label), checked: !!value, onChange, __nextHasNoMarginBottom: true }));
       case "link":
@@ -416,6 +526,8 @@
         return /* @__PURE__ */ wp.element.createElement(ContentTermsField, { field, value, type, onChange });
       case "content_posts":
         return /* @__PURE__ */ wp.element.createElement(ContentPostsField, { field, value, type, onChange });
+      case "geo":
+        return /* @__PURE__ */ wp.element.createElement(GeoField, { label, value, address: field.address ? values[field.address] : "", onChange });
       case "taxonomy":
         return /* @__PURE__ */ wp.element.createElement(TaxonomyField, { field, value, onChange });
       case "repeater":
@@ -423,7 +535,7 @@
       case "message":
         return /* @__PURE__ */ wp.element.createElement("p", { style: { margin: "0 0 16px", color: "#555" } }, String(field.message || label || "").replace(/<[^>]*>/g, ""));
       default:
-        return /* @__PURE__ */ wp.element.createElement(TextControl2, { label, value, onChange });
+        return /* @__PURE__ */ wp.element.createElement(TextControl3, { label, value, onChange });
     }
   }
   var CARD = ["link", "image", "file", "gallery", "relationship", "content_posts"];
@@ -447,14 +559,14 @@
         return /* @__PURE__ */ wp.element.createElement("div", { key: f.key || i, className: "starter-section" }, String(f.message || f.label || "").replace(/<[^>]*>/g, "").trim());
       }
       const wide = WIDE.includes(f.type) || CARD.includes(f.type) || 1 === columns;
-      const body = /* @__PURE__ */ wp.element.createElement(Field, { field: f, value: values[f.name], type: typeField ? values[typeField.name] : "", onChange: (v) => change(f, v) });
+      const body = /* @__PURE__ */ wp.element.createElement(Field, { field: f, value: values[f.name], values, type: typeField ? values[typeField.name] : "", onChange: (v) => change(f, v) });
       return /* @__PURE__ */ wp.element.createElement("div", { key: f.key || f.name || i, style: wide ? { gridColumn: "1 / -1" } : void 0 }, CARD.includes(f.type) ? /* @__PURE__ */ wp.element.createElement("div", { className: "starter-card" }, body) : body);
     }));
   }
   function RepeaterField({ field, rows, onChange }) {
     const list = Array.isArray(rows) ? rows : [];
     const sub = field.sub_fields || [];
-    const [open, setOpen] = useState2(0);
+    const [open, setOpen] = useState3(0);
     const emptyRow = () => readFields(sub, {});
     const titleOf = (row, i) => {
       const text = sub.filter((s) => ["text", "textarea"].includes(s.type) && !/_tag$/.test(s.name)).map((s) => String(row[s.name] || "").trim()).find(Boolean);
@@ -466,10 +578,10 @@
       onChange(next);
       setOpen(i + dir);
     };
-    return /* @__PURE__ */ wp.element.createElement("div", { style: { margin: "8px 0 16px" } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, field.label), list.map((row, i) => /* @__PURE__ */ wp.element.createElement("div", { key: i, style: { border: "1px solid #ddd", borderRadius: 4, marginBottom: 8 } }, /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", alignItems: "center", gap: 4, padding: "4px 8px", background: i === open ? "#f0f0f1" : "transparent" } }, /* @__PURE__ */ wp.element.createElement(Button2, { variant: "tertiary", onClick: () => setOpen(i === open ? -1 : i), style: { flex: 1, justifyContent: "flex-start", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, i === open ? "\u25BE " : "\u25B8 ", titleOf(row, i)), /* @__PURE__ */ wp.element.createElement(Button2, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Su" }, "\u2191"), /* @__PURE__ */ wp.element.createElement(Button2, { size: "small", disabled: i === list.length - 1, onClick: () => move(i, 1), label: "Gi\xF9" }, "\u2193"), /* @__PURE__ */ wp.element.createElement(Button2, { size: "small", isDestructive: true, label: "Elimina", onClick: () => {
+    return /* @__PURE__ */ wp.element.createElement("div", { style: { margin: "8px 0 16px" } }, /* @__PURE__ */ wp.element.createElement("span", { className: "starter-fields__label" }, field.label), list.map((row, i) => /* @__PURE__ */ wp.element.createElement("div", { key: i, style: { border: "1px solid #ddd", borderRadius: 4, marginBottom: 8 } }, /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", alignItems: "center", gap: 4, padding: "4px 8px", background: i === open ? "#f0f0f1" : "transparent" } }, /* @__PURE__ */ wp.element.createElement(Button3, { variant: "tertiary", onClick: () => setOpen(i === open ? -1 : i), style: { flex: 1, justifyContent: "flex-start", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, i === open ? "\u25BE " : "\u25B8 ", titleOf(row, i)), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: 0 === i, onClick: () => move(i, -1), label: "Su" }, "\u2191"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", disabled: i === list.length - 1, onClick: () => move(i, 1), label: "Gi\xF9" }, "\u2193"), /* @__PURE__ */ wp.element.createElement(Button3, { size: "small", isDestructive: true, label: "Elimina", onClick: () => {
       onChange(list.filter((_, n) => n !== i));
       setOpen(Math.max(0, i - 1));
-    } }, "\u2715")), i === open && /* @__PURE__ */ wp.element.createElement("div", { style: { padding: "14px 14px 10px" } }, /* @__PURE__ */ wp.element.createElement(FieldGrid, { fields: sub, values: row, onChange: (r) => onChange(list.map((x, n) => n === i ? r : x)) })))), !(parseInt(field.max, 10) && list.length >= parseInt(field.max, 10)) && /* @__PURE__ */ wp.element.createElement(Button2, { variant: "secondary", onClick: () => {
+    } }, "\u2715")), i === open && /* @__PURE__ */ wp.element.createElement("div", { style: { padding: "14px 14px 10px" } }, /* @__PURE__ */ wp.element.createElement(FieldGrid, { fields: sub, values: row, onChange: (r) => onChange(list.map((x, n) => n === i ? r : x)) })))), !(parseInt(field.max, 10) && list.length >= parseInt(field.max, 10)) && /* @__PURE__ */ wp.element.createElement(Button3, { variant: "secondary", onClick: () => {
       onChange([...list, emptyRow()]);
       setOpen(list.length);
     } }, "+ ", field.button_label || "Aggiungi"));
@@ -492,15 +604,15 @@
     return tabs.filter((t) => t.fields.length);
   }
   function InlineFields({ fields, initial, onChange }) {
-    const [values, setValues] = useState2(initial);
+    const [values, setValues] = useState3(initial);
     const tabs = splitTabs(fields);
-    const [tab, setTab] = useState2(0);
+    const [tab, setTab] = useState3(0);
     const current = tabs[Math.min(tab, tabs.length - 1)];
     const change = (next) => {
       setValues(next);
       onChange(next);
     };
-    return /* @__PURE__ */ wp.element.createElement("div", null, tabs.length > 1 && /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 4, flexWrap: "wrap", borderBottom: "1px solid #e0e0e0", marginBottom: 16, paddingBottom: 8 } }, tabs.map((t, i) => /* @__PURE__ */ wp.element.createElement(Button2, { key: i, variant: current === t ? "primary" : "tertiary", onClick: () => setTab(i) }, t.label))), current && /* @__PURE__ */ wp.element.createElement(FieldGrid, { fields: current.fields, scope: fields, values, onChange: change }));
+    return /* @__PURE__ */ wp.element.createElement("div", null, tabs.length > 1 && /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", gap: 4, flexWrap: "wrap", borderBottom: "1px solid #e0e0e0", marginBottom: 16, paddingBottom: 8 } }, tabs.map((t, i) => /* @__PURE__ */ wp.element.createElement(Button3, { key: i, variant: current === t ? "primary" : "tertiary", onClick: () => setTab(i) }, t.label))), current && /* @__PURE__ */ wp.element.createElement(FieldGrid, { fields: current.fields, scope: fields, values, onChange: change }));
   }
 
   // src/meta.jsx

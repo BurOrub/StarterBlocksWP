@@ -1,0 +1,41 @@
+{
+	"apiVersion": 3,
+	"name": "starter-theme/immobili-mappa",
+	"title": "Immobili — Mappa",
+	"description": "Gli immobili su una mappa, con filtri per categoria e le informazioni al clic.",
+	"category": "starter",
+	"icon": "location-alt",
+	"keywords": [
+		"immobili",
+		"mappa",
+		"zona",
+		"filtri"
+	],
+	"supports": {
+		"align": [
+			"full"
+		],
+		"anchor": true,
+		"customClassName": true
+	},
+	"textdomain": "slug-theme",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"name": {
+			"type": "string"
+		},
+		"mode": {
+			"type": "string"
+		},
+		"data": {
+			"type": "object",
+			"default": {}
+		},
+		"id": {
+			"type": "string"
+		}
+	}
+}

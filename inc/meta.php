@@ -180,6 +180,9 @@ function starter_meta_clean_value( array $field, $raw ) {
 		case 'url':
 			return esc_url_raw( (string) $raw );
 
+		case 'geo': // Latitudine e longitudine: "45.478748,9.194927".
+			return preg_match( '/^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/', (string) $raw, $geo ) && abs( (float) $geo[1] ) <= 85 && abs( (float) $geo[2] ) <= 180 ? $geo[1] . ',' . $geo[2] : '';
+
 		case 'email':
 			return sanitize_email( (string) $raw );
 
@@ -360,9 +363,14 @@ add_action(
 			wp_localize_script(
 				'starter-poc-meta',
 				'starterMeta',
-				array(
-					'title'  => $group['title'],
-					'fields' => starter_blocks_live_choices( $group['fields'] ),
+				/* Il tema può aggiungere dati per i suoi campi (es. la mappa della posizione). */
+				apply_filters(
+					'starter_meta_script_data',
+					array(
+						'title'  => $group['title'],
+						'fields' => starter_blocks_live_choices( $group['fields'] ),
+					),
+					$type
 				)
 			);
 			break;

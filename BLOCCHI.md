@@ -1,6 +1,6 @@
 # Blocchi / Blocks
 
-**28 blocchi** del plugin Starter Blocks (nome `starter-theme/<cartella>`). Per ognuno: cosa fa e i campi del pannello di modifica (nome del campo e tipo). I campi «tag HTML» (`*_tag`: occhiello e titolo possono essere H1–H6, span o p) non sono elencati. Elenco generato dai file `block.json` e `fields.json`; per le condizioni di visibilità di ogni campo vedi `fields.json`.
+**29 blocchi** del plugin Starter Blocks (nome `starter-theme/<cartella>`). Per ognuno: cosa fa e i campi del pannello di modifica (nome del campo e tipo). I campi «tag HTML» (`*_tag`: occhiello e titolo possono essere H1–H6, span o p) non sono elencati. Elenco generato dai file `block.json` e `fields.json`; per le condizioni di visibilità di ogni campo vedi `fields.json`.
 
 | Blocco | Nome | Cosa fa |
 |---|---|---|
@@ -14,6 +14,7 @@
 | Hero con video | `hero-video` | Video a tutta larghezza (muto, in ciclo) con velo scuro, titolo, testo e pulsante: alternativa alla hero con slider. |
 | Immobili — Hero home | `immobili-hero-home` | Prima sezione della home: testo, pulsanti, immagine e card dell'immobile in |
 | Immobili — In evidenza | `immobili-in-evidenza` | Griglia con i 3 immobili più recenti con Evidenza = In evidenza home. |
+| Immobili — Mappa | `immobili-mappa` | Gli immobili su una mappa, con filtri per categoria e le informazioni al clic. |
 | Instagram | `instagram` | Foto statiche dal profilo con link (nessun collegamento esterno). |
 | Intestazione pagina | `intestazione-pagina` | Occhiello, titolo H1 e paragrafo in cima alla pagina, con briciole di pane. |
 | Mappa | `mappa` | Mappa Google a tutta larghezza con pulsante per le indicazioni. |
@@ -209,6 +210,34 @@ Griglia con i 3 immobili più recenti con Evidenza = In evidenza home.
 | Testo | `testo` | testo lungo |
 | Link “Vedi tutti” | `link` | link |
 | Stile del pulsante | `link_stile` | scelta— Predefinito del blocco, Pieno 1, Contorno 1, Pieno 2, Contorno 2 |
+| Sfondo della sezione | `sfondo_sezione` | scelta— Nessuno, Chiaro (grigio leggero), Background, Testo, Primario, Secondario, Accento, Secondario Accenteo |
+| Classi CSS personalizzate | `classi_custom` | testo |
+
+## Immobili — Mappa (`starter-theme/immobili-mappa`)
+
+Gli immobili su una mappa, con filtri per categoria e le informazioni al clic.
+
+| Campo | Nome | Tipo |
+|---|---|---|
+| Occhiello | `occhiello` | testo |
+| Titolo | `titolo` | testo |
+| Dimensione del titolo | `titolo_dimensione` | scelta— Predefinita del blocco, {'display': 'Titolo grande (hero) — 56–104 px', 'title-1': 'Titolo 1 (H1) — 44–80 px', 'title-2': 'Titolo 2 (H2) — 36–56 px', 'title-3': 'Titolo 3 (H3) — 28–40 px', 'title-4': 'Titolo 4 (H4) — 24–32 px', 'title-5': 'Titolo 5 (H5) — 18–20 px', 'eyebrow': 'Titolo 6 / etichetta (H6) — 13 px'}, {'xx-large': 'XXL (frase in evidenza) — 32–52 px', 'x-large': 'XL (testo in evidenza) — 22–28 px', 'large': 'Grande (testo introduttivo) — 19–22 px', 'medium': 'Media (testo) — 17–18 px', 'small': 'Piccola — 15 px'} |
+| Testo | `testo` | testo lungo |
+| Pulsante | `link` | link |
+| Stile del pulsante | `link_stile` | scelta— Predefinito del blocco, Pieno 1, Contorno 1, Pieno 2, Contorno 2 |
+| Pulsanti colorati | `filtro` | scelta— Contratto, Tipologia, Stato dei lavori, Zona, Nessuno |
+| Zona | `tendina_zona` | sì/no |
+| Tipologia | `tendina_tipologia` | sì/no |
+| Stato dei lavori | `tendina_stato_lavori` | sì/no |
+| Contratto | `tendina_contratto` | sì/no |
+| Stile | `stile` | scelta— Chiara, Colorata, Scura |
+| Altezza | `altezza` | scelta— Bassa — 480 px, Media — 640 px, Alta — quasi tutto lo schermo |
+| Larghezza | `larghezza` | scelta— Tutta la pagina, Come il contenuto |
+| Raggruppa gli immobili vicini | `raggruppa` | sì/no |
+| Colore 1 | `colore_1` | scelta— Predefinito |
+| Colore 2 | `colore_2` | scelta— Predefinito |
+| Colore 3 | `colore_3` | scelta— Predefinito |
+| Colore 4 | `colore_4` | scelta— Predefinito |
 | Sfondo della sezione | `sfondo_sezione` | scelta— Nessuno, Chiaro (grigio leggero), Background, Testo, Primario, Secondario, Accento, Secondario Accenteo |
 | Classi CSS personalizzate | `classi_custom` | testo |
 
