@@ -591,7 +591,7 @@
     let current = null;
     fields.forEach((f) => {
       if ("tab" === f.type) {
-        current = { label: f.label || "Contenuto", fields: [] };
+        current = { label: f.label || "Contenuto", fields: [], columns: f.columns };
         tabs.push(current);
         return;
       }

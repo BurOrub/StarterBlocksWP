@@ -65,6 +65,96 @@
         "rows": 3
     },
     {
+        "key": "field_ei_filtri_tab",
+        "label": "Filtri",
+        "type": "tab",
+        "columns": 4
+    },
+    {
+        "key": "field_ei_filtro_ricerca",
+        "name": "filtro_ricerca",
+        "label": "Cerca",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_ei_filtro_tipologia",
+        "name": "filtro_tipologia",
+        "label": "Tipologia",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_ei_filtro_contratto",
+        "name": "filtro_contratto",
+        "label": "Contratto",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_ei_filtro_stato_lavori",
+        "name": "filtro_stato_lavori",
+        "label": "Stato dei lavori",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_ei_filtro_zona",
+        "name": "filtro_zona",
+        "label": "Zona",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_ei_filtro_prezzo",
+        "name": "filtro_prezzo",
+        "label": "Prezzo",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_ei_filtro_superficie",
+        "name": "filtro_superficie",
+        "label": "Superficie",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_ei_filtro_locali",
+        "name": "filtro_locali",
+        "label": "Locali",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_ei_filtro_camere",
+        "name": "filtro_camere",
+        "label": "Camere da letto",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_ei_filtro_bagni",
+        "name": "filtro_bagni",
+        "label": "Bagni",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_ei_filtro_classe_energetica",
+        "name": "filtro_classe_energetica",
+        "label": "Classe energetica",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
+        "key": "field_ei_filtro_caratteristiche",
+        "name": "filtro_caratteristiche",
+        "label": "Caratteristiche",
+        "type": "true_false",
+        "default_value": 1
+    },
+    {
         "key": "field_group_starter_elenco_immobili_adv_tab",
         "label": "Avanzate",
         "type": "tab"

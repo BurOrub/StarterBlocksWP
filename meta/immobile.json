@@ -224,6 +224,7 @@
                         "Infissi": "Infissi",
                         "Portineria": "Portineria",
                         "Box auto": "Box auto",
+                        "Garage": "Garage",
                         "Tipo proprietà": "Tipo proprietà",
                         "Tipo di contratto": "Tipo di contratto",
                         "Cauzione": "Cauzione",
@@ -236,6 +237,7 @@
                         "Piscina": "Piscina",
                         "Giardino": "Giardino",
                         "Fibra ottica": "Fibra ottica",
+                        "Domotica": "Domotica",
                         "Porta blindata": "Porta blindata"
                     },
                     "return_format": "value",
@@ -320,6 +322,98 @@
                                 "field": "field_imm_altri_dati_scelta",
                                 "operator": "==",
                                 "value": "Arredamento"
+                            }
+                        ]
+                    ]
+                },
+                {
+                    "key": "field_imm_altri_dati_valore_box",
+                    "name": "altri_dati_valore_box",
+                    "label": "Valore",
+                    "type": "select",
+                    "choices": {
+                        "Sì": "Sì",
+                        "No": "No",
+                        "Singolo": "Singolo",
+                        "Doppio": "Doppio",
+                        "Triplo": "Triplo",
+                        "Incluso nel prezzo": "Incluso nel prezzo"
+                    },
+                    "default_value": "Sì",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_imm_altri_dati_elenco",
+                                "operator": "==",
+                                "value": "1"
+                            },
+                            {
+                                "field": "field_imm_altri_dati_scelta",
+                                "operator": "==",
+                                "value": "Box auto"
+                            }
+                        ]
+                    ]
+                },
+                {
+                    "key": "field_imm_altri_dati_valore_portineria",
+                    "name": "altri_dati_valore_portineria",
+                    "label": "Valore",
+                    "type": "select",
+                    "choices": {
+                        "Sì": "Sì",
+                        "No": "No",
+                        "Mezza giornata": "Mezza giornata",
+                        "Tutto il giorno": "Tutto il giorno",
+                        "Sicurezza 24 ore": "Sicurezza 24 ore"
+                    },
+                    "default_value": "Sì",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_imm_altri_dati_elenco",
+                                "operator": "==",
+                                "value": "1"
+                            },
+                            {
+                                "field": "field_imm_altri_dati_scelta",
+                                "operator": "==",
+                                "value": "Portineria"
+                            }
+                        ]
+                    ]
+                },
+                {
+                    "key": "field_imm_altri_dati_valore_domotica",
+                    "name": "altri_dati_valore_domotica",
+                    "label": "Valore",
+                    "type": "select",
+                    "choices": {
+                        "Sì": "Sì",
+                        "No": "No",
+                        "Predisposizione": "Predisposizione"
+                    },
+                    "default_value": "Sì",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_imm_altri_dati_elenco",
+                                "operator": "==",
+                                "value": "1"
+                            },
+                            {
+                                "field": "field_imm_altri_dati_scelta",
+                                "operator": "==",
+                                "value": "Domotica"
                             }
                         ]
                     ]
@@ -420,6 +514,18 @@
                                 "field": "field_imm_altri_dati_scelta",
                                 "operator": "==",
                                 "value": "Porta blindata"
+                            }
+                        ],
+                        [
+                            {
+                                "field": "field_imm_altri_dati_elenco",
+                                "operator": "==",
+                                "value": "1"
+                            },
+                            {
+                                "field": "field_imm_altri_dati_scelta",
+                                "operator": "==",
+                                "value": "Garage"
                             }
                         ]
                     ]
@@ -598,6 +704,26 @@
                                 "field": "field_imm_altri_dati_scelta",
                                 "operator": "!=",
                                 "value": "Porta blindata"
+                            },
+                            {
+                                "field": "field_imm_altri_dati_scelta",
+                                "operator": "!=",
+                                "value": "Box auto"
+                            },
+                            {
+                                "field": "field_imm_altri_dati_scelta",
+                                "operator": "!=",
+                                "value": "Portineria"
+                            },
+                            {
+                                "field": "field_imm_altri_dati_scelta",
+                                "operator": "!=",
+                                "value": "Garage"
+                            },
+                            {
+                                "field": "field_imm_altri_dati_scelta",
+                                "operator": "!=",
+                                "value": "Domotica"
                             }
                         ]
                     ]

@@ -59,6 +59,7 @@ Tutti gli immobili con filtri (GET, senza AJAX), 9 per pagina con paginazione.
 | Titolo grande | `titolo` | testo |
 | Testo introduttivo | `testo` | testo lungo |
 | Sfondo della sezione | `sfondo_sezione` | scelta— Nessuno, Chiaro (grigio leggero), Background, Testo, Primario, Secondario, Accento, Secondario Accenteo |
+| Filtri (scheda, 4 colonne): Cerca, Tipologia, Contratto, Stato dei lavori, Zona, Prezzo, Superficie, Locali, Camere da letto, Bagni, Classe energetica, Caratteristiche | `filtro_ricerca`, `filtro_tipologia`, `filtro_contratto`, `filtro_stato_lavori`, `filtro_zona`, `filtro_prezzo`, `filtro_superficie`, `filtro_locali`, `filtro_camere`, `filtro_bagni`, `filtro_classe_energetica`, `filtro_caratteristiche` | sì/no (accesi di base) |
 | Classi CSS personalizzate | `classi_custom` | testo |
 
 ## Elenco con sfondo (`starter-theme/elenco-sfondo`)

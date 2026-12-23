@@ -533,7 +533,7 @@ export function splitTabs( fields ) {
 
 	fields.forEach( ( f ) => {
 		if ( 'tab' === f.type ) {
-			current = { label: f.label || 'Contenuto', fields: [] };
+			current = { label: f.label || 'Contenuto', fields: [], columns: f.columns }; // "columns" sulla scheda: quante colonne di campi (es. 4 per gli interruttori).
 			tabs.push( current );
 			return;
 		}
@@ -565,7 +565,7 @@ export function EditModal( { title, fields, initial, onSave, onClose } ) {
 						) ) }
 					</div>
 				) }
-				<div>{ current && <FieldGrid fields={ current.fields } scope={ fields } values={ values } onChange={ setValues } /> }</div>
+				<div>{ current && <FieldGrid fields={ current.fields } scope={ fields } values={ values } columns={ current.columns || 2 } onChange={ setValues } /> }</div>
 			</div>
 			<div style={ { display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 24, paddingTop: 16, borderTop: '1px solid #e0e0e0' } }>
 				<Button variant="tertiary" onClick={ onClose }>Annulla</Button>

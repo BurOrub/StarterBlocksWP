@@ -40,7 +40,7 @@ return array(
 <p>Sì, nel tema figlio: nella cartella <code>esempi</code> di Orub Child Theme c\'è un blocco di esempio da copiare.</p>
 <h4>Funziona con altri temi?</h4>
 <p>No, è fatto per Orub Starter Theme.</p>',
-		'changelog'    => '<h4>0.3.8</h4><ul><li>Nuovo blocco Immobili — Mappa, con filtri e informazioni al clic. Posizione sulla mappa nella scheda dell\'immobile, anche approssimativa. Richiede Orub Starter Theme 1.0.23.</li></ul>
+		'changelog'    => '<h4>0.3.9</h4><ul><li>Immobili — Elenco: scheda Filtri per scegliere quali filtri mostrare; nuovi filtri Camere da letto, Classe energetica e Caratteristiche (solo quelle usate). Scheda immobile: Box auto, Portineria, Garage e Domotica con valori a tendina. Richiede Orub Starter Theme 1.0.26.</li></ul><h4>0.3.8</h4><ul><li>Nuovo blocco Immobili — Mappa, con filtri e informazioni al clic. Posizione sulla mappa nella scheda dell\'immobile, anche approssimativa. Richiede Orub Starter Theme 1.0.23.</li></ul>
 <h4>0.3.7</h4><ul><li>Nuovo blocco Elenco con sfondo, per Portfolio, Immobili, Articoli e gli altri tipi di contenuto. Richiede Orub Starter Theme 1.0.22.</li></ul>
 <h4>0.3.6</h4><ul><li>Finestra dei dettagli completa, in italiano e in inglese: descrizione, installazione, domande frequenti e novità.</li></ul>
 <h4>0.3.5</h4><ul><li>Nuovo nome Orub Blocks, con icona e banner.</li></ul>
@@ -80,7 +80,7 @@ return array(
 <p>Yes, in the child theme: the <code>esempi</code> folder of Orub Child Theme has a sample block to copy.</p>
 <h4>Does it work with other themes?</h4>
 <p>No, it is made for Orub Starter Theme.</p>',
-		'changelog'    => '<h4>0.3.8</h4><ul><li>New Real estate — Map block, with filters and details on click. Map position in the property page, approximate if you prefer. Requires Orub Starter Theme 1.0.23.</li></ul>
+		'changelog'    => '<h4>0.3.9</h4><ul><li>Real estate — List: Filters tab to choose which filters to show; new Bedrooms, Energy class and Features filters (only the ones in use). Property record: Garage box, Concierge, Garage and Home automation with drop-down values. Requires Orub Starter Theme 1.0.26.</li></ul><h4>0.3.8</h4><ul><li>New Real estate — Map block, with filters and details on click. Map position in the property page, approximate if you prefer. Requires Orub Starter Theme 1.0.23.</li></ul>
 <h4>0.3.7</h4><ul><li>New List with background block, for Portfolio, Real estate, Posts and the other content types. Requires Orub Starter Theme 1.0.22.</li></ul>
 <h4>0.3.6</h4><ul><li>Complete details window, in Italian and English: description, installation, FAQ and changes.</li></ul>
 <h4>0.3.5</h4><ul><li>New name Orub Blocks, with icon and banner.</li></ul>

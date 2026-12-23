@@ -741,7 +741,7 @@
     let current = null;
     fields.forEach((f) => {
       if ("tab" === f.type) {
-        current = { label: f.label || "Contenuto", fields: [] };
+        current = { label: f.label || "Contenuto", fields: [], columns: f.columns };
         tabs.push(current);
         return;
       }
@@ -758,7 +758,7 @@
     const [tab, setTab] = useState4(0);
     const tabs = splitTabs(fields).filter((t) => t.fields.some((f) => f.name && isVisible(f, fields, values)));
     const current = tabs[Math.min(tab, tabs.length - 1)];
-    return /* @__PURE__ */ wp.element.createElement(Modal2, { title, onRequestClose: onClose, size: "large", style: { width: 1e3, maxWidth: "96vw" }, shouldCloseOnClickOutside: false }, /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: tabs.length > 1 ? "160px 1fr" : "1fr", gap: 28, minHeight: 360 } }, tabs.length > 1 && /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 4, borderRight: "1px solid #e0e0e0", paddingRight: 16 } }, tabs.map((t, i) => /* @__PURE__ */ wp.element.createElement(Button4, { key: i, variant: current === t ? "primary" : "tertiary", onClick: () => setTab(i), style: { justifyContent: "flex-start" } }, t.label))), /* @__PURE__ */ wp.element.createElement("div", null, current && /* @__PURE__ */ wp.element.createElement(FieldGrid, { fields: current.fields, scope: fields, values, onChange: setValues }))), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 24, paddingTop: 16, borderTop: "1px solid #e0e0e0" } }, /* @__PURE__ */ wp.element.createElement(Button4, { variant: "tertiary", onClick: onClose }, "Annulla"), /* @__PURE__ */ wp.element.createElement(Button4, { variant: "primary", onClick: () => onSave(values) }, "Salva")));
+    return /* @__PURE__ */ wp.element.createElement(Modal2, { title, onRequestClose: onClose, size: "large", style: { width: 1e3, maxWidth: "96vw" }, shouldCloseOnClickOutside: false }, /* @__PURE__ */ wp.element.createElement("div", { style: { display: "grid", gridTemplateColumns: tabs.length > 1 ? "160px 1fr" : "1fr", gap: 28, minHeight: 360 } }, tabs.length > 1 && /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 4, borderRight: "1px solid #e0e0e0", paddingRight: 16 } }, tabs.map((t, i) => /* @__PURE__ */ wp.element.createElement(Button4, { key: i, variant: current === t ? "primary" : "tertiary", onClick: () => setTab(i), style: { justifyContent: "flex-start" } }, t.label))), /* @__PURE__ */ wp.element.createElement("div", null, current && /* @__PURE__ */ wp.element.createElement(FieldGrid, { fields: current.fields, scope: fields, values, columns: current.columns || 2, onChange: setValues }))), /* @__PURE__ */ wp.element.createElement("div", { style: { display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 24, paddingTop: 16, borderTop: "1px solid #e0e0e0" } }, /* @__PURE__ */ wp.element.createElement(Button4, { variant: "tertiary", onClick: onClose }, "Annulla"), /* @__PURE__ */ wp.element.createElement(Button4, { variant: "primary", onClick: () => onSave(values) }, "Salva")));
   }
   function makeEdit(name, def) {
     const fields = def.fields;

@@ -38,7 +38,16 @@ $starter_child_tag = 'h3';
 <section <?php echo $starter_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="block-wrap">
 
-		<?php starter_imm_filters_render_form( $starter_values, $starter_action, $starter_query->found_posts ); ?>
+		<?php
+		// Scheda "Filtri" del blocco: caselle mai salvate (null) = filtro visibile.
+		$starter_keys = array_values( array_filter( array_keys( starter_imm_immobili_filters() ), static function ( $key ) {
+			return false !== starter_bf( 'filtro_' . $key );
+		} ) );
+
+		if ( $starter_keys ) {
+			starter_imm_filters_render_form( $starter_values, $starter_action, $starter_query->found_posts, $starter_keys );
+		}
+		?>
 
 		<?php if ( $starter_query->have_posts() ) : ?>
 
