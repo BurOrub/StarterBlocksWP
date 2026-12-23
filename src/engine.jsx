@@ -7,6 +7,9 @@
  */
 import { toChoices, IconField, ImageField, LinkField } from './shared';
 import { GeoField } from './geo';
+/* Testi dell'editor nella lingua del sito (traduzioni di Orub Blocks, passate dal PHP). */
+const __ = ( text ) => wp.i18n.__( text, 'starter-blocks' );
+
 
 const { registerBlockType } = wp.blocks;
 const { InspectorControls, BlockControls, InnerBlocks, useBlockProps, MediaUpload, MediaUploadCheck } = wp.blockEditor;
@@ -182,9 +185,9 @@ function GalleryField( { field, value, onChange, label } ) {
 					<div key={ id + '-' + i } style={ { width: 84, textAlign: 'center' } }>
 						{ thumbOf( id ) ? <img src={ thumbOf( id ) } alt="" style={ { width: 84, height: 64, objectFit: 'cover', borderRadius: 4, display: 'block' } } /> : <div style={ { width: 84, height: 64, background: '#eee', borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11 } }>{ media.find( ( x ) => x.id === id ) ? 'video' : '' }</div> }
 						<div style={ { display: 'flex', justifyContent: 'center' } }>
-							<Button size="small" disabled={ 0 === i } onClick={ () => move( i, -1 ) } label="Sposta prima">←</Button>
-							<Button size="small" isDestructive onClick={ () => onChange( ids.filter( ( _, n ) => n !== i ) ) } label="Togli">✕</Button>
-							<Button size="small" disabled={ i === ids.length - 1 } onClick={ () => move( i, 1 ) } label="Sposta dopo">→</Button>
+							<Button size="small" disabled={ 0 === i } onClick={ () => move( i, -1 ) } label={ __( 'Sposta prima' ) }>←</Button>
+							<Button size="small" isDestructive onClick={ () => onChange( ids.filter( ( _, n ) => n !== i ) ) } label={ __( 'Togli' ) }>✕</Button>
+							<Button size="small" disabled={ i === ids.length - 1 } onClick={ () => move( i, 1 ) } label={ __( 'Sposta dopo' ) }>→</Button>
 						</div>
 					</div>
 				) ) }
@@ -196,7 +199,7 @@ function GalleryField( { field, value, onChange, label } ) {
 					gallery={ ! VIDEO_GALLERIES.includes( field.name ) } /* la modalità "galleria" di WordPress ammette solo immagini: per lo slider (foto e video) si usa la libreria normale */
 					value={ ids }
 					onSelect={ ( items ) => onChange( items.map( ( m ) => m.id ) ) }
-					render={ ( { open } ) => <Button variant="secondary" onClick={ open }>{ ids.length ? 'Modifica la selezione' : 'Scegli le foto' }</Button> }
+					render={ ( { open } ) => <Button variant="secondary" onClick={ open }>{ ids.length ? __( 'Modifica la selezione' ) : __( 'Scegli le foto' ) }</Button> }
 				/>
 			</MediaUploadCheck>
 		</div>
@@ -218,8 +221,8 @@ function FileField( { value, onChange, label } ) {
 					render={ ( { open } ) => (
 						<div style={ { display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' } }>
 							{ id ? <span style={ { fontSize: 12, wordBreak: 'break-all' } }>{ name || `#${ id }` }</span> : null }
-							<Button variant="secondary" onClick={ open }>{ id ? 'Cambia' : 'Scegli il file' }</Button>
-							{ id ? <Button variant="link" isDestructive onClick={ () => onChange( '' ) }>Togli</Button> : null }
+							<Button variant="secondary" onClick={ open }>{ id ? __( 'Cambia' ) : __( 'Scegli il file' ) }</Button>
+							{ id ? <Button variant="link" isDestructive onClick={ () => onChange( '' ) }>{ __( 'Togli' ) }</Button> : null }
 						</div>
 					) }
 				/>
@@ -299,12 +302,12 @@ function RelationshipField( { field, value, onChange, load } ) {
 			{ ids.map( ( id, i ) => (
 				<div key={ id } style={ { display: 'flex', alignItems: 'center', gap: 4, border: '1px solid #ddd', borderRadius: 4, padding: '2px 8px', marginBottom: 4 } }>
 					<span style={ { flex: 1 } } dangerouslySetInnerHTML={ { __html: titles[ id ] || `#${ id }` } } />
-					<Button size="small" disabled={ 0 === i } onClick={ () => move( i, -1 ) } label="Su">↑</Button>
-					<Button size="small" disabled={ i === ids.length - 1 } onClick={ () => move( i, 1 ) } label="Giù">↓</Button>
-					<Button size="small" isDestructive label="Togli" onClick={ () => onChange( ids.filter( ( x ) => x !== id ) ) }>✕</Button>
+					<Button size="small" disabled={ 0 === i } onClick={ () => move( i, -1 ) } label={ __( 'Su' ) }>↑</Button>
+					<Button size="small" disabled={ i === ids.length - 1 } onClick={ () => move( i, 1 ) } label={ __( 'Giù' ) }>↓</Button>
+					<Button size="small" isDestructive label={ __( 'Togli' ) } onClick={ () => onChange( ids.filter( ( x ) => x !== id ) ) }>✕</Button>
 				</div>
 			) ) }
-			<SearchControl value={ search } onChange={ setSearch } label="Cerca" __nextHasNoMarginBottom />
+			<SearchControl value={ search } onChange={ setSearch } label={ __( 'Cerca' ) } __nextHasNoMarginBottom />
 			<div style={ { maxHeight: 160, overflow: 'auto', marginTop: 4 } }>
 				{ found.filter( ( p ) => ! ids.includes( p.id ) ).map( ( p ) => (
 					<Button key={ p.id } variant="tertiary" style={ { display: 'block', width: '100%', textAlign: 'left' } } onClick={ () => onChange( [ ...ids, p.id ] ) }>
@@ -506,9 +509,9 @@ function RepeaterField( { field, rows, onChange } ) {
 						<Button variant="tertiary" onClick={ () => setOpen( i === open ? -1 : i ) } style={ { flex: 1, justifyContent: 'flex-start', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }>
 							{ i === open ? '▾ ' : '▸ ' }{ titleOf( row, i ) }
 						</Button>
-						<Button size="small" disabled={ 0 === i } onClick={ () => move( i, -1 ) } label="Su">↑</Button>
-						<Button size="small" disabled={ i === list.length - 1 } onClick={ () => move( i, 1 ) } label="Giù">↓</Button>
-						<Button size="small" isDestructive label="Elimina" onClick={ () => { onChange( list.filter( ( _, n ) => n !== i ) ); setOpen( Math.max( 0, i - 1 ) ); } }>✕</Button>
+						<Button size="small" disabled={ 0 === i } onClick={ () => move( i, -1 ) } label={ __( 'Su' ) }>↑</Button>
+						<Button size="small" disabled={ i === list.length - 1 } onClick={ () => move( i, 1 ) } label={ __( 'Giù' ) }>↓</Button>
+						<Button size="small" isDestructive label={ __( 'Elimina' ) } onClick={ () => { onChange( list.filter( ( _, n ) => n !== i ) ); setOpen( Math.max( 0, i - 1 ) ); } }>✕</Button>
 					</div>
 					{ i === open && (
 						<div style={ { padding: '14px 14px 10px' } }>
@@ -518,7 +521,7 @@ function RepeaterField( { field, rows, onChange } ) {
 				</div>
 			) ) }
 			{ ! ( parseInt( field.max, 10 ) && list.length >= parseInt( field.max, 10 ) ) && (
-				<Button variant="secondary" onClick={ () => { onChange( [ ...list, emptyRow() ] ); setOpen( list.length ); } }>+ { field.button_label || 'Aggiungi' }</Button>
+				<Button variant="secondary" onClick={ () => { onChange( [ ...list, emptyRow() ] ); setOpen( list.length ); } }>+ { field.button_label || __( 'Aggiungi' ) }</Button>
 			) }
 		</div>
 	);
@@ -533,12 +536,12 @@ export function splitTabs( fields ) {
 
 	fields.forEach( ( f ) => {
 		if ( 'tab' === f.type ) {
-			current = { label: f.label || 'Contenuto', fields: [], columns: f.columns }; // "columns" sulla scheda: quante colonne di campi (es. 4 per gli interruttori).
+			current = { label: f.label || __( 'Contenuto' ), fields: [], columns: f.columns }; // "columns" sulla scheda: quante colonne di campi (es. 4 per gli interruttori).
 			tabs.push( current );
 			return;
 		}
 		if ( ! current ) {
-			current = { label: 'Contenuto', fields: [] };
+			current = { label: __( 'Contenuto' ), fields: [] };
 			tabs.push( current );
 		}
 		current.fields.push( f );
@@ -568,8 +571,8 @@ export function EditModal( { title, fields, initial, onSave, onClose } ) {
 				<div>{ current && <FieldGrid fields={ current.fields } scope={ fields } values={ values } columns={ current.columns || 2 } onChange={ setValues } /> }</div>
 			</div>
 			<div style={ { display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 24, paddingTop: 16, borderTop: '1px solid #e0e0e0' } }>
-				<Button variant="tertiary" onClick={ onClose }>Annulla</Button>
-				<Button variant="primary" onClick={ () => onSave( values ) }>Salva</Button>
+				<Button variant="tertiary" onClick={ onClose }>{ __( 'Annulla' ) }</Button>
+				<Button variant="primary" onClick={ () => onSave( values ) }>{ __( 'Salva' ) }</Button>
 			</div>
 		</Modal>
 	);
@@ -581,7 +584,7 @@ export function makeEdit( name, def ) {
 	const fields = def.fields;
 	const tabs = splitTabs( fields );
 	const hasFields = fields.some( ( f ) => f.name );
-	const advanced = tabs.length > 1 && 'Avanzate' === tabs[ tabs.length - 1 ].label ? tabs[ tabs.length - 1 ] : null;
+	const advanced = tabs.length > 1 && __( 'Avanzate' ) === tabs[ tabs.length - 1 ].label ? tabs[ tabs.length - 1 ] : null;
 
 	return function Edit( { attributes, setAttributes } ) {
 		const data = attributes.data && ! Array.isArray( attributes.data ) ? attributes.data : {};
@@ -617,7 +620,7 @@ export function makeEdit( name, def ) {
 				{ hasFields && (
 					<BlockControls>
 						<ToolbarGroup>
-							<ToolbarButton icon="edit" label="Modifica contenuti" onClick={ () => setModalOpen( true ) } />
+							<ToolbarButton icon="edit" label={ __( 'Modifica contenuti' ) } onClick={ () => setModalOpen( true ) } />
 						</ToolbarGroup>
 					</BlockControls>
 				) }
@@ -633,11 +636,11 @@ export function makeEdit( name, def ) {
 				<InspectorControls>
 					{ hasFields && (
 						<PanelBody title={ def.title } initialOpen>
-							<Button variant="primary" onClick={ () => setModalOpen( true ) }>Modifica contenuti</Button>
+							<Button variant="primary" onClick={ () => setModalOpen( true ) }>{ __( 'Modifica contenuti' ) }</Button>
 						</PanelBody>
 					) }
 					{ advanced && (
-						<PanelBody title="Avanzate" initialOpen={ false }>
+						<PanelBody title={ __( 'Avanzate' ) } initialOpen={ false }>
 							<FieldGrid fields={ advanced.fields } scope={ fields } values={ values } columns={ 1 } onChange={ save } />
 						</PanelBody>
 					) }

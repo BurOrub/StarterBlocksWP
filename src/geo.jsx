@@ -2,6 +2,9 @@
  * Campo "Posizione sulla mappa": cerca l'indirizzo, poi il segnaposto si trascina (o si clicca sulla mappa).
  * Valore: "latitudine,longitudine". Libreria e stile della mappa li fornisce il tema (window.starterMeta.map); senza, resta il campo di testo.
  */
+/* Testi dell'editor nella lingua del sito (traduzioni di Orub Blocks, passate dal PHP). */
+const __ = ( text ) => wp.i18n.__( text, 'starter-blocks' );
+
 const { useState, useEffect, useRef } = wp.element;
 const { TextControl, Button } = wp.components;
 const apiFetch = wp.apiFetch;
@@ -68,9 +71,9 @@ export function GeoField( { label, value, address, onChange } ) {
 					dragRotate: false,
 					cooperativeGestures: true,
 					locale: {
-						'CooperativeGesturesHandler.WindowsHelpText': 'Usa Ctrl + rotellina per ingrandire la mappa',
-						'CooperativeGesturesHandler.MacHelpText': 'Usa ⌘ + rotellina per ingrandire la mappa',
-						'CooperativeGesturesHandler.MobileHelpText': 'Usa due dita per spostare la mappa',
+						'CooperativeGesturesHandler.WindowsHelpText': __( 'Usa Ctrl + rotellina per ingrandire la mappa' ),
+						'CooperativeGesturesHandler.MacHelpText': __( 'Usa ⌘ + rotellina per ingrandire la mappa' ),
+						'CooperativeGesturesHandler.MobileHelpText': __( 'Usa due dita per spostare la mappa' ),
 					},
 				} );
 				map.current.addControl( new window.maplibregl.NavigationControl( { showCompass: false } ), 'top-right' );
@@ -81,7 +84,7 @@ export function GeoField( { label, value, address, onChange } ) {
 				if ( start ) {
 					marker.current.setLngLat( start ).addTo( map.current );
 				}
-			} ).catch( () => setNotice( 'La mappa non si carica: scrivi le coordinate a mano.' ) );
+			} ).catch( () => setNotice( __( 'La mappa non si carica: scrivi le coordinate a mano.' ) ) );
 		}
 
 		return () => {
@@ -119,13 +122,13 @@ export function GeoField( { label, value, address, onChange } ) {
 		apiFetch( { path: '/starter/v1/geocode?q=' + encodeURIComponent( address ) } )
 			.then( ( list ) => {
 				if ( ! list.length ) {
-					setNotice( 'Indirizzo non trovato: clicca sulla mappa per mettere il segnaposto.' );
+					setNotice( __( 'Indirizzo non trovato: clicca sulla mappa per mettere il segnaposto.' ) );
 					return;
 				}
 				save( list[ 0 ] );
 				setFound( list.length > 1 ? list : [] );
 			} )
-			.catch( ( e ) => setNotice( e.message || 'Ricerca non riuscita: clicca sulla mappa per mettere il segnaposto.' ) )
+			.catch( ( e ) => setNotice( e.message || __( 'Ricerca non riuscita: clicca sulla mappa per mettere il segnaposto.' ) ) )
 			.finally( () => setBusy( false ) );
 	};
 
@@ -133,11 +136,11 @@ export function GeoField( { label, value, address, onChange } ) {
 		<div style={ { marginBottom: 16 } }>
 			<span className="starter-fields__label">{ label }</span>
 			<div style={ { display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '4px 0 8px' } }>
-				{ config && <Button variant="secondary" isBusy={ busy } disabled={ busy || String( address || '' ).trim().length < 4 } onClick={ search }>Trova sulla mappa</Button> }
+				{ config && <Button variant="secondary" isBusy={ busy } disabled={ busy || String( address || '' ).trim().length < 4 } onClick={ search }>{ __( 'Trova sulla mappa' ) }</Button> }
 				<div style={ { flex: '0 1 240px' } }>
-					<TextControl aria-label="Latitudine, longitudine" placeholder="45.478748,9.194927" value={ value || '' } onChange={ onChange } __nextHasNoMarginBottom />
+					<TextControl aria-label={ __( 'Latitudine, longitudine' ) } placeholder="45.478748,9.194927" value={ value || '' } onChange={ onChange } __nextHasNoMarginBottom />
 				</div>
-				{ value && <Button variant="tertiary" isDestructive onClick={ () => { setFound( [] ); onChange( '' ); } }>Togli dalla mappa</Button> }
+				{ value && <Button variant="tertiary" isDestructive onClick={ () => { setFound( [] ); onChange( '' ); } }>{ __( 'Togli dalla mappa' ) }</Button> }
 			</div>
 			{ notice && <p role="status" style={ { margin: '0 0 8px' } }>{ notice }</p> }
 			{ found.length > 0 && (

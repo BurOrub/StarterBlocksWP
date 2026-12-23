@@ -20,7 +20,7 @@
 		"html": false,
 		"jsx": true
 	},
-	"textdomain": "slug-theme",
+	"textdomain": "starter-blocks",
 	"attributes": {
 		"align": {
 			"type": "string",

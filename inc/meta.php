@@ -31,7 +31,7 @@ function starter_meta_registry() {
 			$group = json_decode( (string) file_get_contents( $file ), true );
 
 			if ( is_array( $group ) && ! empty( $group['name'] ) && ! empty( $group['fields'] ) ) {
-				$registry[ basename( $file, '.json' ) ] = $group;
+				$registry[ basename( $file, '.json' ) ] = starter_blocks_i18n( $group );
 			}
 		}
 	}
@@ -356,10 +356,11 @@ add_action(
 			wp_enqueue_script(
 				'starter-poc-meta',
 				STARTER_POC_URL . 'build/meta.js',
-				array( 'wp-element', 'wp-components', 'wp-block-editor', 'wp-data', 'wp-core-data', 'wp-api-fetch' ),
+				array( 'wp-element', 'wp-components', 'wp-block-editor', 'wp-data', 'wp-core-data', 'wp-api-fetch', 'wp-i18n' ),
 				(string) filemtime( STARTER_POC_DIR . 'build/meta.js' ),
 				true
 			);
+			starter_blocks_js_i18n( 'starter-poc-meta' );
 			wp_localize_script(
 				'starter-poc-meta',
 				'starterMeta',

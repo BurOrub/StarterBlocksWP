@@ -13,6 +13,9 @@ const { useState, useEffect, Fragment } = wp.element;
 const { useSelect } = wp.data;
 const ServerSideRender = wp.serverSideRender;
 import { toChoices, IconField, ImageField, LinkField } from './shared';
+/* Testi dell'editor nella lingua del sito (traduzioni di Orub Blocks, passate dal PHP). */
+const __ = ( text ) => wp.i18n.__( text, 'starter-blocks' );
+
 
 const BLOCK = 'starter-theme/elenco-servizi';
 const FIELDS = [ 'id', 'icona', 'occhiello', 'titolo', 'etichetta', 'testo', 'immagine', 'elenco', 'cta', 'cta_stile' ];
@@ -90,17 +93,17 @@ function ServiceFields( { row, set, wide } ) {
 			<Fragment>
 				<div style={ { display: 'grid', gridTemplateColumns: '44px 1fr', gap: 12, alignItems: 'end' } }>
 					<IconField value={ row.icona } onChange={ set( 'icona' ) } />
-					<TextControl label="Ancora" value={ row.id } onChange={ set( 'id' ) } placeholder="vendita" __nextHasNoMarginBottom />
+					<TextControl label={ __( 'Ancora' ) } value={ row.id } onChange={ set( 'id' ) } placeholder={ __( 'vendita' ) } __nextHasNoMarginBottom />
 				</div>
 				<div style={ { height: 12 } } />
-				<TextControl label="Occhiello" value={ row.occhiello } onChange={ set( 'occhiello' ) } />
-				<TextControl label="Titolo" value={ row.titolo } onChange={ set( 'titolo' ) } />
-				<TextControl label="Etichetta nel menu" value={ row.etichetta } onChange={ set( 'etichetta' ) } />
-				<TextareaControl label="Testo" rows={ 3 } value={ row.testo } onChange={ set( 'testo' ) } />
+				<TextControl label={ __( 'Occhiello' ) } value={ row.occhiello } onChange={ set( 'occhiello' ) } />
+				<TextControl label={ __( 'Titolo' ) } value={ row.titolo } onChange={ set( 'titolo' ) } />
+				<TextControl label={ __( 'Etichetta nel menu' ) } value={ row.etichetta } onChange={ set( 'etichetta' ) } />
+				<TextareaControl label={ __( 'Testo' ) } rows={ 3 } value={ row.testo } onChange={ set( 'testo' ) } />
 				<ImageField value={ row.immagine } onChange={ set( 'immagine' ) } />
-				<TextareaControl label="Elenco con spunte" rows={ 5 } value={ row.elenco } onChange={ set( 'elenco' ) } />
+				<TextareaControl label={ __( 'Elenco con spunte' ) } rows={ 5 } value={ row.elenco } onChange={ set( 'elenco' ) } />
 				<LinkField value={ row.cta } onChange={ set( 'cta' ) } />
-				<SelectControl label="Stile pulsante" value={ row.cta_stile } options={ buttonChoices() } onChange={ set( 'cta_stile' ) } />
+				<SelectControl label={ __( 'Stile pulsante' ) } value={ row.cta_stile } options={ buttonChoices() } onChange={ set( 'cta_stile' ) } />
 			</Fragment>
 		);
 	}
@@ -111,17 +114,17 @@ function ServiceFields( { row, set, wide } ) {
 		<div style={ { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 24px' } }>
 			<div style={ { display: 'grid', gridTemplateColumns: '44px 1fr', gap: 12, alignItems: 'end', marginBottom: 16 } }>
 				<IconField value={ row.icona } onChange={ set( 'icona' ) } />
-				<TextControl label="Ancora" value={ row.id } onChange={ set( 'id' ) } placeholder="vendita" __nextHasNoMarginBottom />
+				<TextControl label={ __( 'Ancora' ) } value={ row.id } onChange={ set( 'id' ) } placeholder={ __( 'vendita' ) } __nextHasNoMarginBottom />
 			</div>
-			<TextControl label="Occhiello" value={ row.occhiello } onChange={ set( 'occhiello' ) } />
-			<TextControl label="Titolo" value={ row.titolo } onChange={ set( 'titolo' ) } />
-			<TextControl label="Etichetta nel menu" value={ row.etichetta } onChange={ set( 'etichetta' ) } />
-			<div style={ full }><TextareaControl label="Testo" rows={ 4 } value={ row.testo } onChange={ set( 'testo' ) } /></div>
-			<div style={ full }><TextareaControl label="Elenco con spunte (una voce per riga)" rows={ 6 } value={ row.elenco } onChange={ set( 'elenco' ) } /></div>
+			<TextControl label={ __( 'Occhiello' ) } value={ row.occhiello } onChange={ set( 'occhiello' ) } />
+			<TextControl label={ __( 'Titolo' ) } value={ row.titolo } onChange={ set( 'titolo' ) } />
+			<TextControl label={ __( 'Etichetta nel menu' ) } value={ row.etichetta } onChange={ set( 'etichetta' ) } />
+			<div style={ full }><TextareaControl label={ __( 'Testo' ) } rows={ 4 } value={ row.testo } onChange={ set( 'testo' ) } /></div>
+			<div style={ full }><TextareaControl label={ __( 'Elenco con spunte (una voce per riga)' ) } rows={ 6 } value={ row.elenco } onChange={ set( 'elenco' ) } /></div>
 			<ImageField value={ row.immagine } onChange={ set( 'immagine' ) } />
 			<div>
 				<LinkField value={ row.cta } onChange={ set( 'cta' ) } />
-				<SelectControl label="Stile pulsante" value={ row.cta_stile } options={ buttonChoices() } onChange={ set( 'cta_stile' ) } />
+				<SelectControl label={ __( 'Stile pulsante' ) } value={ row.cta_stile } options={ buttonChoices() } onChange={ set( 'cta_stile' ) } />
 			</div>
 		</div>
 	);
@@ -136,8 +139,8 @@ function ServiceRow( { row, index, total, onChange, onMove, onRemove } ) {
 			<ServiceFields row={ row } set={ set } />
 			<div style={ { display: 'flex', gap: 8, marginTop: 8 } }>
 				<Button variant="secondary" size="small" disabled={ 0 === index } onClick={ () => onMove( index, -1 ) }>↑ Su</Button>
-				<Button variant="secondary" size="small" disabled={ index === total - 1 } onClick={ () => onMove( index, 1 ) }>↓ Giù</Button>
-				<Button variant="tertiary" size="small" isDestructive onClick={ () => onRemove( index ) }>Elimina</Button>
+				<Button variant="secondary" size="small" disabled={ index === total - 1 } onClick={ () => onMove( index, 1 ) }>{ __( '↓ Giù' ) }</Button>
+				<Button variant="tertiary" size="small" isDestructive onClick={ () => onRemove( index ) }>{ __( 'Elimina' ) }</Button>
 			</div>
 		</PanelBody>
 	);
@@ -167,7 +170,7 @@ function EditModal( { rows, data, onSave, onClose } ) {
 	};
 
 	return (
-		<Modal title="Elenco servizi" onRequestClose={ onClose } size="large" style={ { width: 1100, maxWidth: '96vw' } } shouldCloseOnClickOutside={ false }>
+		<Modal title={ __( 'Elenco servizi' ) } onRequestClose={ onClose } size="large" style={ { width: 1100, maxWidth: '96vw' } } shouldCloseOnClickOutside={ false }>
 			<div style={ { display: 'grid', gridTemplateColumns: '240px 1fr', gap: 28, minHeight: 440 } }>
 				<div style={ { display: 'flex', flexDirection: 'column', gap: 4, borderRight: '1px solid #e0e0e0', paddingRight: 16 } }>
 					{ draft.map( ( r, i ) => (
@@ -178,7 +181,7 @@ function EditModal( { rows, data, onSave, onClose } ) {
 					<Button variant="secondary" onClick={ () => { setDraft( [ ...draft, { ...NEW_ROW } ] ); setSel( draft.length ); } } style={ { marginTop: 8, justifyContent: 'center' } }>
 						+ Aggiungi servizio
 					</Button>
-					<Button variant={ 'adv' === sel ? 'primary' : 'tertiary' } onClick={ () => setSel( 'adv' ) } style={ { marginTop: 16, justifyContent: 'flex-start' } }>Avanzate</Button>
+					<Button variant={ 'adv' === sel ? 'primary' : 'tertiary' } onClick={ () => setSel( 'adv' ) } style={ { marginTop: 16, justifyContent: 'flex-start' } }>{ __( 'Avanzate' ) }</Button>
 				</div>
 				<div>
 					{ current && (
@@ -186,23 +189,23 @@ function EditModal( { rows, data, onSave, onClose } ) {
 							<ServiceFields row={ current } set={ setRow } wide />
 							<div style={ { display: 'flex', gap: 8, marginTop: 8 } }>
 								<Button variant="secondary" size="small" disabled={ 0 === index } onClick={ () => move( -1 ) }>↑ Su</Button>
-								<Button variant="secondary" size="small" disabled={ index === draft.length - 1 } onClick={ () => move( 1 ) }>↓ Giù</Button>
-								<Button variant="tertiary" size="small" isDestructive onClick={ () => { setDraft( draft.filter( ( _, i ) => i !== index ) ); setSel( Math.max( 0, index - 1 ) ); } }>Elimina</Button>
+								<Button variant="secondary" size="small" disabled={ index === draft.length - 1 } onClick={ () => move( 1 ) }>{ __( '↓ Giù' ) }</Button>
+								<Button variant="tertiary" size="small" isDestructive onClick={ () => { setDraft( draft.filter( ( _, i ) => i !== index ) ); setSel( Math.max( 0, index - 1 ) ); } }>{ __( 'Elimina' ) }</Button>
 							</div>
 						</Fragment>
 					) }
 					{ 'adv' === sel && (
 						<div style={ { maxWidth: 420 } }>
-							<SelectControl label="Sfondo della sezione" value={ adv.sfondo_sezione } options={ bgChoices() } onChange={ ( v ) => setAdv( { ...adv, sfondo_sezione: v } ) } />
-							<TextControl label="Classi CSS" value={ adv.classi_custom } placeholder="mt2 pb4 pb2-sma" onChange={ ( v ) => setAdv( { ...adv, classi_custom: v } ) } />
+							<SelectControl label={ __( 'Sfondo della sezione' ) } value={ adv.sfondo_sezione } options={ bgChoices() } onChange={ ( v ) => setAdv( { ...adv, sfondo_sezione: v } ) } />
+							<TextControl label={ __( 'Classi CSS' ) } value={ adv.classi_custom } placeholder="mt2 pb4 pb2-sma" onChange={ ( v ) => setAdv( { ...adv, classi_custom: v } ) } />
 						</div>
 					) }
-					{ ! current && 'adv' !== sel && <p>Nessun servizio: aggiungine uno a sinistra.</p> }
+					{ ! current && 'adv' !== sel && <p>{ __( 'Nessun servizio: aggiungine uno a sinistra.' ) }</p> }
 				</div>
 			</div>
 			<div style={ { display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 24, paddingTop: 16, borderTop: '1px solid #e0e0e0' } }>
-				<Button variant="tertiary" onClick={ onClose }>Annulla</Button>
-				<Button variant="primary" onClick={ () => onSave( draft, adv ) }>Salva</Button>
+				<Button variant="tertiary" onClick={ onClose }>{ __( 'Annulla' ) }</Button>
+				<Button variant="primary" onClick={ () => onSave( draft, adv ) }>{ __( 'Salva' ) }</Button>
 			</div>
 		</Modal>
 	);
@@ -240,15 +243,15 @@ function Edit( { attributes, setAttributes } ) {
 		<Fragment>
 			<BlockControls>
 				<ToolbarGroup>
-					<ToolbarButton icon="edit" label="Modifica contenuti" onClick={ () => setModalOpen( true ) } />
+					<ToolbarButton icon="edit" label={ __( 'Modifica contenuti' ) } onClick={ () => setModalOpen( true ) } />
 				</ToolbarGroup>
 			</BlockControls>
 			{ modalOpen && <EditModal rows={ rows } data={ data } onSave={ saveAll } onClose={ () => setModalOpen( false ) } /> }
 			<InspectorControls>
-				<PanelBody title="Servizi" initialOpen>
+				<PanelBody title={ __( 'Servizi' ) } initialOpen>
 					<p style={ { margin: '0 0 12px', display: 'flex', gap: 8, flexWrap: 'wrap' } }>
-						<Button variant="primary" onClick={ () => setModalOpen( true ) }>Modifica contenuti</Button>
-						<Button variant="secondary" onClick={ () => save( [ ...rows, { ...NEW_ROW } ] ) }>Aggiungi servizio</Button>
+						<Button variant="primary" onClick={ () => setModalOpen( true ) }>{ __( 'Modifica contenuti' ) }</Button>
+						<Button variant="secondary" onClick={ () => save( [ ...rows, { ...NEW_ROW } ] ) }>{ __( 'Aggiungi servizio' ) }</Button>
 					</p>
 				</PanelBody>
 				{ rows.map( ( row, i ) => (
@@ -262,9 +265,9 @@ function Edit( { attributes, setAttributes } ) {
 						onRemove={ ( k ) => save( rows.filter( ( _, n ) => n !== k ) ) }
 					/>
 				) ) }
-				<PanelBody title="Avanzate" initialOpen={ false }>
-					<SelectControl label="Sfondo della sezione" value={ data.sfondo_sezione || '' } options={ bgChoices() } onChange={ ( v ) => saveField( 'sfondo_sezione', v ) } />
-					<TextControl label="Classi CSS" value={ data.classi_custom || '' } placeholder="mt2 pb4 pb2-sma" onChange={ ( v ) => saveField( 'classi_custom', v ) } />
+				<PanelBody title={ __( 'Avanzate' ) } initialOpen={ false }>
+					<SelectControl label={ __( 'Sfondo della sezione' ) } value={ data.sfondo_sezione || '' } options={ bgChoices() } onChange={ ( v ) => saveField( 'sfondo_sezione', v ) } />
+					<TextControl label={ __( 'Classi CSS' ) } value={ data.classi_custom || '' } placeholder="mt2 pb4 pb2-sma" onChange={ ( v ) => saveField( 'classi_custom', v ) } />
 				</PanelBody>
 			</InspectorControls>
 			<div { ...blockProps }>

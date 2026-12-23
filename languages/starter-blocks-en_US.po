@@ -1,0 +1,3391 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: starter-blocks\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_US\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: starter-blocks\n"
+
+#: block.json
+#: src/servizi.jsx:173
+msgid "Elenco servizi"
+msgstr "Services list"
+
+#: block.json
+msgid "Servizi con foto, testo ed elenco con spunte, e un menu laterale che segue lo scroll (su mobile diventa una barra di icone in basso)."
+msgstr "Services with photo, text and checklist, and a side menu that follows the scroll (on mobile it becomes an icon bar at the bottom)."
+
+#: block.json
+#: blocks/elenco-immobili/block.json
+#: blocks/elenco-sfondo/block.json
+msgid "elenco"
+msgstr "list"
+
+#: block.json
+msgid "menu laterale"
+msgstr "side menu"
+
+#: block.json
+#: blocks/sezione-voci/block.json
+msgid "servizi"
+msgstr "services"
+
+#: block.json
+msgid "tab"
+msgstr "tab"
+
+#: blocks/contatti/block.json
+msgid "Contatti"
+msgstr "Contact"
+
+#: blocks/contatti/block.json
+msgid "Elenco dei recapiti (dai dati del footer) e modulo di contatto."
+msgstr "List of contact details (from the footer data) and contact form."
+
+#: blocks/contatti/block.json
+msgid "contatti"
+msgstr "contacts"
+
+#: blocks/contatti/block.json
+msgid "form"
+msgstr "form"
+
+#: blocks/contatti/block.json
+msgid "recapiti"
+msgstr "contact details"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Accento"
+msgstr "Accent"
+
+#: blocks/contatti/fields.json
+msgid "Aggiungi recapito"
+msgstr "Add contact detail"
+
+#: blocks/contatti/fields.json
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+msgid "Automatico (consigliato)"
+msgstr "Automatic (recommended)"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/elenco-sfondo/fields.json
+msgid "Avanzate"
+msgstr "Advanced"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Background"
+msgstr "Background"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Chiaro (grigio leggero)"
+msgstr "Light (soft grey)"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/elenco-sfondo/fields.json
+msgid "Classi CSS personalizzate"
+msgstr "Custom CSS classes"
+
+#: blocks/contatti/fields.json
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+msgid "H1"
+msgstr "H1"
+
+#: blocks/contatti/fields.json
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+msgid "H2"
+msgstr "H2"
+
+#: blocks/contatti/fields.json
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+msgid "H3"
+msgstr "H3"
+
+#: blocks/contatti/fields.json
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+msgid "H4"
+msgstr "H4"
+
+#: blocks/contatti/fields.json
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+msgid "H5"
+msgstr "H5"
+
+#: blocks/contatti/fields.json
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+msgid "H6"
+msgstr "H6"
+
+#: blocks/contatti/fields.json
+#: blocks/striscia-valori/fields.json
+#: templates/elenco-servizi-fields.json
+msgid "Icona"
+msgstr "Icon"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Nessuno"
+msgstr "None"
+
+#: blocks/contatti/fields.json
+#: blocks/hero-slider/fields.json
+#: blocks/hero-split/fields.json
+msgid "Occhiello"
+msgstr "Eyebrow"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Primario"
+msgstr "Primary"
+
+#: blocks/contatti/fields.json
+msgid "Recapiti"
+msgstr "Contact details"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Secondario"
+msgstr "Secondary"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Secondario Accenteo"
+msgstr "Secondary Accent"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Sfondo della sezione"
+msgstr "Section background"
+
+#: blocks/contatti/fields.json
+msgid "Shortcode del form"
+msgstr "Form shortcode"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/hero-media/fields.json
+msgid "Tag HTML del titolo"
+msgstr "Title HTML tag"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/hero-media/fields.json
+msgid "Tag HTML dell'occhiello"
+msgstr "Eyebrow HTML tag"
+
+#: blocks/contatti/fields.json
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+msgid "Testo"
+msgstr "Text"
+
+#: blocks/contatti/fields.json
+#: blocks/hero-video/fields.json
+#: blocks/immobili-mappa/fields.json
+msgid "Titolo"
+msgstr "Title"
+
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+#: blocks/elenco-sfondo/fields.json
+msgid "mt2 pb4 pb2-sma"
+msgstr "mt2 pb4 pb2-sma"
+
+#: blocks/contatti/fields.json
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+msgid "p"
+msgstr "p"
+
+#: blocks/contatti/fields.json
+#: blocks/contatti/fields.json
+#: blocks/elenco-immobili/fields.json
+msgid "span"
+msgstr "span"
+
+#: blocks/elenco-immobili/block.json
+msgid "Immobili — Elenco"
+msgstr "Real estate — List"
+
+#: blocks/elenco-immobili/block.json
+msgid "Tutti gli immobili con filtri (GET, senza AJAX), 9 per pagina con paginazione."
+msgstr "All properties with filters (GET, no AJAX), 9 per page with pagination."
+
+#: blocks/elenco-immobili/block.json
+#: blocks/immobili-mappa/block.json
+msgid "filtri"
+msgstr "filters"
+
+#: blocks/elenco-immobili/block.json
+#: blocks/elenco-sfondo/block.json
+#: blocks/immobili-hero-home/block.json
+msgid "immobili"
+msgstr "real estate"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "2"
+msgstr "2"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "3"
+msgstr "3"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "4"
+msgstr "4"
+
+#: blocks/elenco-immobili/fields.json
+#: meta/immobile.json
+msgid "Bagni"
+msgstr "Bathrooms"
+
+#: blocks/elenco-immobili/fields.json
+#: meta/immobile.json
+msgid "Camere da letto"
+msgstr "Bedrooms"
+
+#: blocks/elenco-immobili/fields.json
+#: meta/immobile.json
+msgid "Caratteristiche"
+msgstr "Features"
+
+#: blocks/elenco-immobili/fields.json
+#: src/engine.jsx:310
+msgid "Cerca"
+msgstr "Search"
+
+#: blocks/elenco-immobili/fields.json
+#: meta/immobile.json
+msgid "Classe energetica"
+msgstr "Energy class"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/striscia-valori/fields.json
+msgid "Colonne su desktop"
+msgstr "Columns on desktop"
+
+#: blocks/elenco-immobili/fields.json
+msgid "Come funziona"
+msgstr "How it works"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/elenco-sfondo/fields.json
+#: blocks/immobili-mappa/fields.json
+msgid "Contratto"
+msgstr "Contract"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-mappa/fields.json
+#: blocks/progetti/fields.json
+msgid "Filtri"
+msgstr "Filters"
+
+#: blocks/elenco-immobili/fields.json
+#: meta/immobile.json
+msgid "Locali"
+msgstr "Rooms"
+
+#: blocks/elenco-immobili/fields.json
+msgid "Mostra tutti gli immobili pubblicati con i filtri sopra la griglia (9 per pagina). L'intestazione ha lo stesso aspetto delle altre pagine."
+msgstr "Shows all published properties with the filters above the grid (9 per page). The header looks the same as on the other pages."
+
+#: blocks/elenco-immobili/fields.json
+msgid "Occhiello (titolo SEO)"
+msgstr "Eyebrow (SEO title)"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/elenco-sfondo/fields.json
+#: meta/immobile.json
+msgid "Prezzo"
+msgstr "Price"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-mappa/fields.json
+#: blocks/immobili-mappa/fields.json
+msgid "Stato dei lavori"
+msgstr "Construction status"
+
+#: blocks/elenco-immobili/fields.json
+#: meta/immobile.json
+msgid "Superficie"
+msgstr "Area"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/team/fields.json
+msgid "Testo introduttivo"
+msgstr "Intro text"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-mappa/fields.json
+#: blocks/immobili-mappa/fields.json
+msgid "Tipologia"
+msgstr "Type"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/immobili-hero-home/fields.json
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Titolo grande"
+msgstr "Large title"
+
+#: blocks/elenco-immobili/fields.json
+#: blocks/elenco-sfondo/fields.json
+#: blocks/immobili-mappa/fields.json
+msgid "Zona"
+msgstr "Area"
+
+#: blocks/elenco-sfondo/block.json
+msgid "Elenco con sfondo"
+msgstr "List with background"
+
+#: blocks/elenco-sfondo/block.json
+msgid "Nomi grandi uno sotto l'altro: al passaggio del mouse (o scorrendo, su telefono) lo sfondo diventa la copertina o il video del contenuto. Portfolio, immobili, articoli e ogni altro tipo di contenuto."
+msgstr "Large names one below the other: on hover (or while scrolling, on phones) the background becomes the cover or video of the item. Portfolio, properties, posts and any other content type."
+
+#: blocks/elenco-sfondo/block.json
+#: blocks/ultimi-articoli/block.json
+msgid "articoli"
+msgstr "posts"
+
+#: blocks/elenco-sfondo/block.json
+msgid "hover"
+msgstr "hover"
+
+#: blocks/elenco-sfondo/block.json
+#: blocks/progetti/block.json
+#: blocks/progetto-crediti/block.json
+msgid "portfolio"
+msgstr "portfolio"
+
+#: blocks/elenco-sfondo/block.json
+msgid "sfondo"
+msgstr "background"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/progetti/fields.json
+msgid "80% dello schermo"
+msgstr "80% of the screen"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "A sinistra"
+msgstr "Left"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/progetti/fields.json
+msgid "Al centro"
+msgstr "Center"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Alfabetico"
+msgstr "Alphabetical"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Allineamento"
+msgstr "Alignment"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Altezza minima"
+msgstr "Minimum height"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Aspetto"
+msgstr "Appearance"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Cambio dello sfondo"
+msgstr "Background change"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Campo “Ordine” del contenuto"
+msgstr "Content “Order” field"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/prodotti-in-evidenza/fields.json
+#: blocks/ultimi-articoli/fields.json
+msgid "Categoria"
+msgstr "Category"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/progetti/fields.json
+msgid "Categorie"
+msgstr "Categories"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/hero-slider/fields.json
+#: blocks/hero-slider/fields.json
+msgid "Chiaro (sopra le foto)"
+msgstr "Light (over photos)"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/elenco-sfondo/fields.json
+#: blocks/progetti/fields.json
+msgid "Colore"
+msgstr "Colour"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Colore della voce attiva"
+msgstr "Active item color"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Colore iniziale"
+msgstr "Initial color"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/immobili-mappa/fields.json
+#: src/engine.jsx:539
+msgid "Contenuto"
+msgstr "Content"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/hero-media/fields.json
+#: blocks/hero-media/fields.json
+msgid "Contorno 1"
+msgstr "Outline 1"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/hero-media/fields.json
+#: blocks/hero-media/fields.json
+msgid "Contorno 2"
+msgstr "Outline 2"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Cosa mostrare"
+msgstr "What to show"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Descrizione (riassunto) al passaggio"
+msgstr "Description (excerpt) on hover"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Dimensione del nome"
+msgstr "Name size"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Dimensione della riga sotto"
+msgstr "Size of the line below"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Dissolvenza"
+msgstr "Fade"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Forte"
+msgstr "Strong"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/progetto-media/fields.json
+#: blocks/progetto-media/fields.json
+msgid "Immagine"
+msgstr "Image"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Immagine iniziale"
+msgstr "Initial image"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Immagine per chi non ha la copertina"
+msgstr "Image for items without a cover"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Leggero"
+msgstr "Light"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Lineetta accanto alla voce attiva"
+msgstr "Dash next to the active item"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Medio"
+msgstr "Medium"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/elenco-sfondo/fields.json
+#: blocks/progetti/fields.json
+msgid "Niente"
+msgstr "Nothing"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Nome in maiuscolo"
+msgstr "Name in capitals"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/progetti/fields.json
+msgid "Ordine"
+msgstr "Order"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Per categoria"
+msgstr "By category"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/hero-media/fields.json
+#: blocks/hero-media/fields.json
+msgid "Pieno 1"
+msgstr "Solid 1"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/hero-media/fields.json
+#: blocks/hero-media/fields.json
+msgid "Pieno 2"
+msgstr "Solid 2"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/elenco-sfondo/fields.json
+#: blocks/elenco-sfondo/fields.json
+msgid "Predefinito"
+msgstr "Default"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/hero-media/fields.json
+#: blocks/hero-media/fields.json
+msgid "Predefinito del blocco"
+msgstr "Block default"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Prima i più recenti"
+msgstr "Newest first"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Pulsante in fondo"
+msgstr "Button at the bottom"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Quali"
+msgstr "Which"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Quando si vede"
+msgstr "When it shows"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Quante voci"
+msgstr "How many items"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Quanto il contenuto"
+msgstr "As tall as the content"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Riga sotto il nome"
+msgstr "Line below the name"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/prodotti-in-evidenza/fields.json
+msgid "Scelti a mano"
+msgstr "Picked by hand"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Schermo intero"
+msgstr "Full screen"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Segui il mouse"
+msgstr "Follow the mouse"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Sempre, con la descrizione di fianco"
+msgstr "Always, with the description beside it"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Sfondo iniziale"
+msgstr "Initial background"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Solo al passaggio"
+msgstr "Only on hover"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/elenco-sfondo/fields.json
+msgid "Sotto il nome"
+msgstr "Below the name"
+
+#: blocks/elenco-sfondo/fields.json
+#: blocks/hero-media/fields.json
+#: blocks/hero-media/fields.json
+msgid "Stile del pulsante"
+msgstr "Button style"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Tag HTML del nome"
+msgstr "Name HTML tag"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Tag HTML della descrizione"
+msgstr "Description HTML tag"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Tendina"
+msgstr "Curtain"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Testi"
+msgstr "Texts"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Tutti"
+msgstr "All"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Velo nero"
+msgstr "Black overlay"
+
+#: blocks/elenco-sfondo/fields.json
+msgid "Voci scelte"
+msgstr "Chosen items"
+
+#: blocks/hero-media/block.json
+msgid "Apertura della pagina: occhiello (H1 piccolo), titolo (H2 grande), testo, due pulsanti, foto dei clienti e a destra una foto e un video verticale con due etichette."
+msgstr "Page opening: eyebrow (small H1), title (large H2), text, two buttons, client photos and, on the right, a photo and a vertical video with two labels."
+
+#: blocks/hero-media/block.json
+msgid "Hero con foto e video"
+msgstr "Hero with photo and video"
+
+#: blocks/hero-media/block.json
+#: blocks/testo-affiancato/block.json
+msgid "chi siamo"
+msgstr "about us"
+
+#: blocks/hero-media/block.json
+#: blocks/hero-split/block.json
+#: blocks/instagram/block.json
+msgid "foto"
+msgstr "photo"
+
+#: blocks/hero-media/block.json
+#: blocks/hero-slider/block.json
+#: blocks/hero-slideshow/block.json
+msgid "hero"
+msgstr "hero"
+
+#: blocks/hero-media/block.json
+#: blocks/hero-video/block.json
+msgid "video"
+msgstr "video"
+
+#: blocks/hero-media/fields.json
+#: blocks/hero-media/fields.json
+msgid "Accento menu"
+msgstr "Menu accent"
+
+#: blocks/hero-media/fields.json
+#: blocks/hero-media/fields.json
+msgid "Accento pulsanti (CTA)"
+msgstr "Button accent (CTA)"
+
+#: blocks/hero-media/fields.json
+#: blocks/hero-media/fields.json
+msgid "Accento social"
+msgstr "Social accent"
+
+#: blocks/hero-media/fields.json
+#: blocks/hero-media/fields.json
+msgid "Chiaro"
+msgstr "Light"
+
+#: blocks/hero-media/fields.json
+msgid "Colore dell'etichetta del video"
+msgstr "Video label color"
+
+#: blocks/hero-media/fields.json
+msgid "Colore dell'etichetta della foto"
+msgstr "Photo label color"
+
+#: blocks/hero-media/fields.json
+#: blocks/hero-media/fields.json
+msgid "Colore principale"
+msgstr "Main color"
+
+#: blocks/hero-media/fields.json
+#: blocks/progetto-media/fields.json
+msgid "Copertina del video"
+msgstr "Video cover"
+
+#: blocks/hero-media/fields.json
+msgid "Etichetta sotto il video"
+msgstr "Label below the video"
+
+#: blocks/hero-media/fields.json
+msgid "Etichetta sotto la foto"
+msgstr "Label below the photo"
+
+#: blocks/hero-media/fields.json
+msgid "Foto (a destra)"
+msgstr "Photo (on the right)"
+
+#: blocks/hero-media/fields.json
+msgid "Foto dei clienti (max 6)"
+msgstr "Client photos (max 6)"
+
+#: blocks/hero-media/fields.json
+msgid "Frase accanto alle foto"
+msgstr "Sentence next to the photos"
+
+#: blocks/hero-media/fields.json
+msgid "Occhiello (H1 piccolo)"
+msgstr "Eyebrow (small H1)"
+
+#: blocks/hero-media/fields.json
+#: blocks/hero-split/fields.json
+#: blocks/immobili-hero-home/fields.json
+msgid "Pulsante principale"
+msgstr "Main button"
+
+#: blocks/hero-media/fields.json
+#: blocks/hero-split/fields.json
+#: blocks/immobili-hero-home/fields.json
+msgid "Pulsante secondario"
+msgstr "Secondary button"
+
+#: blocks/hero-media/fields.json
+msgid "Titolo (H2 grande)"
+msgstr "Title (large H2)"
+
+#: blocks/hero-media/fields.json
+msgid "Video verticale"
+msgstr "Vertical video"
+
+#: blocks/hero-slider/block.json
+msgid "Foto a tutta larghezza che cambiano in dissolvenza, titolo, testo e pulsante."
+msgstr "Full-width photos that fade into each other, title, text and button."
+
+#: blocks/hero-slider/block.json
+msgid "Hero con slider"
+msgstr "Hero with slider"
+
+#: blocks/hero-slider/block.json
+#: blocks/hero-slideshow/block.json
+#: blocks/hero-video/block.json
+msgid "copertina"
+msgstr "cover"
+
+#: blocks/hero-slider/block.json
+#: blocks/slider/block.json
+msgid "slider"
+msgstr "slider"
+
+#: blocks/hero-slider/fields.json
+msgid "Foto dello slider"
+msgstr "Slider photos"
+
+#: blocks/hero-slider/fields.json
+#: blocks/hero-video/fields.json
+#: blocks/immobili-mappa/fields.json
+msgid "Pulsante"
+msgstr "Button"
+
+#: blocks/hero-slider/fields.json
+msgid "Secondi per foto"
+msgstr "Seconds per photo"
+
+#: blocks/hero-slider/fields.json
+#: blocks/hero-video/fields.json
+msgid "Secondo pulsante"
+msgstr "Second button"
+
+#: blocks/hero-slider/fields.json
+#: blocks/hero-slideshow/fields.json
+#: blocks/hero-split/fields.json
+msgid "Titolo (H1)"
+msgstr "Title (H1)"
+
+#: blocks/hero-slideshow/block.json
+msgid "Foto a tutta altezza che cambiano in dissolvenza con uno zoom lento; titolo e testo fissi in basso a sinistra, frecce e barrette a destra."
+msgstr "Full-height photos that fade with a slow zoom; title and text fixed at the bottom left, arrows and bars on the right."
+
+#: blocks/hero-slideshow/block.json
+msgid "Hero con slideshow"
+msgstr "Hero with slideshow"
+
+#: blocks/hero-slideshow/block.json
+msgid "slideshow"
+msgstr "slideshow"
+
+#: blocks/hero-slideshow/block.json
+msgid "zoom"
+msgstr "zoom"
+
+#: blocks/hero-slideshow/fields.json
+#: blocks/hero-split/fields.json
+#: blocks/instagram/fields.json
+msgid "Foto"
+msgstr "Photo"
+
+#: blocks/hero-slideshow/fields.json
+msgid "Mostra frecce e barrette"
+msgstr "Show arrows and bars"
+
+#: blocks/hero-slideshow/fields.json
+msgid "Punto focale verticale delle foto (%)"
+msgstr "Vertical focal point of the photos (%)"
+
+#: blocks/hero-slideshow/fields.json
+msgid "Secondi per foto (0 = non cambia da sola)"
+msgstr "Seconds per photo (0 = does not change by itself)"
+
+#: blocks/hero-slideshow/fields.json
+#: meta/portfolio.json
+msgid "Testo sotto il titolo"
+msgstr "Text below the title"
+
+#: blocks/hero-slideshow/fields.json
+msgid "Zoom lento sulle foto"
+msgstr "Slow zoom on the photos"
+
+#: blocks/hero-split/block.json
+msgid "Hero testo + foto"
+msgstr "Hero text + photo"
+
+#: blocks/hero-split/block.json
+msgid "Prima sezione della pagina: occhiello, titolo, testo, due pulsanti e una foto a lato."
+msgstr "First section of the page: eyebrow, title, text, two buttons and a photo on the side."
+
+#: blocks/hero-split/block.json
+#: blocks/immobili-hero-home/block.json
+#: blocks/immobili-in-evidenza/block.json
+msgid "home"
+msgstr "home"
+
+#: blocks/hero-split/block.json
+#: blocks/progetto-testo/block.json
+#: blocks/sezione-affiancata/block.json
+msgid "testo"
+msgstr "text"
+
+#: blocks/hero-split/fields.json
+#: blocks/sezione-affiancata/fields.json
+#: blocks/testo-affiancato/fields.json
+msgid "Destra"
+msgstr "Right"
+
+#: blocks/hero-split/fields.json
+#: blocks/sezione-affiancata/fields.json
+#: blocks/testo-affiancato/fields.json
+msgid "Lato della foto"
+msgstr "Photo side"
+
+#: blocks/hero-split/fields.json
+#: blocks/sezione-affiancata/fields.json
+#: blocks/testo-affiancato/fields.json
+msgid "Sinistra"
+msgstr "Left"
+
+#: blocks/hero-video/block.json
+msgid "Hero con video"
+msgstr "Hero with video"
+
+#: blocks/hero-video/block.json
+msgid "Video a tutta larghezza (muto, in ciclo) con velo scuro, titolo, testo e pulsante: alternativa alla hero con slider."
+msgstr "Full-width video (muted, looping) with a dark overlay, title, text and button: an alternative to the hero with slider."
+
+#: blocks/hero-video/block.json
+msgid "cover"
+msgstr "cover"
+
+#: blocks/hero-video/fields.json
+msgid "Copertina"
+msgstr "Cover"
+
+#: blocks/hero-video/fields.json
+#: blocks/progetto-media/fields.json
+#: blocks/progetto-media/fields.json
+msgid "Video"
+msgstr "Video"
+
+#: blocks/immobili-hero-home/block.json
+msgid "Immobili — Hero home"
+msgstr "Real estate — Home hero"
+
+#: blocks/immobili-hero-home/block.json
+msgid "Prima sezione della home: testo, pulsanti, immagine e card dell'immobile in"
+msgstr "First section of the home page: text, buttons, image and card of the property in"
+
+#: blocks/immobili-hero-home/fields.json
+msgid "Immagine e card della hero vengono dall'immobile più recente con Evidenza = “Hero home”: si usa il campo “Immagine hero” della scheda, altrimenti l'immagine in evidenza."
+msgstr "The hero image and card come from the newest property with Highlight = “Home hero”: the record's “Hero image” field is used, otherwise the featured image."
+
+#: blocks/immobili-hero-home/fields.json
+msgid "Immobile in hero"
+msgstr "Property in the hero"
+
+#: blocks/immobili-hero-home/fields.json
+msgid "Occhiello (H1 della pagina)"
+msgstr "Eyebrow (page H1)"
+
+#: blocks/immobili-in-evidenza/block.json
+msgid "Griglia con i 3 immobili più recenti con Evidenza = In evidenza home."
+msgstr "Grid with the 3 newest properties with Highlight = Featured on home."
+
+#: blocks/immobili-in-evidenza/block.json
+msgid "Immobili — In evidenza"
+msgstr "Real estate — Featured"
+
+#: blocks/immobili-in-evidenza/block.json
+msgid "evidenza"
+msgstr "featured"
+
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Immobili in evidenza"
+msgstr "Featured properties"
+
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Link “Vedi tutti”"
+msgstr "“View all” link"
+
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Mostra i 3 immobili più recenti con Evidenza = “In evidenza home”, anche se ne sono selezionati di più."
+msgstr "Shows the 3 newest properties with Highlight = “Featured on home”, even if more are selected."
+
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Quali immobili"
+msgstr "Which properties"
+
+#: blocks/immobili-in-evidenza/fields.json
+msgid "Una selezione attenta, di gusto e di valore"
+msgstr "A careful selection, of taste and value"
+
+#: blocks/immobili-mappa/block.json
+msgid "Gli immobili su una mappa, con filtri per categoria e le informazioni al clic."
+msgstr "Properties on a map, with category filters and details on click."
+
+#: blocks/immobili-mappa/block.json
+msgid "Immobili — Mappa"
+msgstr "Real estate — Map"
+
+#: blocks/immobili-mappa/block.json
+#: blocks/mappa/block.json
+msgid "mappa"
+msgstr "map"
+
+#: blocks/immobili-mappa/block.json
+msgid "zona"
+msgstr "area"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Alta — quasi tutto lo schermo"
+msgstr "Tall — almost the whole screen"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Altezza"
+msgstr "Height"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Bassa — 480 px"
+msgstr "Low — 480 px"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Chiara"
+msgstr "Light"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Colorata"
+msgstr "Colored"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Colore 1"
+msgstr "Color 1"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Colore 2"
+msgstr "Color 2"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Colore 3"
+msgstr "Color 3"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Colore 4"
+msgstr "Color 4"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Colori delle categorie, nell'ordine dei pulsanti"
+msgstr "Category colors, in button order"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Come il contenuto"
+msgstr "Like the content"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Dimensione del titolo"
+msgstr "Title size"
+
+#: blocks/immobili-mappa/fields.json
+#: blocks/slider/fields.json
+#: blocks/striscia-valori/fields.json
+msgid "Larghezza"
+msgstr "Width"
+
+#: blocks/immobili-mappa/fields.json
+#: blocks/mappa/block.json
+msgid "Mappa"
+msgstr "Map"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Media — 640 px"
+msgstr "Medium — 640 px"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Predefinita del blocco"
+msgstr "Block default"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Pulsanti colorati"
+msgstr "Colored buttons"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Raggruppa gli immobili vicini"
+msgstr "Group nearby properties"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Scura"
+msgstr "Dark"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Stile"
+msgstr "Style"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Tendine accanto"
+msgstr "Dropdowns side by side"
+
+#: blocks/immobili-mappa/fields.json
+msgid "Tutta la pagina"
+msgstr "Whole page"
+
+#: blocks/instagram/block.json
+msgid "Foto statiche dal profilo con link (nessun collegamento esterno)."
+msgstr "Static photos from the profile with a link (no external connection)."
+
+#: blocks/instagram/block.json
+#: blocks/instagram/fields.json
+msgid "Instagram"
+msgstr "Instagram"
+
+#: blocks/instagram/block.json
+msgid "instagram"
+msgstr "instagram"
+
+#: blocks/instagram/block.json
+msgid "social"
+msgstr "social"
+
+#: blocks/instagram/fields.json
+msgid "Nome account"
+msgstr "Account name"
+
+#: blocks/instagram/fields.json
+msgid "Pulsante (link al profilo)"
+msgstr "Button (link to the profile)"
+
+#: blocks/intestazione-pagina/block.json
+msgid "Intestazione pagina"
+msgstr "Page header"
+
+#: blocks/intestazione-pagina/block.json
+msgid "Occhiello, titolo H1 e paragrafo in cima alla pagina, con briciole di pane."
+msgstr "Eyebrow, H1 title and paragraph at the top of the page, with breadcrumbs."
+
+#: blocks/intestazione-pagina/block.json
+msgid "h1"
+msgstr "h1"
+
+#: blocks/intestazione-pagina/block.json
+msgid "intestazione"
+msgstr "header"
+
+#: blocks/intestazione-pagina/block.json
+msgid "titolo"
+msgstr "title"
+
+#: blocks/intestazione-pagina/fields.json
+msgid "A destra del titolo"
+msgstr "Right of the title"
+
+#: blocks/intestazione-pagina/fields.json
+msgid "Posizione del testo"
+msgstr "Text position"
+
+#: blocks/intestazione-pagina/fields.json
+msgid "Sotto il titolo"
+msgstr "Below the title"
+
+#: blocks/mappa/block.json
+msgid "Mappa Google a tutta larghezza con pulsante per le indicazioni."
+msgstr "Full-width Google map with a directions button."
+
+#: blocks/mappa/block.json
+msgid "indicazioni"
+msgstr "directions"
+
+#: blocks/mappa/fields.json
+msgid "Indicazioni stradali"
+msgstr "Get directions"
+
+#: blocks/mappa/fields.json
+#: meta/immobile.json
+msgid "Indirizzo"
+msgstr "Address"
+
+#: blocks/mappa/fields.json
+msgid "Testo pulsante"
+msgstr "Button text"
+
+#: blocks/missione-visione/block.json
+msgid "Due (o più) riquadri affiancati su sfondo chiaro; il secondo evidenziato con il colore d'accento."
+msgstr "Two (or more) boxes side by side on a light background; the second highlighted with the accent color."
+
+#: blocks/missione-visione/block.json
+msgid "Due riquadri"
+msgstr "Two boxes"
+
+#: blocks/missione-visione/block.json
+msgid "missione"
+msgstr "mission"
+
+#: blocks/missione-visione/block.json
+msgid "riquadri"
+msgstr "boxes"
+
+#: blocks/missione-visione/block.json
+msgid "visione"
+msgstr "vision"
+
+#: blocks/missione-visione/fields.json
+msgid "Aggiungi riquadro"
+msgstr "Add box"
+
+#: blocks/missione-visione/fields.json
+msgid "Riquadri"
+msgstr "Boxes"
+
+#: blocks/prodotti-in-evidenza/block.json
+msgid "Griglia di prodotti WooCommerce con la card del negozio."
+msgstr "Grid of WooCommerce products with the shop card."
+
+#: blocks/prodotti-in-evidenza/block.json
+msgid "Prodotti in evidenza"
+msgstr "Featured products"
+
+#: blocks/prodotti-in-evidenza/block.json
+msgid "prodotti"
+msgstr "products"
+
+#: blocks/prodotti-in-evidenza/block.json
+msgid "shop"
+msgstr "shop"
+
+#: blocks/prodotti-in-evidenza/block.json
+msgid "woocommerce"
+msgstr "woocommerce"
+
+#: blocks/prodotti-in-evidenza/fields.json
+msgid "Di una categoria"
+msgstr "From a category"
+
+#: blocks/prodotti-in-evidenza/fields.json
+msgid "In evidenza (stellina nell'elenco prodotti)"
+msgstr "Featured (star in the product list)"
+
+#: blocks/prodotti-in-evidenza/fields.json
+msgid "Più recenti"
+msgstr "Latest"
+
+#: blocks/prodotti-in-evidenza/fields.json
+msgid "Più venduti"
+msgstr "Best selling"
+
+#: blocks/prodotti-in-evidenza/fields.json
+msgid "Prodotti"
+msgstr "Products"
+
+#: blocks/prodotti-in-evidenza/fields.json
+msgid "Quali prodotti"
+msgstr "Which products"
+
+#: blocks/prodotti-in-evidenza/fields.json
+#: blocks/ultimi-articoli/fields.json
+msgid "Quanti"
+msgstr "How many"
+
+#: blocks/progetti/block.json
+msgid "Elenco progetti"
+msgstr "Projects list"
+
+#: blocks/progetti/block.json
+msgid "Griglia dei progetti del portfolio con le schede delle categorie: mettila in una pagina (es. Portfolio)."
+msgstr "Grid of portfolio projects with category tabs: put it in a page (e.g. Portfolio)."
+
+#: blocks/progetti/block.json
+msgid "griglia"
+msgstr "grid"
+
+#: blocks/progetti/block.json
+#: blocks/progetto-crediti/block.json
+#: blocks/progetto-media/block.json
+msgid "progetto"
+msgstr "project"
+
+#: blocks/progetti/fields.json
+msgid "+"
+msgstr "+"
+
+#: blocks/progetti/fields.json
+msgid "/"
+msgstr "/"
+
+#: blocks/progetti/fields.json
+msgid "//"
+msgstr "//"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "0 (nessuno)"
+msgstr "0 (none)"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/slider/fields.json
+msgid "1"
+msgstr "1"
+
+#: blocks/progetti/fields.json
+msgid "1 grande e 2 affiancate"
+msgstr "1 large and 2 side by side"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "16:9"
+msgstr "16:9"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetto-media/fields.json
+msgid "1:1"
+msgstr "1:1"
+
+#: blocks/progetti/fields.json
+msgid "2 affiancate e 1 grande"
+msgstr "2 side by side and 1 large"
+
+#: blocks/progetti/fields.json
+msgid "21:9"
+msgstr "21:9"
+
+#: blocks/progetti/fields.json
+msgid "2:1"
+msgstr "2:1"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "3:2"
+msgstr "3:2"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetto-media/fields.json
+msgid "4:3"
+msgstr "4:3"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/slider/fields.json
+msgid "4:5 (verticale)"
+msgstr "4:5 (vertical)"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/slider/fields.json
+msgid "5"
+msgstr "5"
+
+#: blocks/progetti/fields.json
+#: blocks/slider/fields.json
+#: blocks/striscia-valori/fields.json
+msgid "6"
+msgstr "6"
+
+#: blocks/progetti/fields.json
+msgid "60% dello schermo"
+msgstr "60% of the screen"
+
+#: blocks/progetti/fields.json
+msgid "7"
+msgstr "7"
+
+#: blocks/progetti/fields.json
+msgid "8"
+msgstr "8"
+
+#: blocks/progetti/fields.json
+msgid "<hr style=\"margin:4px 0\">"
+msgstr "<hr style=\"margin:4px 0\">"
+
+#: blocks/progetti/fields.json
+msgid "<strong style=\"font-size:14px\">NOME DEL CLIENTE</strong>"
+msgstr "<strong style=\"font-size:14px\">CLIENT NAME</strong>"
+
+#: blocks/progetti/fields.json
+msgid "<strong style=\"font-size:14px\">RIASSUNTO</strong>"
+msgstr "<strong style=\"font-size:14px\">EXCERPT</strong>"
+
+#: blocks/progetti/fields.json
+msgid "A blocchi"
+msgstr "Blocks"
+
+#: blocks/progetti/fields.json
+msgid "A blocchi: schema"
+msgstr "Blocks: pattern"
+
+#: blocks/progetti/fields.json
+msgid "A tutta la larghezza dello schermo"
+msgstr "Full screen width"
+
+#: blocks/progetti/fields.json
+msgid "Altezza schermo (full height)"
+msgstr "Screen height (full height)"
+
+#: blocks/progetti/fields.json
+msgid "Animato (parallasse e inerzia)"
+msgstr "Animated (parallax and inertia)"
+
+#: blocks/progetti/fields.json
+msgid "Animazione logo"
+msgstr "Logo animation"
+
+#: blocks/progetti/fields.json
+msgid "Animazioni"
+msgstr "Animations"
+
+#: blocks/progetti/fields.json
+msgid "Anno di pubblicazione"
+msgstr "Year of publication"
+
+#: blocks/progetti/fields.json
+msgid "Anteprima con video"
+msgstr "Preview with video"
+
+#: blocks/progetti/fields.json
+msgid "Attivo"
+msgstr "Active"
+
+#: blocks/progetti/fields.json
+msgid "Card sovrapposte"
+msgstr "Stacked cards"
+
+#: blocks/progetti/fields.json
+msgid "Caricamento"
+msgstr "Loading"
+
+#: blocks/progetti/fields.json
+msgid "Caricamento con dissolvenza"
+msgstr "Fade loading"
+
+#: blocks/progetti/fields.json
+#: blocks/slider/fields.json
+msgid "Carosello"
+msgstr "Carousel"
+
+#: blocks/progetti/fields.json
+msgid "Carosello: scorrimento automatico"
+msgstr "Carousel: autoplay"
+
+#: blocks/progetti/fields.json
+msgid "Carosello: versione"
+msgstr "Carousel: version"
+
+#: blocks/progetti/fields.json
+msgid "Categorie in maiuscolo"
+msgstr "Categories in capitals"
+
+#: blocks/progetti/fields.json
+msgid "Categorie sull'immagine"
+msgstr "Categories on the image"
+
+#: blocks/progetti/fields.json
+msgid "Categorie sulle card"
+msgstr "Categories on the cards"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Classica"
+msgstr "Classic"
+
+#: blocks/progetti/fields.json
+msgid "Classico"
+msgstr "Classic"
+
+#: blocks/progetti/fields.json
+msgid "Classico: 2 orizzontali e 1 verticale"
+msgstr "Classic: 2 horizontal and 1 vertical"
+
+#: blocks/progetti/fields.json
+msgid "Cliente: spazio sotto"
+msgstr "Client: space below"
+
+#: blocks/progetti/fields.json
+msgid "Colore dei pallini"
+msgstr "Dot color"
+
+#: blocks/progetti/fields.json
+msgid "Colore del simbolo"
+msgstr "Symbol color"
+
+#: blocks/progetti/fields.json
+msgid "Colore delle categorie"
+msgstr "Category color"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Colore hover"
+msgstr "Hover color"
+
+#: blocks/progetti/fields.json
+msgid "Come desktop"
+msgstr "Same as desktop"
+
+#: blocks/progetti/fields.json
+msgid "Desktop"
+msgstr "Desktop"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Dimensione"
+msgstr "Size"
+
+#: blocks/progetti/fields.json
+msgid "Distanza orizzontale"
+msgstr "Horizontal spacing"
+
+#: blocks/progetti/fields.json
+msgid "Distanza verticale"
+msgstr "Vertical spacing"
+
+#: blocks/progetti/fields.json
+msgid "Dopo il titolo"
+msgstr "After the title"
+
+#: blocks/progetti/fields.json
+msgid "Elenco"
+msgstr "List"
+
+#: blocks/progetti/fields.json
+msgid "Elenco: a tutta la larghezza dello schermo"
+msgstr "List: full screen width"
+
+#: blocks/progetti/fields.json
+msgid "Elenco: colore del testo al passaggio"
+msgstr "List: text color on hover"
+
+#: blocks/progetti/fields.json
+msgid "Elenco: colore della riga al passaggio"
+msgstr "List: row color on hover"
+
+#: blocks/progetti/fields.json
+msgid "Elenco: copertina inclinata"
+msgstr "List: tilted cover"
+
+#: blocks/progetti/fields.json
+msgid "Elenco: cosa mostrare a destra"
+msgstr "List: what to show on the right"
+
+#: blocks/progetti/fields.json
+msgid "Elenco: dimensione del nome"
+msgstr "List: name size"
+
+#: blocks/progetti/fields.json
+msgid "Elenco: linee tra le righe"
+msgstr "List: lines between rows"
+
+#: blocks/progetti/fields.json
+msgid "Elenco: tag HTML del nome"
+msgstr "List: name HTML tag"
+
+#: blocks/progetti/fields.json
+msgid "Elenco: versione"
+msgstr "List: version"
+
+#: blocks/progetti/fields.json
+msgid "Frase"
+msgstr "Sentence"
+
+#: blocks/progetti/fields.json
+msgid "Freccia"
+msgstr "Arrow"
+
+#: blocks/progetti/fields.json
+msgid "Hover"
+msgstr "Hover"
+
+#: blocks/progetti/fields.json
+msgid "Immagine nel nome"
+msgstr "Image in the name"
+
+#: blocks/progetti/fields.json
+msgid "Immagine: spazio sotto"
+msgstr "Image: space below"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "In basso a sinistra"
+msgstr "Bottom left"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "In basso al centro"
+msgstr "Bottom center"
+
+#: blocks/progetti/fields.json
+msgid "La copertina si ingrandisce a tutto schermo"
+msgstr "The cover grows to full screen"
+
+#: blocks/progetti/fields.json
+#: blocks/sezione-voci/fields.json
+#: blocks/striscia-valori/fields.json
+msgid "Layout"
+msgstr "Layout"
+
+#: blocks/progetti/fields.json
+msgid "Logo colore sfondo"
+msgstr "Logo background color"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB05 — 0,5 rem"
+msgstr "MB05 — 0.5 rem"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB1 — 1 rem"
+msgstr "MB1 — 1 rem"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB10 — 10 rem"
+msgstr "MB10 — 10 rem"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB2 — 2 rem"
+msgstr "MB2 — 2 rem"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB20 — 20 px"
+msgstr "MB20 — 20 px"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB3 — 3 rem"
+msgstr "MB3 — 3 rem"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB4 — 4 rem"
+msgstr "MB4 — 4 rem"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB5 — 5 rem"
+msgstr "MB5 — 5 rem"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB6 — 6 rem"
+msgstr "MB6 — 6 rem"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB7 — 7 rem"
+msgstr "MB7 — 7 rem"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB8 — 8 rem"
+msgstr "MB8 — 8 rem"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "MB9 — 9 rem"
+msgstr "MB9 — 9 rem"
+
+#: blocks/progetti/fields.json
+msgid "MT05 — 0,5 rem"
+msgstr "MT05 — 0.5 rem"
+
+#: blocks/progetti/fields.json
+msgid "MT1 — 1 rem"
+msgstr "MT1 — 1 rem"
+
+#: blocks/progetti/fields.json
+msgid "MT10 — 10 rem"
+msgstr "MT10 — 10 rem"
+
+#: blocks/progetti/fields.json
+msgid "MT2 — 2 rem"
+msgstr "MT2 — 2 rem"
+
+#: blocks/progetti/fields.json
+msgid "MT20 — 20 px"
+msgstr "MT20 — 20 px"
+
+#: blocks/progetti/fields.json
+msgid "MT3 — 3 rem"
+msgstr "MT3 — 3 rem"
+
+#: blocks/progetti/fields.json
+msgid "MT4 — 4 rem"
+msgstr "MT4 — 4 rem"
+
+#: blocks/progetti/fields.json
+msgid "MT5 — 5 rem"
+msgstr "MT5 — 5 rem"
+
+#: blocks/progetti/fields.json
+msgid "MT6 — 6 rem"
+msgstr "MT6 — 6 rem"
+
+#: blocks/progetti/fields.json
+msgid "MT7 — 7 rem"
+msgstr "MT7 — 7 rem"
+
+#: blocks/progetti/fields.json
+msgid "MT8 — 8 rem"
+msgstr "MT8 — 8 rem"
+
+#: blocks/progetti/fields.json
+msgid "MT9 — 9 rem"
+msgstr "MT9 — 9 rem"
+
+#: blocks/progetti/fields.json
+msgid "Margine sopra"
+msgstr "Top margin"
+
+#: blocks/progetti/fields.json
+msgid "Margine sotto"
+msgstr "Bottom margin"
+
+#: blocks/progetti/fields.json
+msgid "Masonry"
+msgstr "Masonry"
+
+#: blocks/progetti/fields.json
+msgid "Mobile"
+msgstr "Mobile"
+
+#: blocks/progetti/fields.json
+msgid "Mostra il nome del cliente"
+msgstr "Show the client name"
+
+#: blocks/progetti/fields.json
+msgid "Mostra il riassunto"
+msgstr "Show the excerpt"
+
+#: blocks/progetti/fields.json
+msgid "Mostra solo queste categorie"
+msgstr "Show only these categories"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/slider/fields.json
+msgid "Nessuna"
+msgstr "None"
+
+#: blocks/progetti/fields.json
+msgid "Nessuna animazione"
+msgstr "No animation"
+
+#: blocks/progetti/fields.json
+msgid "Nome a sinistra"
+msgstr "Name on the left"
+
+#: blocks/progetti/fields.json
+msgid "Nome al centro"
+msgstr "Name in the center"
+
+#: blocks/progetti/fields.json
+msgid "Numero di progetti nelle schede"
+msgstr "Number of projects in the tabs"
+
+#: blocks/progetti/fields.json
+msgid "Nuova pagina (ricarica)"
+msgstr "New page (reload)"
+
+#: blocks/progetti/fields.json
+msgid "Oltre 1920px"
+msgstr "Over 1920px"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Paragrafo"
+msgstr "Paragraph"
+
+#: blocks/progetti/fields.json
+msgid "Passaggio dall'elenco al progetto"
+msgstr "Transition from list to project"
+
+#: blocks/progetti/fields.json
+msgid "Percentuale da 0 a 100%"
+msgstr "Percentage from 0 to 100%"
+
+#: blocks/progetti/fields.json
+msgid "Piene"
+msgstr "Solid"
+
+#: blocks/progetti/fields.json
+msgid "Pillole"
+msgstr "Pills"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: meta/immobile.json
+msgid "Posizione"
+msgstr "Position"
+
+#: blocks/progetti/fields.json
+msgid "Posizione di riassunto e nome"
+msgstr "Position of excerpt and name"
+
+#: blocks/progetti/fields.json
+msgid "Posizione rispetto al titolo"
+msgstr "Position relative to the title"
+
+#: blocks/progetti/fields.json
+msgid "Prima del titolo"
+msgstr "Before the title"
+
+#: blocks/progetti/fields.json
+msgid "Prima il cliente, poi il riassunto"
+msgstr "Client first, then the excerpt"
+
+#: blocks/progetti/fields.json
+msgid "Prima il riassunto, poi il cliente"
+msgstr "Excerpt first, then the client"
+
+#: blocks/progetti/fields.json
+msgid "Progetti per pagina"
+msgstr "Projects per page"
+
+#: blocks/progetti/fields.json
+msgid "Proporzione dell'immagine grande"
+msgstr "Large image ratio"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/slider/fields.json
+msgid "Proporzione delle immagini"
+msgstr "Image ratio"
+
+#: blocks/progetti/fields.json
+msgid "Quando scegli una categoria"
+msgstr "When you choose a category"
+
+#: blocks/progetti/fields.json
+msgid "Quarto elemento a tutta larghezza"
+msgstr "Fourth item full width"
+
+#: blocks/progetti/fields.json
+msgid "Realizziamo progetti di"
+msgstr "We create projects in"
+
+#: blocks/progetti/fields.json
+msgid "Riassunto"
+msgstr "Summary"
+
+#: blocks/progetti/fields.json
+msgid "Riassunto: spazio sotto"
+msgstr "Excerpt: space below"
+
+#: blocks/progetti/fields.json
+msgid "Schermo intero orizzontale"
+msgstr "Horizontal full screen"
+
+#: blocks/progetti/fields.json
+msgid "Scorre con la pagina (orizzontale)"
+msgstr "Scrolls with the page (horizontal)"
+
+#: blocks/progetti/fields.json
+msgid "Scritta"
+msgstr "Text"
+
+#: blocks/progetti/fields.json
+msgid "Secondi per card"
+msgstr "Seconds per card"
+
+#: blocks/progetti/fields.json
+msgid "Sfalsata"
+msgstr "Staggered"
+
+#: blocks/progetti/fields.json
+#: blocks/sezione-affiancata/fields.json
+#: blocks/testo-affiancato/fields.json
+msgid "Sfondo"
+msgstr "Background"
+
+#: blocks/progetti/fields.json
+msgid "Simbolo tra le categorie"
+msgstr "Symbol between categories"
+
+#: blocks/progetti/fields.json
+#: blocks/slider/block.json
+msgid "Slider"
+msgstr "Slider"
+
+#: blocks/progetti/fields.json
+msgid "Slider con pannello"
+msgstr "Slider with panel"
+
+#: blocks/progetti/fields.json
+msgid "Slider: altezza"
+msgstr "Slider: height"
+
+#: blocks/progetti/fields.json
+msgid "Slider: posizione di riassunto e nome"
+msgstr "Slider: position of excerpt and name"
+
+#: blocks/progetti/fields.json
+msgid "Slider: versione"
+msgstr "Slider: version"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Sopra l'immagine"
+msgstr "Above the image"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Sotto l'immagine"
+msgstr "Below the image"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Span"
+msgstr "Span"
+
+#: blocks/progetti/fields.json
+msgid "Stessa pagina, senza ricaricare"
+msgstr "Same page, without reloading"
+
+#: blocks/progetti/fields.json
+msgid "Stile dei filtri"
+msgstr "Filter style"
+
+#: blocks/progetti/fields.json
+msgid "Tab"
+msgstr "Tabs"
+
+#: blocks/progetti/fields.json
+msgid "Tab piene o vuote"
+msgstr "Solid or empty tabs"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Tab sopra l'immagine"
+msgstr "Tabs above the image"
+
+#: blocks/progetti/fields.json
+msgid "Tab sotto l'immagine"
+msgstr "Tabs below the image"
+
+#: blocks/progetti/fields.json
+msgid "Tablet"
+msgstr "Tablet"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Tag HTML"
+msgstr "HTML tag"
+
+#: blocks/progetti/fields.json
+msgid "Tendina dal basso"
+msgstr "Curtain from below"
+
+#: blocks/progetti/fields.json
+msgid "Testo con simbolo"
+msgstr "Text with symbol"
+
+#: blocks/progetti/fields.json
+msgid "Testo grande"
+msgstr "Large text"
+
+#: blocks/progetti/fields.json
+msgid "Testo prima dei filtri"
+msgstr "Text before the filters"
+
+#: blocks/progetti/fields.json
+msgid "Un'unica tab con il simbolo tra le categorie"
+msgstr "A single tab with the symbol between categories"
+
+#: blocks/progetti/fields.json
+msgid "Una tab per categoria"
+msgstr "One tab per category"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/sezione-affiancata/fields.json
+msgid "Verticale 2:3"
+msgstr "Vertical 2:3"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Verticale 3:4"
+msgstr "Vertical 3:4"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+msgid "Verticale 9:16"
+msgstr "Vertical 9:16"
+
+#: blocks/progetti/fields.json
+msgid "Video al passaggio del mouse"
+msgstr "Video on hover"
+
+#: blocks/progetti/fields.json
+msgid "Visualizza filtri"
+msgstr "Show filters"
+
+#: blocks/progetti/fields.json
+msgid "Visualizzazione"
+msgstr "View"
+
+#: blocks/progetti/fields.json
+msgid "Vuote (solo contorno)"
+msgstr "Empty (outline only)"
+
+#: blocks/progetti/fields.json
+#: blocks/progetti/fields.json
+#: blocks/slider/fields.json
+msgid "px"
+msgstr "px"
+
+#: blocks/progetti/fields.json
+#: blocks/slider/fields.json
+msgid "s"
+msgstr "s"
+
+#: blocks/progetti/fields.json
+msgid "|"
+msgstr "|"
+
+#: blocks/progetti/fields.json
+msgid "·"
+msgstr "·"
+
+#: blocks/progetti/fields.json
+msgid "—"
+msgstr "—"
+
+#: blocks/progetti/fields.json
+msgid "— Non impostato —"
+msgstr "— Not set —"
+
+#: blocks/progetti/fields.json
+msgid "•"
+msgstr "•"
+
+#: blocks/progetti/fields.json
+msgid "→"
+msgstr "→"
+
+#: blocks/progetti/fields.json
+msgid "◆"
+msgstr "◆"
+
+#: blocks/progetti/fields.json
+msgid "✦"
+msgstr "✦"
+
+#: blocks/progetti/fields.json
+msgid "✱"
+msgstr "✱"
+
+#: blocks/progetto-crediti/block.json
+msgid "Elenco di ruoli e nomi dei collaboratori di un progetto."
+msgstr "List of roles and names of a project's collaborators."
+
+#: blocks/progetto-crediti/block.json
+msgid "Progetto — crediti"
+msgstr "Project — credits"
+
+#: blocks/progetto-crediti/block.json
+msgid "collaboratori"
+msgstr "collaborators"
+
+#: blocks/progetto-crediti/block.json
+msgid "crediti"
+msgstr "credits"
+
+#: blocks/progetto-crediti/fields.json
+msgid "Aggiungi credito"
+msgstr "Add credit"
+
+#: blocks/progetto-crediti/fields.json
+msgid "Collaboratori"
+msgstr "Collaborators"
+
+#: blocks/progetto-crediti/fields.json
+msgid "Crediti"
+msgstr "Credits"
+
+#: blocks/progetto-crediti/fields.json
+#: blocks/testo-affiancato/fields.json
+msgid "Link"
+msgstr "Link"
+
+#: blocks/progetto-crediti/fields.json
+#: blocks/recensioni/fields.json
+#: meta/immobile.json
+msgid "Nome"
+msgstr "Name"
+
+#: blocks/progetto-crediti/fields.json
+#: blocks/team/fields.json
+#: meta/consulente.json
+msgid "Ruolo"
+msgstr "Role"
+
+#: blocks/progetto-media/block.json
+msgid "Immagini e video di una scheda progetto in 1, 2 o 3 colonne: per ogni elemento si sceglie se è un'immagine o un video."
+msgstr "Images and videos of a project page in 1, 2 or 3 columns: for each item you choose whether it is an image or a video."
+
+#: blocks/progetto-media/block.json
+msgid "Progetto — media"
+msgstr "Project — media"
+
+#: blocks/progetto-media/block.json
+#: blocks/slider/block.json
+msgid "immagini"
+msgstr "images"
+
+#: blocks/progetto-media/block.json
+msgid "media"
+msgstr "media"
+
+#: blocks/progetto-media/fields.json
+msgid "1 colonna (a tutta larghezza)"
+msgstr "1 column (full width)"
+
+#: blocks/progetto-media/fields.json
+msgid "2 colonne"
+msgstr "2 columns"
+
+#: blocks/progetto-media/fields.json
+msgid "3 colonne"
+msgstr "3 columns"
+
+#: blocks/progetto-media/fields.json
+msgid "3:4"
+msgstr "3:4"
+
+#: blocks/progetto-media/fields.json
+msgid "4:5"
+msgstr "4:5"
+
+#: blocks/progetto-media/fields.json
+msgid "Aggiungi immagine o video"
+msgstr "Add image or video"
+
+#: blocks/progetto-media/fields.json
+msgid "Colonne"
+msgstr "Columns"
+
+#: blocks/progetto-media/fields.json
+msgid "Didascalia"
+msgstr "Caption"
+
+#: blocks/progetto-media/fields.json
+msgid "Immagini e video"
+msgstr "Images and videos"
+
+#: blocks/progetto-media/fields.json
+msgid "Originale"
+msgstr "Original"
+
+#: blocks/progetto-media/fields.json
+msgid "Proporzione"
+msgstr "Ratio"
+
+#: blocks/progetto-media/fields.json
+#: blocks/slider/fields.json
+#: meta/immobile.json
+msgid "Tipo"
+msgstr "Type"
+
+#: blocks/progetto-testata/block.json
+msgid "Anteprima in sola lettura di copertina, titolo e dati del progetto, presa dai dettagli del progetto. Non si stampa nel sito: la scheda mostra già la testata."
+msgstr "Read-only preview of the cover, title and project data, taken from the project details. It is not printed on the site: the project page already shows the header."
+
+#: blocks/progetto-testata/block.json
+msgid "Progetto — testata"
+msgstr "Project — header"
+
+#: blocks/progetto-testata/block.json
+msgid "testata"
+msgstr "header"
+
+#: blocks/progetto-testo/block.json
+msgid "Blocco di testo di una scheda progetto: occhiello (es. Contesto), titolo e paragrafi."
+msgstr "Text block of a project page: eyebrow (e.g. Context), title and paragraphs."
+
+#: blocks/progetto-testo/block.json
+msgid "Progetto — testo"
+msgstr "Project — text"
+
+#: blocks/progetto-testo/block.json
+msgid "caso studio"
+msgstr "case study"
+
+#: blocks/progetto-testo/fields.json
+msgid "Disposizione"
+msgstr "Layout"
+
+#: blocks/progetto-testo/fields.json
+msgid "Etichetta a sinistra, testo a destra"
+msgstr "Label on the left, text on the right"
+
+#: blocks/progetto-testo/fields.json
+msgid "Tutto in una colonna"
+msgstr "All in one column"
+
+#: blocks/recensioni/block.json
+msgid "Carosello di recensioni con 5 stelle, scorrevole con le frecce."
+msgstr "Carousel of 5-star reviews, scrollable with the arrows."
+
+#: blocks/recensioni/block.json
+#: blocks/recensioni/fields.json
+msgid "Recensioni"
+msgstr "Reviews"
+
+#: blocks/recensioni/block.json
+msgid "recensioni"
+msgstr "reviews"
+
+#: blocks/recensioni/block.json
+msgid "testimonianze"
+msgstr "testimonials"
+
+#: blocks/recensioni/fields.json
+msgid "Aggiungi recensione"
+msgstr "Add review"
+
+#: blocks/recensioni/fields.json
+msgid "Data (facoltativa)"
+msgstr "Date (optional)"
+
+#: blocks/recensioni/fields.json
+msgid "Link \"Vedi tutte\" (facoltativo)"
+msgstr "\"View all\" link (optional)"
+
+#: blocks/sezione-affiancata/block.json
+msgid "Foto (1 o 2) accanto a un testo scritto con i blocchi di Gutenberg (titolo, paragrafi, pulsanti)."
+msgstr "Photos (1 or 2) next to a text written with Gutenberg blocks (title, paragraphs, buttons)."
+
+#: blocks/sezione-affiancata/block.json
+msgid "Sezione affiancata"
+msgstr "Side-by-side section"
+
+#: blocks/sezione-affiancata/block.json
+msgid "Testo…"
+msgstr "Text…"
+
+#: blocks/sezione-affiancata/block.json
+msgid "Titolo della sezione"
+msgstr "Section title"
+
+#: blocks/sezione-affiancata/block.json
+msgid "affiancata"
+msgstr "side by side"
+
+#: blocks/sezione-affiancata/block.json
+msgid "split"
+msgstr "split"
+
+#: blocks/sezione-affiancata/fields.json
+msgid "Formato foto"
+msgstr "Photo format"
+
+#: blocks/sezione-affiancata/fields.json
+#: blocks/testo-affiancato/fields.json
+msgid "Foto principale"
+msgstr "Main photo"
+
+#: blocks/sezione-affiancata/fields.json
+msgid "Originale, con ombra (es. copertina di un libro)"
+msgstr "Original, with shadow (e.g. a book cover)"
+
+#: blocks/sezione-affiancata/fields.json
+msgid "Quadrata"
+msgstr "Square"
+
+#: blocks/sezione-affiancata/fields.json
+#: blocks/sezione-voci/fields.json
+#: blocks/testo-affiancato/fields.json
+msgid "Riquadro chiaro"
+msgstr "Light box"
+
+#: blocks/sezione-affiancata/fields.json
+#: blocks/testo-affiancato/fields.json
+msgid "Seconda foto (facoltativa)"
+msgstr "Second photo (optional)"
+
+#: blocks/sezione-voci/block.json
+msgid "Sezione voci"
+msgstr "Items section"
+
+#: blocks/sezione-voci/block.json
+msgid "Titolo e un elenco di voci: numerato, a card, a icone o a passi."
+msgstr "A title and a list of items: numbered, cards, icons or steps."
+
+#: blocks/sezione-voci/block.json
+msgid "card"
+msgstr "cards"
+
+#: blocks/sezione-voci/block.json
+msgid "perché"
+msgstr "why"
+
+#: blocks/sezione-voci/block.json
+msgid "voci"
+msgstr "items"
+
+#: blocks/sezione-voci/fields.json
+#: blocks/striscia-valori/fields.json
+#: blocks/testo-affiancato/fields.json
+msgid "Aggiungi voce"
+msgstr "Add item"
+
+#: blocks/sezione-voci/fields.json
+msgid "CTA finale — link"
+msgstr "Final CTA — link"
+
+#: blocks/sezione-voci/fields.json
+msgid "CTA finale — testo (solo per le card classiche)"
+msgstr "Final CTA — text (classic cards only)"
+
+#: blocks/sezione-voci/fields.json
+msgid "Card classiche con testo"
+msgstr "Classic cards with text"
+
+#: blocks/sezione-voci/fields.json
+msgid "Card numerate"
+msgstr "Numbered cards"
+
+#: blocks/sezione-voci/fields.json
+msgid "Card strette con icona"
+msgstr "Narrow cards with icon"
+
+#: blocks/sezione-voci/fields.json
+msgid "Colore d'accento"
+msgstr "Accent color"
+
+#: blocks/sezione-voci/fields.json
+msgid "Elenco numerato"
+msgstr "Numbered list"
+
+#: blocks/sezione-voci/fields.json
+msgid "Icona (solo per le card strette con icona)"
+msgstr "Icon (narrow cards with icon only)"
+
+#: blocks/sezione-voci/fields.json
+msgid "Link (facoltativo)"
+msgstr "Link (optional)"
+
+#: blocks/sezione-voci/fields.json
+msgid "Link (solo per le card)"
+msgstr "Link (cards only)"
+
+#: blocks/sezione-voci/fields.json
+#: blocks/testo-affiancato/fields.json
+msgid "Livello titolo"
+msgstr "Heading level"
+
+#: blocks/sezione-voci/fields.json
+msgid "Sfondo (solo per le card)"
+msgstr "Background (cards only)"
+
+#: blocks/sezione-voci/fields.json
+msgid "Testo introduttivo (solo per l'elenco numerato)"
+msgstr "Intro text (numbered list only)"
+
+#: blocks/sezione-voci/fields.json
+#: blocks/striscia-valori/fields.json
+msgid "Voci"
+msgstr "Items"
+
+#: blocks/slider/block.json
+msgid "Slider singolo o carosello di immagini: quante vedere per dispositivo, anteprima delle vicine, distanza, frecce, paginazione e autoplay."
+msgstr "Single slider or image carousel: how many to show per device, preview of neighbors, spacing, arrows, pagination and autoplay."
+
+#: blocks/slider/block.json
+msgid "carosello"
+msgstr "carousel"
+
+#: blocks/slider/block.json
+msgid "galleria"
+msgstr "gallery"
+
+#: blocks/slider/block.json
+msgid "gallery"
+msgstr "gallery"
+
+#: blocks/slider/fields.json
+msgid "21:9 (panoramica)"
+msgstr "21:9 (panoramic)"
+
+#: blocks/slider/fields.json
+msgid "A tutto schermo"
+msgstr "Full screen"
+
+#: blocks/slider/fields.json
+msgid "Angoli delle immagini"
+msgstr "Image corners"
+
+#: blocks/slider/fields.json
+msgid "Barra di avanzamento"
+msgstr "Progress bar"
+
+#: blocks/slider/fields.json
+msgid "Come \"Bordi del sito\""
+msgstr "Like \"Site corners\""
+
+#: blocks/slider/fields.json
+msgid "Contatore (1 / 5)"
+msgstr "Counter (1 / 5)"
+
+#: blocks/slider/fields.json
+msgid "Distanza tra le immagini (px)"
+msgstr "Spacing between images (px)"
+
+#: blocks/slider/fields.json
+msgid "Fai intravedere le immagini vicine"
+msgstr "Show a glimpse of nearby images"
+
+#: blocks/slider/fields.json
+msgid "Frecce"
+msgstr "Arrows"
+
+#: blocks/slider/fields.json
+msgid "Immagini"
+msgstr "Images"
+
+#: blocks/slider/fields.json
+msgid "Immagini visibili su desktop"
+msgstr "Images visible on desktop"
+
+#: blocks/slider/fields.json
+msgid "Mostra le didascalie"
+msgstr "Show captions"
+
+#: blocks/slider/fields.json
+msgid "Nella misura del sito"
+msgstr "Within the site width"
+
+#: blocks/slider/fields.json
+msgid "Originale (ognuna la sua)"
+msgstr "Original (each its own)"
+
+#: blocks/slider/fields.json
+msgid "Paginazione"
+msgstr "Pagination"
+
+#: blocks/slider/fields.json
+msgid "Puntini"
+msgstr "Dots"
+
+#: blocks/slider/fields.json
+msgid "Quanto si vede (px)"
+msgstr "How much is visible (px)"
+
+#: blocks/slider/fields.json
+msgid "Ricomincia dall'inizio"
+msgstr "Start over from the beginning"
+
+#: blocks/slider/fields.json
+msgid "Scorrimento automatico"
+msgstr "Autoplay"
+
+#: blocks/slider/fields.json
+msgid "Secondi per slide"
+msgstr "Seconds per slide"
+
+#: blocks/slider/fields.json
+msgid "Slider singolo"
+msgstr "Single slider"
+
+#: blocks/slider/fields.json
+msgid "Sopra lo slider"
+msgstr "Above the slider"
+
+#: blocks/slider/fields.json
+msgid "Sotto lo slider"
+msgstr "Below the slider"
+
+#: blocks/slider/fields.json
+msgid "Squadrati"
+msgstr "Square"
+
+#: blocks/slider/fields.json
+msgid "Stile delle frecce"
+msgstr "Arrow style"
+
+#: blocks/slider/fields.json
+msgid "Su mobile (fino a 640px)"
+msgstr "On mobile (up to 640px)"
+
+#: blocks/slider/fields.json
+msgid "Su tablet (fino a 1100px)"
+msgstr "On tablet (up to 1100px)"
+
+#: blocks/slider/fields.json
+msgid "Sull'immagine, ai lati"
+msgstr "On the image, at the sides"
+
+#: blocks/striscia-valori/block.json
+msgid "Riga di voci con icona e titolo (es. garanzia, spedizione, assistenza)."
+msgstr "Row of items with icon and title (e.g. warranty, shipping, support)."
+
+#: blocks/striscia-valori/block.json
+msgid "Striscia valori"
+msgstr "Values strip"
+
+#: blocks/striscia-valori/block.json
+msgid "icone"
+msgstr "icons"
+
+#: blocks/striscia-valori/block.json
+msgid "valori"
+msgstr "values"
+
+#: blocks/striscia-valori/block.json
+msgid "vantaggi"
+msgstr "benefits"
+
+#: blocks/striscia-valori/fields.json
+msgid "Colonne su mobile"
+msgstr "Columns on mobile"
+
+#: blocks/striscia-valori/fields.json
+msgid "Colonne su tablet"
+msgstr "Columns on tablet"
+
+#: blocks/striscia-valori/fields.json
+msgid "Full width (tutto a tutta larghezza)"
+msgstr "Full width (everything full width)"
+
+#: blocks/striscia-valori/fields.json
+msgid "Normale (voci nel contenuto, bordi a tutta larghezza)"
+msgstr "Normal (items within the content, full-width borders)"
+
+#: blocks/team/block.json
+msgid "Griglia delle persone del team: foto quadrata, nome, ruolo e breve bio."
+msgstr "Grid of team members: square photo, name, role and short bio."
+
+#: blocks/team/block.json
+msgid "Team"
+msgstr "Team"
+
+#: blocks/team/block.json
+msgid "persone"
+msgstr "people"
+
+#: blocks/team/block.json
+msgid "staff"
+msgstr "staff"
+
+#: blocks/team/block.json
+msgid "team"
+msgstr "team"
+
+#: blocks/team/fields.json
+msgid "Aggiungi persona"
+msgstr "Add person"
+
+#: blocks/team/fields.json
+msgid "Breve bio"
+msgstr "Short bio"
+
+#: blocks/team/fields.json
+msgid "Nome e cognome"
+msgstr "Full name"
+
+#: blocks/team/fields.json
+msgid "Occhiello (titolo SEO, H2)"
+msgstr "Eyebrow (SEO title, H2)"
+
+#: blocks/team/fields.json
+msgid "Persone"
+msgstr "People"
+
+#: blocks/team/fields.json
+msgid "Titolo grande (H3)"
+msgstr "Large title (H3)"
+
+#: blocks/testo-affiancato/block.json
+msgid "Testo affiancato"
+msgstr "Side-by-side text"
+
+#: blocks/testo-affiancato/block.json
+msgid "Testo e fino a 2 foto composte, affiancati."
+msgstr "Text and up to 2 arranged photos, side by side."
+
+#: blocks/testo-affiancato/fields.json
+msgid "Checklist"
+msgstr "Checklist"
+
+#: blocks/testo-affiancato/fields.json
+msgid "Citazione (facoltativa)"
+msgstr "Quote (optional)"
+
+#: blocks/testo-affiancato/fields.json
+msgid "Voce"
+msgstr "Item"
+
+#: blocks/ultimi-articoli/block.json
+msgid "Gli articoli più recenti (anche di una sola categoria) con la card del blog."
+msgstr "The latest posts (also from a single category) with the blog card."
+
+#: blocks/ultimi-articoli/block.json
+msgid "Ultimi articoli"
+msgstr "Latest posts"
+
+#: blocks/ultimi-articoli/block.json
+msgid "blog"
+msgstr "blog"
+
+#: inc/updater.php:266
+msgid "Impossibile preparare la cartella del plugin aggiornato."
+msgstr "Could not prepare the folder of the updated plugin."
+
+#: meta/consulente.json
+msgid "Dati consulente"
+msgstr "Consultant details"
+
+#: meta/consulente.json
+msgid "Email"
+msgstr "Email"
+
+#: meta/consulente.json
+msgid "Telefono"
+msgstr "Phone"
+
+#: meta/immobile.json
+msgid "A gas"
+msgstr "Gas"
+
+#: meta/immobile.json
+msgid "A gasolio"
+msgstr "Oil"
+
+#: meta/immobile.json
+msgid "A metano"
+msgstr "Natural gas"
+
+#: meta/immobile.json
+msgid "A pavimento"
+msgstr "Underfloor"
+
+#: meta/immobile.json
+msgid "A radiatori"
+msgstr "Radiators"
+
+#: meta/immobile.json
+msgid "A vista"
+msgstr "Open-plan"
+
+#: meta/immobile.json
+msgid "A1"
+msgstr "A1"
+
+#: meta/immobile.json
+msgid "A2"
+msgstr "A2"
+
+#: meta/immobile.json
+msgid "A3"
+msgstr "A3"
+
+#: meta/immobile.json
+msgid "A4"
+msgstr "A4"
+
+#: meta/immobile.json
+msgid "Abitabile"
+msgstr "Eat-in"
+
+#: meta/immobile.json
+msgid "Aggiungi blocco"
+msgstr "Add block"
+
+#: meta/immobile.json
+msgid "Aggiungi caratteristica"
+msgstr "Add feature"
+
+#: meta/immobile.json
+msgid "Aggiungi etichetta in evidenza"
+msgstr "Add highlighted label"
+
+#: meta/immobile.json
+msgid "Aggiungi punto d'interesse"
+msgstr "Add point of interest"
+
+#: meta/immobile.json
+msgid "Aggiungi punto di forza"
+msgstr "Add strength"
+
+#: meta/immobile.json
+msgid "Angolo cottura"
+msgstr "Kitchenette"
+
+#: meta/immobile.json
+msgid "Anno di costruzione"
+msgstr "Year built"
+
+#: meta/immobile.json
+msgid "Aperta"
+msgstr "Open"
+
+#: meta/immobile.json
+msgid "Apertura (paragrafo editoriale)"
+msgstr "Opening (editorial paragraph)"
+
+#: meta/immobile.json
+msgid "Arredamento"
+msgstr "Furnishings"
+
+#: meta/immobile.json
+msgid "Arredato"
+msgstr "Furnished"
+
+#: meta/immobile.json
+msgid "Ascensore"
+msgstr "Lift"
+
+#: meta/immobile.json
+msgid "Autonoma"
+msgstr "Independent"
+
+#: meta/immobile.json
+msgid "Autonomo"
+msgstr "Independent"
+
+#: meta/immobile.json
+msgid "B"
+msgstr "B"
+
+#: meta/immobile.json
+msgid "Balcone"
+msgstr "Balcony"
+
+#: meta/immobile.json
+msgid "Blocchi per piano o zona"
+msgstr "Blocks by floor or area"
+
+#: meta/immobile.json
+msgid "Box auto"
+msgstr "Lock-up garage"
+
+#: meta/immobile.json
+msgid "Box incluso"
+msgstr "Garage included"
+
+#: meta/immobile.json
+msgid "Bus e tram"
+msgstr "Bus and tram"
+
+#: meta/immobile.json
+msgid "C"
+msgstr "C"
+
+#: meta/immobile.json
+msgid "Caldo"
+msgstr "Heating"
+
+#: meta/immobile.json
+msgid "Cantina"
+msgstr "Cellar"
+
+#: meta/immobile.json
+msgid "Cauzione"
+msgstr "Deposit"
+
+#: meta/immobile.json
+msgid "Centralizzata"
+msgstr "Central"
+
+#: meta/immobile.json
+msgid "Centralizzato"
+msgstr "Central"
+
+#: meta/immobile.json
+msgid "Classe signorile"
+msgstr "Upscale building"
+
+#: meta/immobile.json
+msgid "Climatizzazione"
+msgstr "Air conditioning"
+
+#: meta/immobile.json
+msgid "Con balcone"
+msgstr "With balcony"
+
+#: meta/immobile.json
+msgid "Cucina"
+msgstr "Kitchen"
+
+#: meta/immobile.json
+msgid "Cucinotto"
+msgstr "Small kitchen"
+
+#: meta/immobile.json
+msgid "D"
+msgstr "D"
+
+#: meta/immobile.json
+#: meta/immobile.json
+msgid "Da elenco"
+msgstr "From list"
+
+#: meta/immobile.json
+msgid "Dati principali"
+msgstr "Main data"
+
+#: meta/immobile.json
+#: meta/immobile.json
+msgid "Descrizione"
+msgstr "Description"
+
+#: meta/immobile.json
+msgid "Dettagli"
+msgstr "Details"
+
+#: meta/immobile.json
+msgid "Disponibile da subito"
+msgstr "Available immediately"
+
+#: meta/immobile.json
+msgid "Disponibilità"
+msgstr "Availability"
+
+#: meta/immobile.json
+msgid "Distanza"
+msgstr "Distance"
+
+#: meta/immobile.json
+msgid "Domotica"
+msgstr "Home automation"
+
+#: meta/immobile.json
+msgid "Doppio"
+msgstr "Double"
+
+#: meta/immobile.json
+msgid "Doppio ascensore"
+msgstr "Two lifts"
+
+#: meta/immobile.json
+msgid "E"
+msgstr "E"
+
+#: meta/immobile.json
+msgid "Esclusiva"
+msgstr "Exclusive"
+
+#: meta/immobile.json
+msgid "Esposizione"
+msgstr "Exposure"
+
+#: meta/immobile.json
+#: meta/immobile.json
+#: meta/immobile.json
+msgid "Etichetta"
+msgstr "Label"
+
+#: meta/immobile.json
+msgid "Etichette in evidenza"
+msgstr "Highlighted labels"
+
+#: meta/immobile.json
+msgid "F"
+msgstr "F"
+
+#: meta/immobile.json
+msgid "Farmacia"
+msgstr "Pharmacy"
+
+#: meta/immobile.json
+msgid "Fibra ottica"
+msgstr "Fibre optic"
+
+#: meta/immobile.json
+msgid "Freddo"
+msgstr "Cooling"
+
+#: meta/immobile.json
+msgid "G"
+msgstr "G"
+
+#: meta/immobile.json
+msgid "Galleria"
+msgstr "Gallery"
+
+#: meta/immobile.json
+msgid "Garage"
+msgstr "Garage"
+
+#: meta/immobile.json
+msgid "Giardino"
+msgstr "Garden"
+
+#: meta/immobile.json
+msgid "Immagine per la hero della home"
+msgstr "Image for the home page hero"
+
+#: meta/immobile.json
+msgid "In risalto"
+msgstr "Highlighted"
+
+#: meta/immobile.json
+msgid "Incluso nel prezzo"
+msgstr "Included in the price"
+
+#: meta/immobile.json
+msgid "Indipendente"
+msgstr "Separate"
+
+#: meta/immobile.json
+msgid "Indirizzo e punto esatto"
+msgstr "Address and exact point"
+
+#: meta/immobile.json
+msgid "Infissi"
+msgstr "Windows"
+
+#: meta/immobile.json
+msgid "Metropolitana"
+msgstr "Underground"
+
+#: meta/immobile.json
+msgid "Mezza giornata"
+msgstr "Half day"
+
+#: meta/immobile.json
+msgid "Mostra “+” dopo i locali"
+msgstr "Show “+” after the rooms"
+
+#: meta/immobile.json
+msgid "Nelle vicinanze"
+msgstr "Nearby"
+
+#: meta/immobile.json
+msgid "Nessuna spesa condominiale"
+msgstr "No condominium fees"
+
+#: meta/immobile.json
+#: meta/immobile.json
+#: meta/immobile.json
+msgid "No"
+msgstr "No"
+
+#: meta/immobile.json
+msgid "Nota sotto ai bagni"
+msgstr "Note below the bathrooms"
+
+#: meta/immobile.json
+msgid "Nota sotto ai locali"
+msgstr "Note below the rooms"
+
+#: meta/immobile.json
+msgid "Nota sotto al piano"
+msgstr "Note below the floor"
+
+#: meta/immobile.json
+msgid "Ospedale"
+msgstr "Hospital"
+
+#: meta/immobile.json
+msgid "Parco"
+msgstr "Park"
+
+#: meta/immobile.json
+msgid "Parziale"
+msgstr "Partial"
+
+#: meta/immobile.json
+msgid "Parzialmente arredato"
+msgstr "Partially furnished"
+
+#: meta/immobile.json
+msgid "Piani edificio"
+msgstr "Building floors"
+
+#: meta/immobile.json
+msgid "Piano"
+msgstr "Floor"
+
+#: meta/immobile.json
+msgid "Piscina"
+msgstr "Swimming pool"
+
+#: meta/immobile.json
+msgid "Planimetria"
+msgstr "Floor plan"
+
+#: meta/immobile.json
+msgid "Pompa di calore"
+msgstr "Heat pump"
+
+#: meta/immobile.json
+msgid "Porta blindata"
+msgstr "Security door"
+
+#: meta/immobile.json
+msgid "Portineria"
+msgstr "Concierge"
+
+#: meta/immobile.json
+msgid "Posizione sulla mappa"
+msgstr "Position on the map"
+
+#: meta/immobile.json
+#: meta/immobile.json
+msgid "Predisposizione"
+msgstr "Pre-installed"
+
+#: meta/immobile.json
+msgid "Prestazione energetica"
+msgstr "Energy performance"
+
+#: meta/immobile.json
+msgid "Punti di forza"
+msgstr "Strengths"
+
+#: meta/immobile.json
+msgid "Riscaldamento"
+msgstr "Heating"
+
+#: meta/immobile.json
+msgid "Ristoranti"
+msgstr "Restaurants"
+
+#: meta/immobile.json
+msgid "Ristrutturato"
+msgstr "Renovated"
+
+#: meta/immobile.json
+msgid "Ristrutturato a nuovo"
+msgstr "Newly renovated"
+
+#: meta/immobile.json
+msgid "Salute e servizi"
+msgstr "Health and services"
+
+#: meta/immobile.json
+msgid "Scheda immobile"
+msgstr "Property sheet"
+
+#: meta/immobile.json
+msgid "Scuola"
+msgstr "School"
+
+#: meta/immobile.json
+msgid "Semi abitabile"
+msgstr "Semi eat-in"
+
+#: meta/immobile.json
+msgid "Shopping"
+msgstr "Shopping"
+
+#: meta/immobile.json
+msgid "Sicurezza 24 ore"
+msgstr "24-hour security"
+
+#: meta/immobile.json
+msgid "Singolo"
+msgstr "Single"
+
+#: meta/immobile.json
+msgid "Solo la zona (posizione approssimativa)"
+msgstr "Only the area (approximate position)"
+
+#: meta/immobile.json
+msgid "Spese condominio"
+msgstr "Condominium fees"
+
+#: meta/immobile.json
+msgid "Stato"
+msgstr "Condition"
+
+#: meta/immobile.json
+msgid "Stazione ferroviaria"
+msgstr "Railway station"
+
+#: meta/immobile.json
+msgid "Sul sito si vede"
+msgstr "On the site it shows"
+
+#: meta/immobile.json
+msgid "Supermercati"
+msgstr "Supermarkets"
+
+#: meta/immobile.json
+#: meta/immobile.json
+#: meta/immobile.json
+msgid "Sì"
+msgstr "Yes"
+
+#: meta/immobile.json
+msgid "Teleriscaldamento"
+msgstr "District heating"
+
+#: meta/immobile.json
+msgid "Terrazza panoramica"
+msgstr "Panoramic terrace"
+
+#: meta/immobile.json
+msgid "Terrazzo"
+msgstr "Terrace"
+
+#: meta/immobile.json
+msgid "Testo “La zona”"
+msgstr "“The area” text"
+
+#: meta/immobile.json
+msgid "Tipo di contratto"
+msgstr "Contract type"
+
+#: meta/immobile.json
+msgid "Tipo proprietà"
+msgstr "Property type"
+
+#: meta/immobile.json
+msgid "Titolo descrizione"
+msgstr "Description title"
+
+#: meta/immobile.json
+msgid "Titolo pagina"
+msgstr "Page title"
+
+#: meta/immobile.json
+msgid "Titolo “La zona”"
+msgstr "“The area” title"
+
+#: meta/immobile.json
+msgid "Tour virtuale 3D"
+msgstr "3D virtual tour"
+
+#: meta/immobile.json
+msgid "Triplo"
+msgstr "Triple"
+
+#: meta/immobile.json
+msgid "Tutto il giorno"
+msgstr "All day"
+
+#: meta/immobile.json
+#: meta/immobile.json
+#: meta/immobile.json
+msgid "Valore"
+msgstr "Value"
+
+#: meta/immobile.json
+msgid "https://my.matterport.com/show?m=…"
+msgstr "https://my.matterport.com/show?m=…"
+
+#: meta/portfolio.json
+msgid "Agenzia"
+msgstr "Agency"
+
+#: meta/portfolio.json
+msgid "Agenzia di comunicazione o partner"
+msgstr "Communication agency or partner"
+
+#: meta/portfolio.json
+msgid "Aggiungi agenzia o partner"
+msgstr "Add agency or partner"
+
+#: meta/portfolio.json
+msgid "Copertina a tutto schermo"
+msgstr "Full-screen cover"
+
+#: meta/portfolio.json
+msgid "Dettagli del progetto"
+msgstr "Project details"
+
+#: meta/portfolio.json
+msgid "Link al progetto online"
+msgstr "Link to the live project"
+
+#: meta/portfolio.json
+msgid "Logo del cliente"
+msgstr "Client logo"
+
+#: meta/portfolio.json
+msgid "Nome e link"
+msgstr "Name and link"
+
+#: meta/portfolio.json
+msgid "Partner"
+msgstr "Partner"
+
+#: meta/portfolio.json
+#: meta/portfolio.json
+msgid "Progetti correlati"
+msgstr "Related projects"
+
+#: meta/portfolio.json
+msgid "Progetto"
+msgstr "Project"
+
+#: meta/portfolio.json
+msgid "Video di copertina"
+msgstr "Cover video"
+
+#: src/button-icon.jsx:36
+msgid "Icona nel pulsante"
+msgstr "Icon in the button"
+
+#: src/button-icon.jsx:37
+#: src/shared.jsx:200
+msgid "Icona a destra del testo"
+msgstr "Icon to the right of the text"
+
+#: src/button-icon.jsx:37
+#: src/shared.jsx:200
+msgid "Nessuna icona"
+msgstr "No icon"
+
+#: src/button-icon.jsx:38
+msgid "L'icona compare sul sito, a destra del testo."
+msgstr "The icon appears on the site, to the right of the text."
+
+#: src/engine.jsx:188
+msgid "Sposta prima"
+msgstr "Move before"
+
+#: src/engine.jsx:189
+#: src/engine.jsx:225
+#: src/engine.jsx:307
+msgid "Togli"
+msgstr "Remove"
+
+#: src/engine.jsx:190
+msgid "Sposta dopo"
+msgstr "Move after"
+
+#: src/engine.jsx:202
+msgid "Modifica la selezione"
+msgstr "Edit the selection"
+
+#: src/engine.jsx:202
+msgid "Scegli le foto"
+msgstr "Choose photos"
+
+#: src/engine.jsx:224
+#: src/shared.jsx:159
+msgid "Cambia"
+msgstr "Change"
+
+#: src/engine.jsx:224
+msgid "Scegli il file"
+msgstr "Choose the file"
+
+#: src/engine.jsx:305
+#: src/engine.jsx:512
+msgid "Su"
+msgstr "Up"
+
+#: src/engine.jsx:306
+#: src/engine.jsx:513
+msgid "Giù"
+msgstr "Down"
+
+#: src/engine.jsx:514
+#: src/servizi.jsx:143
+#: src/servizi.jsx:193
+msgid "Elimina"
+msgstr "Delete"
+
+#: src/engine.jsx:524
+msgid "Aggiungi"
+msgstr "Add"
+
+#: src/engine.jsx:574
+#: src/servizi.jsx:207
+msgid "Annulla"
+msgstr "Cancel"
+
+#: src/engine.jsx:575
+#: src/servizi.jsx:208
+msgid "Salva"
+msgstr "Save"
+
+#: src/engine.jsx:623
+#: src/engine.jsx:639
+#: src/servizi.jsx:246
+msgid "Modifica contenuti"
+msgstr "Edit content"
+
+#: src/geo.jsx:125
+msgid "Indirizzo non trovato: clicca sulla mappa per mettere il segnaposto."
+msgstr "Address not found: click on the map to place the marker."
+
+#: src/geo.jsx:131
+msgid "Ricerca non riuscita: clicca sulla mappa per mettere il segnaposto."
+msgstr "Search failed: click on the map to place the marker."
+
+#: src/geo.jsx:139
+msgid "Trova sulla mappa"
+msgstr "Find on the map"
+
+#: src/geo.jsx:141
+msgid "Latitudine, longitudine"
+msgstr "Latitude, longitude"
+
+#: src/geo.jsx:143
+msgid "Togli dalla mappa"
+msgstr "Remove from the map"
+
+#: src/geo.jsx:74
+msgid "Usa Ctrl + rotellina per ingrandire la mappa"
+msgstr "Use Ctrl + scroll to zoom the map"
+
+#: src/geo.jsx:75
+msgid "Usa ⌘ + rotellina per ingrandire la mappa"
+msgstr "Use ⌘ + scroll to zoom the map"
+
+#: src/geo.jsx:76
+msgid "Usa due dita per spostare la mappa"
+msgstr "Use two fingers to move the map"
+
+#: src/geo.jsx:87
+msgid "La mappa non si carica: scrivi le coordinate a mano."
+msgstr "The map does not load: type the coordinates by hand."
+
+#: src/servizi.jsx:123
+msgid "Elenco con spunte (una voce per riga)"
+msgstr "Checklist (one item per line)"
+
+#: src/servizi.jsx:142
+#: src/servizi.jsx:192
+msgid "↓ Giù"
+msgstr "↓ Down"
+
+#: src/servizi.jsx:203
+msgid "Nessun servizio: aggiungine uno a sinistra."
+msgstr "No services: add one on the left."
+
+#: src/servizi.jsx:254
+msgid "Aggiungi servizio"
+msgstr "Add service"
+
+#: src/servizi.jsx:96
+#: src/servizi.jsx:117
+msgid "vendita"
+msgstr "sale"
+
+#: src/shared.jsx:116
+msgid "Cerca icona"
+msgstr "Search icon"
+
+#: src/shared.jsx:159
+msgid "Scegli foto"
+msgstr "Choose photo"
+
+#: src/shared.jsx:193
+msgid "Testo, link e icona"
+msgstr "Text, link and icon"
+
+#: src/shared.jsx:195
+#: src/shared.jsx:195
+msgid "Testo del pulsante"
+msgstr "Button text"
+
+#: src/shared.jsx:198
+msgid "Scegli il link…"
+msgstr "Choose the link…"
+
+#: src/shared.jsx:204
+msgid "Apri in una nuova scheda"
+msgstr "Open in a new tab"
+
+#: src/shared.jsx:205
+msgid "Togli il link"
+msgstr "Remove the link"
+
+#: templates/elenco-servizi-fields.json
+#: src/servizi.jsx:96
+#: src/servizi.jsx:117
+msgid "Ancora"
+msgstr "Anchor"
+
+#: templates/elenco-servizi-fields.json
+#: src/servizi.jsx:200
+#: src/servizi.jsx:270
+msgid "Classi CSS"
+msgstr "CSS classes"
+
+#: templates/elenco-servizi-fields.json
+#: src/servizi.jsx:104
+msgid "Elenco con spunte"
+msgstr "Checklist"
+
+#: templates/elenco-servizi-fields.json
+#: src/servizi.jsx:101
+#: src/servizi.jsx:121
+msgid "Etichetta nel menu"
+msgstr "Menu label"
+
+#: templates/elenco-servizi-fields.json
+#: src/servizi.jsx:251
+msgid "Servizi"
+msgstr "Services"
+
+#: templates/elenco-servizi-fields.json
+#: src/servizi.jsx:106
+#: src/servizi.jsx:127
+msgid "Stile pulsante"
+msgstr "Button style"

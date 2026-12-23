@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Orub Blocks
  * Description: Blocchi custom di Gutenberg per Orub Starter Theme.
- * Version: 0.3.9
+ * Version: 0.3.10
  * Requires at least: 6.4
  * Plugin URI: https://github.com/BurOrub/StarterBlocksWP
  * Requires PHP: 7.4
@@ -22,6 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'STARTER_POC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'STARTER_POC_URL', plugin_dir_url( __FILE__ ) );
 
+require_once STARTER_POC_DIR . 'inc/i18n.php';
 require_once STARTER_POC_DIR . 'inc/engine.php';
 require_once STARTER_POC_DIR . 'inc/meta.php';
 require_once STARTER_POC_DIR . 'inc/content-picker.php';
@@ -63,7 +64,7 @@ function starter_poc_fields() {
 
 	if ( null === $fields ) {
 		$fields = (array) json_decode( (string) file_get_contents( STARTER_POC_DIR . 'templates/elenco-servizi-fields.json' ), true );
-		$fields = starter_blocks_live_choices( $fields );
+		$fields = starter_blocks_live_choices( starter_blocks_i18n( $fields ) );
 	}
 
 	return $fields;
@@ -88,7 +89,7 @@ function starter_poc_render_servizi( $attributes, $content, $block ) {
 add_action(
 	'init',
 	function () {
-		$json = json_decode( (string) file_get_contents( STARTER_POC_DIR . 'block.json' ), true );
+		$json = starter_blocks_i18n( json_decode( (string) file_get_contents( STARTER_POC_DIR . 'block.json' ), true ) );
 
 		if ( ! is_array( $json ) ) {
 			return;
@@ -103,6 +104,8 @@ add_action(
 			(string) filemtime( STARTER_POC_DIR . 'build/index.js' ),
 			true
 		);
+
+		starter_blocks_js_i18n( $handle );
 
 		wp_localize_script(
 			$handle,

@@ -54,8 +54,8 @@ function starter_blocks_registry() {
 				);
 
 				$registry[ $slug ] = array(
-					'json'   => $json,
-					'fields' => starter_blocks_live_choices( is_array( $fields ) ? $fields : array() ),
+					'json'   => starter_blocks_i18n( $json ),
+					'fields' => starter_blocks_live_choices( starter_blocks_i18n( is_array( $fields ) ? $fields : array() ) ),
 					'dir'    => dirname( $file ) . '/',
 				);
 			}

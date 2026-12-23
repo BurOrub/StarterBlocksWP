@@ -45,7 +45,7 @@ $starter_child_tag = 'h3';
 		} ) );
 
 		if ( $starter_keys ) {
-			starter_imm_filters_render_form( $starter_values, $starter_action, $starter_query->found_posts, $starter_keys );
+			starter_imm_filters_render_form( $starter_values, $starter_action, $starter_query->found_posts, $starter_keys, (int) starter_bf( 'colonne_filtri' ) );
 		}
 		?>
 

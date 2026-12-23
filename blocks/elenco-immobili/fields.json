@@ -71,6 +71,18 @@
         "columns": 4
     },
     {
+        "key": "field_ei_colonne_filtri",
+        "name": "colonne_filtri",
+        "label": "Colonne su desktop",
+        "type": "select",
+        "choices": {
+            "2": "2",
+            "3": "3",
+            "4": "4"
+        },
+        "default_value": "3"
+    },
+    {
         "key": "field_ei_filtro_ricerca",
         "name": "filtro_ricerca",
         "label": "Cerca",

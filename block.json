@@ -11,7 +11,7 @@
 		"anchor": true,
 		"customClassName": true
 	},
-	"textdomain": "slug-theme",
+	"textdomain": "starter-blocks",
 	"attributes": {
 		"align": { "type": "string", "default": "full" },
 		"name": { "type": "string" },

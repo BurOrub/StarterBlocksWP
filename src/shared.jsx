@@ -1,4 +1,7 @@
 /* Pezzi condivisi dai blocchi: icone, foto, link. */
+/* Testi dell'editor nella lingua del sito (traduzioni di Orub Blocks, passate dal PHP). */
+const __ = ( text ) => wp.i18n.__( text, 'starter-blocks' );
+
 const { InspectorControls, MediaUpload, MediaUploadCheck, LinkControl } = wp.blockEditor;
 const { Button, Popover, SearchControl, TextControl, CheckboxControl } = wp.components;
 const { useState, useEffect } = wp.element;
@@ -88,7 +91,7 @@ export function Icon( { name, size = 22 } ) {
 	);
 }
 
-export function IconField( { value, onChange, label = 'Icona', allowNone = false, emptyLabel = 'Nessuna', compact = false } ) {
+export function IconField( { value, onChange, label = __( 'Icona' ), allowNone = false, emptyLabel = __( 'Nessuna' ), compact = false } ) {
 	const [ open, setOpen ] = useState( false );
 	const [ search, setSearch ] = useState( '' );
 	const [ , refresh ] = useState( 0 );
@@ -110,7 +113,7 @@ export function IconField( { value, onChange, label = 'Icona', allowNone = false
 			{ open && (
 				<Popover onClose={ () => setOpen( false ) } placement="left-start" focusOnMount="firstElement">
 					<div style={ { padding: 12, width: 280 } }>
-						<SearchControl value={ search } onChange={ setSearch } label="Cerca icona" __nextHasNoMarginBottom />
+						<SearchControl value={ search } onChange={ setSearch } label={ __( 'Cerca icona' ) } __nextHasNoMarginBottom />
 						<div style={ { display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 4, marginTop: 8, maxHeight: 240, overflow: 'auto' } }>
 							{ found.map( ( n ) => (
 								<Button
@@ -137,7 +140,7 @@ export function IconField( { value, onChange, label = 'Icona', allowNone = false
 
 /* ------------------------------------------------------------------ foto e link */
 
-export function ImageField( { value, onChange, label = 'Foto' } ) {
+export function ImageField( { value, onChange, label = __( 'Foto' ) } ) {
 	const id = parseInt( value, 10 ) || 0;
 	const media = useSelect( ( select ) => ( id ? select( 'core' ).getMedia( id ) : null ), [ id ] );
 	const thumb = media && media.media_details && media.media_details.sizes && media.media_details.sizes.thumbnail ? media.media_details.sizes.thumbnail.source_url : media && media.source_url;
@@ -153,8 +156,8 @@ export function ImageField( { value, onChange, label = 'Foto' } ) {
 					render={ ( { open } ) => (
 						<div style={ { display: 'flex', gap: 8, alignItems: 'center' } }>
 							{ thumb && <img src={ thumb } alt="" style={ { width: 64, height: 64, objectFit: 'cover', borderRadius: 4 } } /> }
-							<Button variant="secondary" onClick={ open }>{ id ? 'Cambia' : 'Scegli foto' }</Button>
-							{ id ? <Button variant="link" isDestructive onClick={ () => onChange( '' ) }>Togli</Button> : null }
+							<Button variant="secondary" onClick={ open }>{ id ? __( 'Cambia' ) : __( 'Scegli foto' ) }</Button>
+							{ id ? <Button variant="link" isDestructive onClick={ () => onChange( '' ) }>{ __( 'Togli' ) }</Button> : null }
 						</div>
 					) }
 				/>
@@ -168,7 +171,7 @@ export function ImageField( { value, onChange, label = 'Foto' } ) {
  * Il testo NON viene preso dal titolo della pagina scelta. Valore: { title, url, target, icon } ('' se vuoto); icon '' = nessuna icona.
  * L'icona si offre solo nei blocchi (non nelle schede dei contenuti).
  */
-export function LinkField( { value, onChange, label = 'Pulsante' } ) {
+export function LinkField( { value, onChange, label = __( 'Pulsante' ) } ) {
 	const [ open, setOpen ] = useState( false );
 	const link = value && 'object' === typeof value ? value : { title: '', url: '', target: '' };
 	const withIcon = ! window.starterMeta;
@@ -187,19 +190,19 @@ export function LinkField( { value, onChange, label = 'Pulsante' } ) {
 		<div>
 			<div className="starter-link__head">
 				<span className="starter-fields__label">{ label }</span>
-				<span className="starter-link__hint">Testo, link e icona</span>
+				<span className="starter-link__hint">{ __( 'Testo, link e icona' ) }</span>
 			</div>
-			<TextControl label="Testo del pulsante" hideLabelFromVision placeholder="Testo del pulsante" value={ link.title || '' } onChange={ ( v ) => set( { title: v } ) } __nextHasNoMarginBottom />
+			<TextControl label={ __( 'Testo del pulsante' ) } hideLabelFromVision placeholder={ __( 'Testo del pulsante' ) } value={ link.title || '' } onChange={ ( v ) => set( { title: v } ) } __nextHasNoMarginBottom />
 			<div className="starter-link__row">
 				<Button variant="secondary" className="starter-link__url" onClick={ () => setOpen( ! open ) } style={ { height: 40 } }>
-					{ link.url ? link.url : 'Scegli il link…' }
+					{ link.url ? link.url : __( 'Scegli il link…' ) }
 				</Button>
-				{ withIcon && <IconField compact label="Icona a destra del testo" allowNone emptyLabel="Nessuna icona" value={ link.icon } onChange={ ( v ) => set( { icon: v } ) } /> }
+				{ withIcon && <IconField compact label={ __( 'Icona a destra del testo' ) } allowNone emptyLabel={ __( 'Nessuna icona' ) } value={ link.icon } onChange={ ( v ) => set( { icon: v } ) } /> }
 			</div>
 			{ link.url ? (
 				<div className="starter-link__tools">
-					<CheckboxControl label="Apri in una nuova scheda" checked={ '_blank' === link.target } onChange={ ( on ) => set( { target: on ? '_blank' : '' } ) } __nextHasNoMarginBottom />
-					<Button variant="link" isDestructive onClick={ () => set( { url: '', target: '' } ) }>Togli il link</Button>
+					<CheckboxControl label={ __( 'Apri in una nuova scheda' ) } checked={ '_blank' === link.target } onChange={ ( on ) => set( { target: on ? '_blank' : '' } ) } __nextHasNoMarginBottom />
+					<Button variant="link" isDestructive onClick={ () => set( { url: '', target: '' } ) }>{ __( 'Togli il link' ) }</Button>
 				</div>
 			) : null }
 			{ open && (

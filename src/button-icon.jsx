@@ -3,6 +3,9 @@
  * Il valore sta nell'attributo "starterIcon" (registrato dal PHP, inc/button-icon.php); il disegno sul sito lo fa il PHP.
  */
 import { IconField, iconDataUri, useIconLibrary } from './shared';
+/* Testi dell'editor nella lingua del sito (traduzioni di Orub Blocks, passate dal PHP). */
+const __ = ( text ) => wp.i18n.__( text, 'starter-blocks' );
+
 
 const { addFilter } = wp.hooks;
 const { createHigherOrderComponent } = wp.compose;
@@ -30,9 +33,9 @@ const withIconPanel = createHigherOrderComponent( ( BlockEdit ) => ( props ) => 
 		<Fragment>
 			<BlockEdit { ...props } />
 			<InspectorControls>
-				<PanelBody title="Icona nel pulsante" initialOpen={ !! attributes.starterIcon }>
-					<IconField label="Icona a destra del testo" allowNone emptyLabel="Nessuna icona" value={ attributes.starterIcon || '' } onChange={ ( v ) => setAttributes( { starterIcon: v } ) } />
-					<p style={ { fontSize: 12, margin: '8px 0 0', opacity: 0.7 } }>L'icona compare sul sito, a destra del testo.</p>
+				<PanelBody title={ __( 'Icona nel pulsante' ) } initialOpen={ !! attributes.starterIcon }>
+					<IconField label={ __( 'Icona a destra del testo' ) } allowNone emptyLabel={ __( 'Nessuna icona' ) } value={ attributes.starterIcon || '' } onChange={ ( v ) => setAttributes( { starterIcon: v } ) } />
+					<p style={ { fontSize: 12, margin: '8px 0 0', opacity: 0.7 } }>{ __( 'L\'icona compare sul sito, a destra del testo.' ) }</p>
 				</PanelBody>
 			</InspectorControls>
 		</Fragment>
